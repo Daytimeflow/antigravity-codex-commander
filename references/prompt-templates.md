@@ -4,7 +4,9 @@ Use these templates when creating `<task>.prompt.md` files for `codex-sol` or su
 
 ---
 
-## Template A: Code Implementation / Refactoring (`gpt-6.2-sol` medium/high or `gpt-6.1-terra` max)
+## Template A: Backend / Pipeline / Non-Visual Implementation (`gpt-6.1-terra` max or `gpt-6.2-sol` medium/high)
+
+> Routing: Use GPT workers for **backend, SQL/ETL, scripts, tests, debugging, and non-visual logic**. Do **NOT** assign frontend UI/CSS/visual design to GPT — use **Template A2 (`neon-executor`, `inherit`)** for frontend UI/CSS/pages instead.
 
 ```markdown
 GOAL:
@@ -26,7 +28,7 @@ FILE OWNERSHIP & BOUNDARIES:
 - Allowed to create/modify:
   - <exact file or folder list>
 - DO NOT TOUCH:
-  - <forbidden files, lockfiles, shared configs, unrelated modules>
+  - <forbidden files, lockfiles, shared configs, unrelated modules, and frontend CSS/UI visual files>
 - Do NOT install packages, run DB migrations on shared DBs, leave dev servers running, or run `git commit` / `git push` / external deployments unless explicitly authorized here.
 
 ANTI-SPIN & STOP RULES:
@@ -52,6 +54,38 @@ DONE | BLOCKED
 
 ### ASSUMPTIONS_OR_RISKS
 - <Explicit list of any working assumptions, edge cases, or blockers; write "None" if none>
+```
+
+---
+
+## Template A2: Frontend UI / Design System Implementation — 太微化身 (`neon-executor`, `Model: inherit`)
+
+> Routing: Primary frontend builder (Aesthetic **40.0**, Maintainability **59.0**) operating in an isolated subagent context so the main Commander session stays lean and hands-off. Follow with deterministic gates (`typecheck / test / build`), `厚土阵师·副手 (Terra xhigh)` read-only code review for edge/layer/state bugs, and `清风灵使 (Hydrogen)` screenshot QA.
+
+```markdown
+ROLE & GOAL:
+You are acting as 太微化身 (Primary Frontend Craftsperson, Gemini 4 Neon High) for 太微掌教.
+Implement <exact UI scope / design system / workbench pages> with high-bar visual craft, typographic rhythm, and clean maintainable code.
+
+CONTEXT & CONTRACT:
+- Working directory: <path>
+- Shared contract / API schema: <path to CONTRACT.md or inline <=20 lines>
+- Relevant existing files to inspect first: <list>
+
+VISUAL & COMPATIBILITY LOCK:
+- Aesthetic direction: <e.g., Calm · Dense · Utilitarian, single-token dual themes, tabular numerals, crisp hierarchy, zero generic AI slop>
+- Browser compatibility baseline: <e.g., Edge 99 / Chromium 108 — ZERO :has(), CSS Nesting, @container, Popover API, native <dialog>/<select>, window.confirm>
+- Copy hierarchy & states: <6-state contract: loading / empty / error / partial / success / permission>
+
+FILE OWNERSHIP & BOUNDARIES:
+- Allowed to create/modify ONLY: <exact frontend paths>
+- DO NOT TOUCH: <backend, lockfiles, unrelated modules>
+- Do NOT spawn subagents, install packages, leave servers running, or run `git commit` / `git push`.
+
+REQUIRED DETERMINISTIC VERIFICATION:
+1. Add/update Vitest tests covering key interactions, accessibility, and edge states.
+2. Run `<exact typecheck / test / build & static compatibility commands>` and confirm exit code 0.
+3. Return a concise text-only handoff (<= 30 lines): `STATUS / FILES_CHANGED / VERIFICATION / ASSUMPTIONS_OR_RISKS`.
 ```
 
 ---

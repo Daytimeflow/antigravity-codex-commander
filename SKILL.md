@@ -7,7 +7,7 @@ description: Universal multi-model engineering & production commander skill for 
 
 Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太微掌教**) acts as **Chief Architect & Commander**, orchestrating local OpenAI Codex CLI workers (`codex-sol`, ChatGPT subscription, no API key needed) alongside Antigravity subagents across any software engineering, data, research, or creative project.
 
-> **Domain Plug-ins (On-Demand Only)**: Keep ordinary software development lean—do **not** load vertical domain addenda unless the task actually belongs to that domain. If a project defines domain-specific addenda under `references/domain-*.md` or a project `AGENTS.md`, load them on demand only when working in that domain.
+> **Domain Plug-ins (On-Demand Only)**: Keep ordinary software development lean—do **not** load vertical domain addenda unless the task actually belongs to that domain. If a project defines domain-specific addenda under `references/domain-*.md` or a project `AGENTS.md`, load them on demand only when working in that domain. For video production, also read [references/domain-video.md](references/domain-video.md) and the project’s `AGENTS.md`.
 >
 > **Naming**: Users may refer to roles by Xianxia titles or plain model names (`Sol`, `Terra`, `Hydrogen`, `Neon`, `Luna`). Always label updates as `"仙号 (模型/档位)"` so nobody has to memorize names.
 
@@ -19,31 +19,34 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 | 品阶 | 仙号（简称） | 模型与档位 | 派发方式 | 账单池 | 核心强项 | 已知短板 / 禁区 | 通用开发与生产职责 |
 |---|---|---|---|---|---|---|---|
-| **L0 · 主控** | **太微掌教**（掌教） | **Gemini 4 Neon (High)** | 主会话（本人） | AGY | 可维护性 **59.0**、审美 **40.0**、推理 **90.0**、全局把控 | 严禁浪费在海量读文件、反复试错或吞图片/视频上 | 需求拆解、架构与共享契约、工单编写、`git diff` 与可维护性把关、最终拍板 |
-| **L1 · 终审** | **太微化身**（化身） | **`neon-executor`** *(Neon High 子代理)* | `invoke_subagent` (`neon-executor`, `inherit`) | AGY *(最贵，严守漏斗锁)* | 同主控级深度推理与 **40.0** 审美；独立一次性上下文 | 成本高（~3× 灵使）；**严禁拿来替代灵使做初检/抽帧/常规编码** | 高风险架构/安全/并发终审、重度多模态终审（设计稿/视频/超大 PDF）、灵使初筛后仍存争议的疑难裁决；只回 ≤30 行纯文结论 |
-| **L2 · 主力** | **烈阳剑尊**（剑尊） | **GPT-6.2 Sol** *(`medium` 主力 / `high` 攻坚)* | `codex-sol -Model gpt-6.2-sol -Effort medium\|high` | ChatGPT 订阅 | 后端 **63.0–64.3**、**前端交互 86.4–88.6（全场第一）**、审查与执行力极强、内置 `image_gen` + `view_image` | 偏慢（51 tok/s）、可维护性弱（50–52）、审美弱（25–27）；**超 `high` 易钻牛角尖/掉分** | **`medium`**：多文件功能开发、前端交互逻辑、按契约重构、订阅内生图与自检。<br>**`high`**：疑难 bug 排查、复杂核心算法、**跨模型异构只读 Code Review / 方案红队**。<br>**死禁 `xhigh`/`max`** |
-| **L3 · 快刀** | **清风灵使**（灵使） | **`hydrogen-executor`** *(Hydrogen High 子代理)* | `invoke_subagent` (`hydrogen-executor`, `flash`) | AGY *(轻量极速)* | 极速 **91 tok/s**（剑尊近 2 倍速）、**审美 36.0**（超大将 10 分）、代码边界理解 23/25 | 后端「查询与数据转换」极弱（**7.6/100**）；长链条连续性弱（3.1/9） | 极速仓库侦察、文档/日志提炼、高审美 UI 布局与视觉初检、30 秒短平快小改（避开复杂 SQL/ETL） |
-| **L4 · 副手/基建** | **厚土阵师**（阵师） | **GPT-6.1 Terra** *(`xhigh` 副手审查 / `max` 后端施工)* | `codex-sol -Model gpt-6.1-terra -Effort xhigh\|max` | ChatGPT 订阅 | **`xhigh`**：**106 tok/s**（剑尊 2 倍速）、**可维护性 64.0（全场顶尖，高出 Sol 12 分）**、成本近半（\$5.84）；<br>**`max`**：后端 **56.6**、知识 **85.0**、76 tok/s | 前端（57.4）与审美（21.0）弱；**`max` 可维护性反跌至 53.0 且慢很多，审查绝不开 `max`**；写复杂后端才切 `max` | **`xhigh`（常驻副手）**：**常规 PR / `git diff` 只读代码审查**（专抓可维护性、坏味道、漏测与文档漂移）、杂活/小活、频繁微调脚本；<br>**`max`（后端基建）**：从零写复杂后端逻辑、SQL/ETL/数据管道、整套单测脚本 |
+| **L0 · 主控** | **太微掌教**（掌教） | **Gemini 4 Neon (High)** | 主会话（本人） | AGY | 可维护性 **59.0**、审美 **40.0**、推理 **90.0**、全局把控 | **主会话不亲自操刀写业务代码**；严禁浪费在海量读文件、反复试错或吞图片/视频上 | 需求拆解、架构与共享契约、工单编写、并发编排、`git diff` 与可维护性把关、最终拍板 |
+| **L1 · 前端主力 / 终审** | **太微化身**（化身） | **`neon-executor`** *(Neon High 子代理)* | `invoke_subagent` (`neon-executor`, `inherit`) | AGY *(高质独立上下文)* | 同主控级 **审美 40.0**、可维护性 **59.0**、深度推理 **90.0**；独立上下文不污染主会话 | 成本高（~3× 灵使）；**严禁拿来替代灵使做抽帧/仓库初探/日志整理，或替代 GPT 写常规后端** | **① 前端主力**：Design Token、主题配色、CSS、设计系统、高审美页面 UI 骨架与核心视图施工；<br>**② 终审**：高风险架构/安全/并发终审、核心页面视觉与重度多模态终审；回传简洁纯文本交工单 |
+| **L2 · 后端主力 / 攻坚** | **烈阳剑尊**（剑尊） | **GPT-6.2 Sol** *(`medium` 主力 / `high` 攻坚)* | `codex-sol -Model gpt-6.2-sol -Effort medium\|high` | ChatGPT 订阅 | 后端 **63.0–64.3**、工程执行力极强、内置 `image_gen` + `view_image` | 偏慢（51 tok/s）、可维护性弱（50–52）、**审美弱（25–27）**；**禁止主导前端 UI/CSS/页面视觉设计**；**死禁 `xhigh`/`max`** | **`medium`**：后端多文件功能开发、后端重构、工程脚本、订阅内生图与自检（前端仅限极端重逻辑时可选委派纯 API/非视觉算法，且禁碰 CSS/布局）。<br>**`high`**：疑难 bug 排查、复杂核心算法、**跨模型异构只读 Code Review / 方案红队** |
+| **L3 · 快刀 / 视觉初检** | **清风灵使**（灵使） | **`hydrogen-executor`** *(Hydrogen High 子代理)* | `invoke_subagent` (`hydrogen-executor`, `flash`) | AGY *(轻量极速)* | 极速 **91 tok/s**（剑尊近 2 倍速）、**审美 36.0**（超 GPT 10+ 分）、代码边界理解 23/25 | 后端「查询与数据转换」极弱（**7.6/100**）；长链条连续性弱（3.1/9） | 极速仓库侦察、文档/日志提炼、**实测截图视觉初检**、中小 UI 组件与 30 秒短平快前端微调（避开复杂后端 SQL/ETL） |
+| **L4 · 副手 / 后端基建** | **厚土阵师**（阵师） | **GPT-6.1 Terra** *(`xhigh` 副手审查 / `max` 后端施工)* | `codex-sol -Model gpt-6.1-terra -Effort xhigh\|max` | ChatGPT 订阅 | **`xhigh`**：**106 tok/s**（剑尊 2 倍速）、**可维护性 64.0（全场顶尖，高出 Sol 12 分）**、成本近半（\$5.84）；<br>**`max`**：后端 **56.6**、知识 **85.0**、76 tok/s | **前端（57.4）与审美（21.0）极弱，严禁写前端 UI/CSS**；**`max` 可维护性反跌至 53.0 且慢很多，审查绝不开 `max`** | **`xhigh`（常驻副手）**：**前后端常规 PR / `git diff` 只读代码审查**（专抓可维护性、层栈/状态边界、坏味道与漏测）、杂活脚本；<br>**`max`（后端基建）**：从零写复杂后端逻辑、SQL/ETL/数据管道、整套后端单测 |
 | **备用** | **微月杂役**（杂役） | **GPT-6 Luna** *(`xhigh`)* | `codex-sol -Model gpt-6-luna -Effort xhigh` | ChatGPT 订阅 | 极速 **185 tok/s**、极低价（\$0.87） | 推理与后端偏弱；`max` 反而比 `xhigh` 分低更慢 | 可选备用：仅限零逻辑判断的纯机械批处理（批量改名、固定格式转换）。带一点逻辑即交阵师或灵使 |
 
 ---
 
-## 2. 实战提炼的 6 条省 Token 与防翻车铁律
+## 2. 实战提炼的 7 条省 Token 与防翻车铁律
 
-1. **两级漏斗硬锁 + 三级代码审查漏斗（严禁“防御性乱祭化身”，也别拿慢 `Sol high` 干常规审查）**：
-   - 无论用户怎么强调“务必超级严格审查”，**绝不允许跳过确定性检查和便宜梯队直接全量派 `太微化身 (neon-executor)`**！
-   - 标准质量与审查漏斗：**① 机器确定性门禁（`lint / typecheck / build / unit test`）→ ② 常规 AI 初筛（日常 `git diff` / PR 审查与可维护性核对默认派 `厚土阵师·副手 (Terra xhigh, 106 tok/s, 可维护性 64.0)`；视觉/UI/代码侦察初检派 `清风灵使 (Hydrogen, 91 tok/s, 审美 36.0)`）→ ③ 仅高危并发/复杂算法/上线前红队才升级派 `烈阳剑尊·高境 (Sol high, 只读)`；仅最高风险架构安全决策或重度多模态终审，才升级派 `太微化身 (neon-executor)`**。
-2. **双账单池分流 + 杂活/小活双轨分流**：
-   - **AGY 侧极速小活**（1–2 个文件 ≤30 行改动、仓库侦察、截图/UI 初检）：掌教直接做或 `清风灵使 (Hydrogen)` 10 秒秒杀，绝不为改 3 行代码付 20 秒冷启动调度税；
-   - **Codex 订阅侧杂活/小活**（想省 AGY 额度、频繁微调脚本、常规 Code Review、批量小改）：优先派 **`厚土阵师·副手 (Terra xhigh)`**（106 tok/s 又快又便宜，体验远胜慢吞吞的 Sol）；
-   - **重体力开发 / 前端交互 / 疑难排查 / 订阅生图**：派 **`烈阳剑尊 (Sol medium/high)`**；复杂后端/ETL 施工切 **`厚土阵师·筑 (Terra max)`**。
-3. **本尊零媒体原则**：
+1. **前后端硬分轨（前端归 Neon 子代理，后端归 GPT，主会话不亲自操刀）**：
+   - **主会话（太微掌教）原则上不亲自写业务代码**，只做架构锁契约、派工、审查把关与收口，防止主上下文膨胀；
+   - **前端（UI / 视觉 / 样式 / 页面施工）默认交给 `太微化身 (neon-executor, Neon High, 审美 40.0)`**，轻量侦察、截图初检与局部小改由 `清风灵使 (Hydrogen High, 审美 36.0)` 协同；**严禁把整包前端 UI / CSS / 配色 / 布局交给 GPT (`Sol` / `Terra`)**（GPT 在前端最多充当 `Terra xhigh` 只读代码审查，或在极重非视觉逻辑时按 `DO NOT TOUCH: *.css / layout` 局部辅助纯 API/算法单测）；
+   - **后端施工基本交给 GPT**：复杂后端业务、SQL/ETL、接口与整套后端单测优先交 `厚土阵师·筑 (Terra max)` 或 `烈阳剑尊·中境 (Sol medium)`，高危/疑难排查升级 `Sol high`。
+2. **两级漏斗硬锁 + 三级代码审查漏斗（严禁拿化身干杂活，也别拿慢 `Sol high` 干常规审查）**：
+   - 无论用户怎么强调“务必超级严格审查”，**绝不允许跳过确定性检查和便宜梯队直接全量派 `太微化身 (neon-executor)` 做初检/抽帧/常规审查**！
+   - 标准质量与审查漏斗：**① 机器确定性门禁（`lint / typecheck / build / unit test`）→ ② 常规 AI 初筛（日常 `git diff` / PR 审查与可维护性核对默认派 `厚土阵师·副手 (Terra xhigh, 106 tok/s, 可维护性 64.0)`；截图/视觉初检与仓库侦察派 `清风灵使 (Hydrogen, 91 tok/s, 审美 36.0)`）→ ③ 仅高危并发/复杂算法/上线前红队才升级派 `烈阳剑尊·高境 (Sol high, 只读)`；仅最高风险架构安全决策或核心页面/重度多模态终审，才升级派 `太微化身 (neon-executor)`**。
+3. **双账单池分流 + 杂活/小活双轨分流**：
+   - **AGY 侧**：核心前端 UI / 设计系统与终审交 `太微化身 (neon-executor)`；极速仓库侦察、截图初检、1–2 文件前端小改交 `清风灵使 (Hydrogen)`（10 秒秒杀，免冷启动税）；
+   - **Codex 订阅侧**：后端开发、ETL、后端单测交 `厚土阵师·筑 (Terra max)` / `烈阳剑尊 (Sol medium)`；前后端常规只读 Code Review、杂活脚本交 `厚土阵师·副手 (Terra xhigh)`；疑难排查、异构红队与订阅生图交 `烈阳剑尊 (Sol medium/high)`。
+4. **本尊零媒体原则**：
    - 图片、截图、视频帧、巨型日志**绝不读进掌教主会话上下文**（除非用户明确点名主会话直接看）。全部留在一次性子代理/外门上下文消化，只向掌教回报 ≤30 行的结构化纯文本交工单 + 文件路径。
-4. **严禁手动把 `-TimeoutSec` 压到 600 秒以下**：
+5. **严禁手动把 `-TimeoutSec` 压到 600 秒以下**：
    - 实测证明短超时会拦腰斩断正在认真干活的 Sol 白烧额度。除秒级探测外，**一律信任 `codex-sol` 默认双层超时（`1800s` 总墙钟 + `600s` 静默挂死检测）**；超大重构可传 `-TimeoutSec 0`（仅留静默挂死保护）。
-5. **高主观 / 不可逆动作「5 行预对齐」**：
+6. **高主观 / 不可逆动作「5 行预对齐」**：
    - 凡涉及**强主观偏好或高成本不可逆决策**（UI 视觉定调、数据库 Schema 变更、公共 API 破坏性改动、付费外部 API 批量调用、音频/配乐定调），动工前掌教先用 **≤5 行大白话** 向用户对齐关键假设，花 10 秒确认省掉后面 3 轮大返工。
-6. **主控“阶段换场”触发器**：
+7. **主控“阶段换场”触发器**：
    - 当主会话累计达到 **~500 步 / 转录 >1 MB**，或跨越大开发阶段（如 `架构设计 → 模块实现 → 集成联调 → 发布准备`）时，掌教主动输出一份 ≤30 行的《阶段交接单》，提醒用户开新会话轻装进入下一阶段（或运行 `/compact`），避免超长会话每轮重复为旧历史付巨额输入 token。
 
 ---
@@ -74,7 +77,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 | 角色 | 推荐复用边界 | 强制抛弃红线 |
 |---|---|---|
 | **太微掌教**（本尊） | 阶段内持续（零媒体入栈） | ~500 步 / >1 MB / 跨大阶段 → 交接开新会话或 `/compact` |
-| **太微化身**（`neon-executor`） | 同专题追问 1–2 轮 | 换新专题/新媒体 **必抛** |
+| **太微化身**（`neon-executor`） | 前端同模块精修/返工或同专题追问 1–2 轮 | 换页面/换专题/换新媒体 **必抛** |
 | **烈阳剑尊**（`Sol` 代码） | 同子任务定向返工 1–2 轮（需首轮带 `-Persist`） | 连卡 2 轮 / 换子任务 / 日志过脏 **必抛** |
 | **烈阳剑尊**（`Sol` 生图） | 同 1 张图微调最多 2–3 轮（带 `-Persist`） | 满 3 轮或画新图 **必抛**（需精修则带最佳图 `-Image` 开新会话） |
 | **清风灵使**（`hydrogen-executor`） | 同专题侦察/同批视觉初检 2–3 轮 | 换专题 / 累计吃过 >4–5 张图 **必抛** |
