@@ -7,7 +7,7 @@ description: Multi-model orchestrator skill for Google Antigravity (AGY) and loc
 
 Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太微掌教**) acts as **Chief Architect & Commander**, orchestrating local OpenAI Codex CLI workers (`codex-sol`, ChatGPT subscription, no API key needed) alongside Antigravity subagents across any software engineering, data, research, or creative project.
 
-> **Domain Plug-ins (On-Demand Only)**: Keep ordinary software development lean—do **not** load vertical domain addenda unless the task actually belongs to that domain. If a project defines domain-specific addenda under `references/domain-*.md` or a project `AGENTS.md`, load them on demand only when working in that domain. For video production, also read [references/domain-video.md](references/domain-video.md) and the project’s `AGENTS.md`.
+> **Domain Plug-ins (On-Demand Only)**: Load domain-specific instructions only for tasks in that domain. For video production, start with the project's current handoff and read any video-specific instructions identified in its `AGENTS.md` or `references/domain-*.md`.
 >
 > **Naming**: Users may refer to roles by Xianxia titles or plain model names (`Sol`, `Terra`, `Hydrogen`, `Neon`, `Luna`). Always label updates as `"仙号 (模型/档位)"` so nobody has to memorize names.
 
@@ -100,7 +100,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 - **`-Worktree` / `--worktree`**：Codex CLI 禁止 `--worktree` 与 `--ephemeral` 或 `resume` 混用；传 `-Worktree` 时自动持久化，且与 `-SessionId` / `-Ephemeral` 互斥；
 - **`-SessionId` / `--session-id`（`resume`）**：不可覆盖 `-Sandbox` 或 `-AddDir`（需要改沙箱请起新会话，`codex-sol` 会直接拦截报错）；
 - **多路径传参**：支持用分号拼接多个 `-Image` 或 `-AddDir`（如 `-Image "a.png;b.png"`），macOS/Python 版也支持重复传 `--image a.png --image b.png`；
-- **原子交工发布**：`codex-sol` 先清除旧 `-OutputFile`、写唯一 `.tmp`，仅 `exit 0` 后原子落盘，失败自动删 `.tmp` 绝不残留旧 `DONE`；
+- **原子交工发布与路径防呆**：`codex-sol` 启动前拦截同路径（`OutputFile` 与 `PromptFile`/`Image` 冲突）与符号链接目标，**绝不预删已有文件**；运行期写唯一 `.tmp`，仅 `exit 0` 后原子落盘，失败自动删 `.tmp` 并保留原文件（返工轮次建议换新交工单文件名，如 `task.r2.handoff.md`，并以退出码判断成败）；
 - **Desktop 100% 免疫回收（`codex-gc`）**：默认 `DRY_RUN`，传 `-Apply` / `--apply` 才真删；逐级校验祖先路径拒绝符号链接/联接点，**只清理明确归属 `codex_exec` / `codex-sol` 且超过保留期的会话日志与生图目录**，对 Codex Desktop 会话/归档/生图、未证明历史目录、项目工作区、`auth.json`、`config.toml`、`sqlite` 库及 24 小时内新文件 100% 免疫。
 
 ```powershell

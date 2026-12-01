@@ -118,27 +118,296 @@ foreach ($img in $ImageResolved) {
 if (Test-Path -LiteralPath $OutputFile -PathType Container) {
     Fail-Fast "OutputFile points to an existing directory, not a file: $OutputFile"
 }
-# Clear any stale handoff file before launch so a failed run can NEVER leave an old DONE behind
-if (Test-Path -LiteralPath $OutputFile -PathType Leaf) {
-    try { [System.IO.File]::Delete($OutputFile) } catch { Fail-Fast "Cannot clear stale OutputFile before launch: $OutputFile" }
+$existingOutItem = Get-Item -LiteralPath $OutputFile -Force -ErrorAction SilentlyContinue
+if ($existingOutItem -and (($existingOutItem.Attributes -band [System.IO.FileAttributes]::ReparsePoint) -ne 0)) {
+    Fail-Fast "OutputFile must not be a symlink or reparse point: $OutputFile"
 }
 
-$outParent = Split-Path -Parent $OutputFile
-if ($outParent -and -not (Test-Path -LiteralPath $outParent)) {
-    New-Item -ItemType Directory -Path $outParent -Force | Out-Null
-}
+# Compiled C# runner & path-identity helper:
+# - Checks physical file identity (handles case-insensitivity, junctions, symlinks, hard links)
+# - Streams stdout/stderr by raw byte chunks so any flushed output refreshes idle timer (no newline required)
+# - Starts stdout/stderr readers AND async stdin writer simultaneously from t=0
+# - Enforces monotonic wall-clock + idle timeouts and captures exact session id from stderr banner
+if (-not ([System.Management.Automation.PSTypeName]'CodexSolRunnerV5').Type) {
+    Add-Type -TypeDefinition @"
+using System;
+using System.Diagnostics;
+using System.IO;
+using System.Runtime.InteropServices;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading;
+using System.Threading.Tasks;
+using Microsoft.Win32.SafeHandles;
 
-# Resolve newest installed OpenAI.Codex bundled codex.exe first, fallback to PATH
-$codexExe = $null
-try {
-    $pkg = Get-AppxPackage OpenAI.Codex -ErrorAction SilentlyContinue | Sort-Object Version -Descending | Select-Object -First 1
-    if ($pkg) {
-        $candidate = Join-Path $pkg.InstallLocation "app\resources\codex.exe"
-        if (Test-Path -LiteralPath $candidate -PathType Leaf) {
-            $codexExe = $candidate
+public static class CodexSolRunnerV5 {
+    public sealed class RunResult {
+        public int ExitCode;
+        public bool TimedOut;
+        public string TimeoutReason;
+        public bool KillFailed;
+        public string SessionId;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct BY_HANDLE_FILE_INFORMATION {
+        public uint FileAttributes;
+        public System.Runtime.InteropServices.ComTypes.FILETIME CreationTime;
+        public System.Runtime.InteropServices.ComTypes.FILETIME LastAccessTime;
+        public System.Runtime.InteropServices.ComTypes.FILETIME LastWriteTime;
+        public uint VolumeSerialNumber;
+        public uint FileSizeHigh;
+        public uint FileSizeLow;
+        public uint NumberOfLinks;
+        public uint FileIndexHigh;
+        public uint FileIndexLow;
+    }
+
+    [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+    private static extern SafeFileHandle CreateFile(
+        string lpFileName,
+        uint dwDesiredAccess,
+        uint dwShareMode,
+        IntPtr lpSecurityAttributes,
+        uint dwCreationDisposition,
+        uint dwFlagsAndAttributes,
+        IntPtr hTemplateFile);
+
+    [DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool GetFileInformationByHandle(
+        SafeFileHandle hFile,
+        out BY_HANDLE_FILE_INFORMATION lpFileInformation);
+
+    private static bool TryGetFileId(string path, out uint vol, out uint hi, out uint lo) {
+        vol = 0; hi = 0; lo = 0;
+        const uint FILE_SHARE_ALL = 0x1 | 0x2 | 0x4;
+        const uint OPEN_EXISTING = 3;
+        const uint FILE_FLAG_BACKUP_SEMANTICS = 0x02000000;
+        using (var handle = CreateFile(path, 0, FILE_SHARE_ALL, IntPtr.Zero, OPEN_EXISTING, FILE_FLAG_BACKUP_SEMANTICS, IntPtr.Zero)) {
+            if (handle == null || handle.IsInvalid) return false;
+            BY_HANDLE_FILE_INFORMATION info;
+            if (!GetFileInformationByHandle(handle, out info)) return false;
+            vol = info.VolumeSerialNumber;
+            hi = info.FileIndexHigh;
+            lo = info.FileIndexLow;
+            return true;
         }
     }
-} catch {}
+
+    public static bool IsSameFile(string pathA, string pathB) {
+        if (string.IsNullOrEmpty(pathA) || string.IsNullOrEmpty(pathB)) return false;
+        try {
+            string fullA = Path.GetFullPath(pathA);
+            string fullB = Path.GetFullPath(pathB);
+            if (StringComparer.OrdinalIgnoreCase.Equals(fullA, fullB)) return true;
+            if (File.Exists(fullA) && File.Exists(fullB)) {
+                uint vA, hA, lA, vB, hB, lB;
+                if (TryGetFileId(fullA, out vA, out hA, out lA) && TryGetFileId(fullB, out vB, out hB, out lB)) {
+                    return vA == vB && hA == hB && lA == lB;
+                }
+            }
+        } catch {}
+        return false;
+    }
+
+    private static readonly Regex SessionIdRegex = new Regex(@"^\s*session id:\s*([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\s*$", RegexOptions.Compiled);
+
+    public static RunResult Run(string exePath, string workDir, string[] args, string promptText, int timeoutSec, int idleTimeoutSec) {
+        var utf8 = new UTF8Encoding(false);
+        var psi = new ProcessStartInfo {
+            FileName = exePath,
+            WorkingDirectory = workDir,
+            UseShellExecute = false,
+            RedirectStandardInput = true,
+            RedirectStandardOutput = true,
+            RedirectStandardError = true,
+            StandardOutputEncoding = utf8,
+            StandardErrorEncoding = utf8
+        };
+        foreach (var a in args) psi.ArgumentList.Add(a);
+
+        var res = new RunResult();
+        using (var proc = new Process { StartInfo = psi }) {
+            proc.Start();
+            // Monotonic clock (immune to wall-clock adjustments)
+            long startStamp = Stopwatch.GetTimestamp();
+            long lastActivityStamp = startStamp;
+            double freq = (double)Stopwatch.Frequency;
+            string capturedId = null;
+
+            var outTask = Task.Run(() => {
+                try {
+                    var stream = proc.StandardOutput.BaseStream;
+                    var decoder = utf8.GetDecoder();
+                    var byteBuf = new byte[4096];
+                    var charBuf = new char[utf8.GetMaxCharCount(byteBuf.Length) + 4];
+                    int n;
+                    while ((n = stream.Read(byteBuf, 0, byteBuf.Length)) > 0) {
+                        Interlocked.Exchange(ref lastActivityStamp, Stopwatch.GetTimestamp());
+                        int chars = decoder.GetChars(byteBuf, 0, n, charBuf, 0, false);
+                        if (chars > 0) {
+                            Console.Out.Write(charBuf, 0, chars);
+                            Console.Out.Flush();
+                        }
+                    }
+                    int tail = decoder.GetChars(byteBuf, 0, 0, charBuf, 0, true);
+                    if (tail > 0) {
+                        Console.Out.Write(charBuf, 0, tail);
+                        Console.Out.Flush();
+                    }
+                } catch {}
+            });
+
+            var errTask = Task.Run(() => {
+                try {
+                    var stream = proc.StandardError.BaseStream;
+                    var decoder = utf8.GetDecoder();
+                    var byteBuf = new byte[4096];
+                    var charBuf = new char[utf8.GetMaxCharCount(byteBuf.Length) + 4];
+                    var lineBuf = new StringBuilder();
+                    bool lineTooLong = false;
+                    int errLineCount = 0;
+
+                    Action<string> inspectBannerLine = (rawLine) => {
+                        errLineCount++;
+                        if (capturedId == null && errLineCount <= 25 && !lineTooLong) {
+                            var m = SessionIdRegex.Match(rawLine.TrimEnd('\r'));
+                            if (m.Success) capturedId = m.Groups[1].Value.ToLowerInvariant();
+                        }
+                    };
+
+                    int n;
+                    while ((n = stream.Read(byteBuf, 0, byteBuf.Length)) > 0) {
+                        Interlocked.Exchange(ref lastActivityStamp, Stopwatch.GetTimestamp());
+                        int chars = decoder.GetChars(byteBuf, 0, n, charBuf, 0, false);
+                        if (chars > 0) {
+                            if (capturedId == null && errLineCount < 25) {
+                                for (int i = 0; i < chars; i++) {
+                                    char c = charBuf[i];
+                                    if (c == '\n') {
+                                        inspectBannerLine(lineBuf.ToString());
+                                        lineBuf.Clear();
+                                        lineTooLong = false;
+                                        if (capturedId != null || errLineCount >= 25) break;
+                                    } else if (!lineTooLong) {
+                                        if (lineBuf.Length < 1024) {
+                                            lineBuf.Append(c);
+                                        } else {
+                                            lineTooLong = true;
+                                            lineBuf.Clear();
+                                        }
+                                    }
+                                }
+                            }
+                            Console.Error.Write(charBuf, 0, chars);
+                            Console.Error.Flush();
+                        }
+                    }
+                    int tail = decoder.GetChars(byteBuf, 0, 0, charBuf, 0, true);
+                    if (tail > 0) {
+                        if (capturedId == null && errLineCount < 25 && !lineTooLong) {
+                            for (int i = 0; i < tail; i++) {
+                                if (lineBuf.Length < 1024) lineBuf.Append(charBuf[i]);
+                            }
+                        }
+                        Console.Error.Write(charBuf, 0, tail);
+                        Console.Error.Flush();
+                    }
+                    if (capturedId == null && errLineCount < 25 && lineBuf.Length > 0) {
+                        inspectBannerLine(lineBuf.ToString());
+                    }
+                } catch {}
+            });
+
+            var inTask = Task.Run(() => {
+                try {
+                    using (var sw = new StreamWriter(proc.StandardInput.BaseStream, utf8)) {
+                        sw.Write(promptText);
+                        sw.Flush();
+                    }
+                } catch {}
+            });
+
+            while (!proc.WaitForExit(500)) {
+                long nowStamp = Stopwatch.GetTimestamp();
+                double elapsedSec = (nowStamp - startStamp) / freq;
+                double idleSec = (nowStamp - Interlocked.Read(ref lastActivityStamp)) / freq;
+                if (timeoutSec > 0 && elapsedSec >= timeoutSec) {
+                    res.TimedOut = true;
+                    res.TimeoutReason = "wall-clock limit (" + timeoutSec + "s)";
+                    break;
+                }
+                if (idleTimeoutSec > 0 && idleSec >= idleTimeoutSec) {
+                    res.TimedOut = true;
+                    res.TimeoutReason = "idle/no-output hang limit (" + idleTimeoutSec + "s)";
+                    break;
+                }
+            }
+
+            if (res.TimedOut) {
+                try { proc.Kill(true); }
+                catch { res.KillFailed = true; }
+                try { proc.WaitForExit(3000); } catch {}
+                res.ExitCode = 124;
+            } else {
+                Task.WaitAll(new[] { inTask, outTask, errTask }, 5000);
+                res.ExitCode = proc.ExitCode;
+            }
+            res.SessionId = capturedId;
+        }
+        return res;
+    }
+
+    public static bool AppendOwnedSessionSerialized(string regPath, string uuid) {
+        try {
+            using (var mutex = new Mutex(false, @"Local\CodexSolOwnedSessionsMutex")) {
+                bool acquired = false;
+                try {
+                    try { acquired = mutex.WaitOne(5000); }
+                    catch (AbandonedMutexException) { acquired = true; }
+                    if (!acquired) return false;
+                    if (File.Exists(regPath) && (File.GetAttributes(regPath) & FileAttributes.ReparsePoint) != 0) return false;
+                    File.AppendAllText(regPath, uuid + "\n", new UTF8Encoding(false));
+                    return true;
+                } catch {
+                    return false;
+                } finally {
+                    if (acquired) { try { mutex.ReleaseMutex(); } catch {} }
+                }
+            }
+        } catch {
+            return false;
+        }
+    }
+}
+"@
+}
+
+if ([CodexSolRunnerV5]::IsSameFile($OutputFile, $PromptFile)) {
+    Fail-Fast "OutputFile must not point to the same file as PromptFile: $OutputFile"
+}
+foreach ($img in $ImageResolved) {
+    if ([CodexSolRunnerV5]::IsSameFile($OutputFile, $img)) {
+        Fail-Fast "OutputFile must not point to the same file as a reference image: $OutputFile"
+    }
+}
+
+# Resolve explicit env override first, then newest OpenAI.Codex bundled codex.exe, then PATH
+$codexExe = $null
+if ($env:CODEX_CLI_BIN -and (Test-Path -LiteralPath $env:CODEX_CLI_BIN -PathType Leaf)) {
+    $codexExe = $env:CODEX_CLI_BIN
+}
+if (-not $codexExe) {
+    try {
+        $pkg = Get-AppxPackage OpenAI.Codex -ErrorAction SilentlyContinue | Sort-Object Version -Descending | Select-Object -First 1
+        if ($pkg) {
+            $candidate = Join-Path $pkg.InstallLocation "app\resources\codex.exe"
+            if (Test-Path -LiteralPath $candidate -PathType Leaf) {
+                $codexExe = $candidate
+            }
+        }
+    } catch {}
+}
 if (-not $codexExe) {
     $cmd = Get-Command codex.exe -ErrorAction SilentlyContinue
     if ($cmd) {
@@ -146,7 +415,14 @@ if (-not $codexExe) {
     }
 }
 if (-not $codexExe) {
-    Fail-Fast "Could not locate codex.exe in OpenAI.Codex AppX package or PATH."
+    Fail-Fast "Could not locate codex.exe in CODEX_CLI_BIN, OpenAI.Codex AppX package, or PATH."
+}
+
+$promptText = [System.IO.File]::ReadAllText($PromptFile, $utf8NoBom)
+
+$outParent = Split-Path -Parent $OutputFile
+if ($outParent -and -not (Test-Path -LiteralPath $outParent)) {
+    New-Item -ItemType Directory -Path $outParent -Force | Out-Null
 }
 
 $devInstructions = if ($AllowSubagents) {
@@ -158,7 +434,8 @@ $devInstructions = if ($AllowSubagents) {
 # Worktree automatically implies persisted session (Codex CLI forbids --worktree + --ephemeral)
 $useEphemeral = (-not $SessionId) -and (-not $Persist) -and (-not $Worktree)
 
-# Use a unique per-run temp output file so stale handoffs can NEVER be misread if this run fails
+# Write to a unique per-run temp file and atomically publish to OutputFile ONLY on exit 0
+# (never delete an existing OutputFile before launch so failed/aborted runs never lose files)
 $tempOutputFile = "$OutputFile.$PID.$([Guid]::NewGuid().ToString('N').Substring(0,8)).tmp"
 
 $argsList = [System.Collections.Generic.List[string]]::new()
@@ -233,154 +510,16 @@ if ($SessionId) {
     $argsList.Add("-")
 }
 
-$promptText = [System.IO.File]::ReadAllText($PromptFile, $utf8NoBom)
-
-# Compiled C# runner: starts stdout/stderr readers AND async stdin writer simultaneously from t=0,
-# enforces hard timeout across the entire lifecycle (including stdin write), and captures exact session id.
-if (-not ([System.Management.Automation.PSTypeName]'CodexSolRunnerV4').Type) {
-    Add-Type -TypeDefinition @"
-using System;
-using System.Diagnostics;
-using System.IO;
-using System.Text;
-using System.Text.RegularExpressions;
-using System.Threading;
-using System.Threading.Tasks;
-
-public static class CodexSolRunnerV4 {
-    public sealed class RunResult {
-        public int ExitCode;
-        public bool TimedOut;
-        public string TimeoutReason;
-        public bool KillFailed;
-        public string SessionId;
-    }
-
-    private static readonly Regex SessionIdRegex = new Regex(@"^\s*session id:\s*([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\s*$", RegexOptions.Compiled);
-
-    public static RunResult Run(string exePath, string workDir, string[] args, string promptText, int timeoutSec, int idleTimeoutSec) {
-        var utf8 = new UTF8Encoding(false);
-        var psi = new ProcessStartInfo {
-            FileName = exePath,
-            WorkingDirectory = workDir,
-            UseShellExecute = false,
-            RedirectStandardInput = true,
-            RedirectStandardOutput = true,
-            RedirectStandardError = true,
-            StandardOutputEncoding = utf8,
-            StandardErrorEncoding = utf8
-        };
-        foreach (var a in args) psi.ArgumentList.Add(a);
-
-        var res = new RunResult();
-        using (var proc = new Process { StartInfo = psi }) {
-            proc.Start();
-            // Monotonic clock (immune to wall-clock adjustments)
-            long startStamp = Stopwatch.GetTimestamp();
-            long lastActivityStamp = startStamp;
-            double freq = (double)Stopwatch.Frequency;
-            string capturedId = null;
-
-            var outTask = Task.Run(() => {
-                try {
-                    string line;
-                    while ((line = proc.StandardOutput.ReadLine()) != null) {
-                        Interlocked.Exchange(ref lastActivityStamp, Stopwatch.GetTimestamp());
-                        Console.Out.WriteLine(line);
-                    }
-                } catch {}
-            });
-
-            var errTask = Task.Run(() => {
-                try {
-                    string line;
-                    int errLineCount = 0;
-                    while ((line = proc.StandardError.ReadLine()) != null) {
-                        Interlocked.Exchange(ref lastActivityStamp, Stopwatch.GetTimestamp());
-                        errLineCount++;
-                        // Capture session id ONLY from the Codex CLI startup banner (first 25 stderr lines)
-                        if (capturedId == null && errLineCount <= 25) {
-                            var m = SessionIdRegex.Match(line);
-                            if (m.Success) capturedId = m.Groups[1].Value.ToLowerInvariant();
-                        }
-                        Console.Error.WriteLine(line);
-                    }
-                } catch {}
-            });
-
-            var inTask = Task.Run(() => {
-                try {
-                    using (var sw = new StreamWriter(proc.StandardInput.BaseStream, utf8)) {
-                        sw.Write(promptText);
-                        sw.Flush();
-                    }
-                } catch {}
-            });
-
-            while (!proc.WaitForExit(1000)) {
-                long nowStamp = Stopwatch.GetTimestamp();
-                double elapsedSec = (nowStamp - startStamp) / freq;
-                double idleSec = (nowStamp - Interlocked.Read(ref lastActivityStamp)) / freq;
-                if (timeoutSec > 0 && elapsedSec >= timeoutSec) {
-                    res.TimedOut = true;
-                    res.TimeoutReason = "wall-clock limit (" + timeoutSec + "s)";
-                    break;
-                }
-                if (idleTimeoutSec > 0 && idleSec >= idleTimeoutSec) {
-                    res.TimedOut = true;
-                    res.TimeoutReason = "idle/no-output hang limit (" + idleTimeoutSec + "s)";
-                    break;
-                }
-            }
-
-            if (res.TimedOut) {
-                try { proc.Kill(true); }
-                catch { res.KillFailed = true; }
-                try { proc.WaitForExit(3000); } catch {}
-                res.ExitCode = 124;
-            } else {
-                Task.WaitAll(new[] { inTask, outTask, errTask }, 5000);
-                res.ExitCode = proc.ExitCode;
-            }
-            res.SessionId = capturedId;
-        }
-        return res;
-    }
-
-    public static bool AppendOwnedSessionSerialized(string regPath, string uuid) {
-        try {
-            using (var mutex = new Mutex(false, @"Local\CodexSolOwnedSessionsMutex")) {
-                bool acquired = false;
-                try {
-                    try { acquired = mutex.WaitOne(5000); }
-                    catch (AbandonedMutexException) { acquired = true; }
-                    if (!acquired) return false;
-                    if (File.Exists(regPath) && (File.GetAttributes(regPath) & FileAttributes.ReparsePoint) != 0) return false;
-                    File.AppendAllText(regPath, uuid + "\n", new UTF8Encoding(false));
-                    return true;
-                } catch {
-                    return false;
-                } finally {
-                    if (acquired) { try { mutex.ReleaseMutex(); } catch {} }
-                }
-            }
-        } catch {
-            return false;
-        }
-    }
-}
-"@
-}
-
 $finalExitCode = 1
 try {
-    $runRes = [CodexSolRunnerV4]::Run($codexExe, $WorkDir, $argsList.ToArray(), $promptText, $TimeoutSec, $IdleTimeoutSec)
+    $runRes = [CodexSolRunnerV5]::Run($codexExe, $WorkDir, $argsList.ToArray(), $promptText, $TimeoutSec, $IdleTimeoutSec)
     $finalExitCode = $runRes.ExitCode
 
     # ONLY register newly created codex-sol sessions whose UUID was explicitly emitted in the CLI banner
     if ((-not $SessionId) -and $runRes.SessionId) {
-        $regPath = Join-Path $env:USERPROFILE ".codex\.codex-sol-owned-sessions.txt"
-        $okReg = [CodexSolRunnerV4]::AppendOwnedSessionSerialized($regPath, $runRes.SessionId)
+        $codexHome = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $env:USERPROFILE ".codex" }
+        $regPath = Join-Path $codexHome ".codex-sol-owned-sessions.txt"
+        $okReg = [CodexSolRunnerV5]::AppendOwnedSessionSerialized($regPath, $runRes.SessionId)
         if (-not $okReg) {
             [Console]::Error.WriteLine("[codex-sol] WARNING: Failed to record owned session UUID $($runRes.SessionId) to registry.")
         }

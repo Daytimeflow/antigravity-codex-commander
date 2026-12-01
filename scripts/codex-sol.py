@@ -4,8 +4,8 @@ Cross-platform (macOS / Linux / Windows) launcher for OpenAI Codex CLI workers.
 Implements:
 - Default --ephemeral (opt-in --persist; --worktree auto-persists)
 - Triple anti-nesting lock (agents.max_depth=0, agents.max_threads=1, --disable multi_agent/v2, developer_instructions override)
-- Concurrent UTF-8 stdout/stderr/stdin pumps + monotonic dual-timer (--timeout-sec wall + --idle-timeout-sec hang guard)
-- Atomic temp handoff publishing & pre-run stale handoff cleanup
+- Concurrent byte-stream UTF-8 stdout/stderr/stdin pumps + monotonic dual-timer (--timeout-sec wall + --idle-timeout-sec hang guard)
+- Safe atomic temp handoff publishing (never pre-deletes existing files; rejects same-file & symlink targets)
 - Serialized file-locked registration of ONLY newly created CLI-emitted session UUIDs for Desktop-safe codex-gc
 """
 
@@ -95,6 +95,18 @@ def resolve_codex_binary() -> str:
         "or set CODEX_CLI_BIN."
     )
     return ""
+
+
+def is_same_file_target(output_raw: Path, input_path: Path) -> bool:
+    try:
+        if output_raw.exists() and input_path.exists() and os.path.samefile(output_raw, input_path):
+            return True
+    except OSError:
+        pass
+    try:
+        return output_raw.resolve() == input_path.resolve()
+    except OSError:
+        return os.path.normcase(os.path.abspath(str(output_raw))) == os.path.normcase(os.path.abspath(str(input_path)))
 
 
 def has_symlink_ancestor(target: Path) -> bool:
@@ -202,7 +214,8 @@ def main() -> int:
     sandbox = args.sandbox or "workspace-write"
     prompt_path = Path(args.prompt_file).expanduser().resolve()
     work_dir = Path(args.work_dir).expanduser().resolve()
-    output_path = Path(args.output_file).expanduser().resolve()
+    # Keep output_path lexical (do NOT follow a target symlink before checking is_symlink())
+    output_path = Path(os.path.abspath(os.path.expanduser(args.output_file)))
     add_dirs = expand_paths(args.add_dir)
     images = expand_paths(args.image)
 
@@ -216,18 +229,19 @@ def main() -> int:
     for img in images:
         if not Path(img).is_file():
             fail_fast(f"Reference image not found: {img}")
+    if output_path.is_symlink():
+        fail_fast(f"OutputFile must not be a symlink: {output_path}")
     if output_path.is_dir():
         fail_fast(f"OutputFile points to an existing directory, not a file: {output_path}")
+    if is_same_file_target(output_path, prompt_path):
+        fail_fast(f"OutputFile must not point to the same file as PromptFile: {output_path}")
+    for img in images:
+        if is_same_file_target(output_path, Path(img)):
+            fail_fast(f"OutputFile must not point to the same file as a reference image: {output_path}")
 
-    # Clear stale handoff before launch so a failed run never leaves an old DONE behind
-    if output_path.is_file():
-        try:
-            output_path.unlink()
-        except OSError as exc:
-            fail_fast(f"Cannot clear stale OutputFile before launch: {output_path} ({exc})")
-
-    output_path.parent.mkdir(parents=True, exist_ok=True)
     codex_bin = resolve_codex_binary()
+    prompt_bytes = prompt_path.read_bytes()
+    output_path.parent.mkdir(parents=True, exist_ok=True)
 
     if args.allow_subagents:
         dev_instructions = (
@@ -286,8 +300,6 @@ def main() -> int:
         cmd.append(args.session_id)
     cmd.append("-")
 
-    prompt_bytes = prompt_path.read_bytes()
-
     popen_kwargs: dict = {
         "cwd": str(work_dir),
         "stdin": subprocess.PIPE,
@@ -313,12 +325,21 @@ def main() -> int:
             with act_lock:
                 last_activity[0] = time.monotonic()
 
+        def read_chunk(stream) -> bytes:
+            reader = getattr(stream, "read1", None)
+            if reader is not None:
+                return reader(4096)
+            return stream.read(4096)
+
         def pump_stdout() -> None:
             assert proc.stdout is not None
             try:
-                for raw in proc.stdout:
+                while True:
+                    chunk = read_chunk(proc.stdout)
+                    if not chunk:
+                        break
                     touch()
-                    sys.stdout.buffer.write(raw)
+                    sys.stdout.buffer.write(chunk)
                     sys.stdout.buffer.flush()
             except Exception:
                 pass
@@ -327,17 +348,54 @@ def main() -> int:
             nonlocal captured_session_id
             assert proc.stderr is not None
             line_no = 0
+            pending = bytearray()
+            line_too_long = False
+
+            def inspect_banner_line(raw_line: bytes) -> None:
+                nonlocal captured_session_id, line_no
+                line_no += 1
+                if captured_session_id is None and line_no <= 25 and not line_too_long:
+                    text = raw_line.decode("utf-8", errors="replace").rstrip("\r")
+                    m = SESSION_ID_RE.match(text)
+                    if m:
+                        captured_session_id = m.group(1).lower()
+
             try:
-                for raw in proc.stderr:
+                while True:
+                    chunk = read_chunk(proc.stderr)
+                    if not chunk:
+                        break
                     touch()
-                    line_no += 1
-                    if captured_session_id is None and line_no <= 25:
-                        text = raw.decode("utf-8", errors="replace")
-                        m = SESSION_ID_RE.match(text)
-                        if m:
-                            captured_session_id = m.group(1).lower()
-                    sys.stderr.buffer.write(raw)
+                    if captured_session_id is None and line_no < 25:
+                        start = 0
+                        while start < len(chunk) and captured_session_id is None and line_no < 25:
+                            nl = chunk.find(b"\n", start)
+                            if nl == -1:
+                                if not line_too_long:
+                                    rem = chunk[start:]
+                                    if len(pending) + len(rem) <= 4096:
+                                        pending.extend(rem)
+                                    else:
+                                        line_too_long = True
+                                        pending.clear()
+                                break
+                            if not line_too_long:
+                                part = chunk[start:nl]
+                                if len(pending) + len(part) <= 4096:
+                                    pending.extend(part)
+                                    inspect_banner_line(bytes(pending))
+                                else:
+                                    line_too_long = True
+                                    inspect_banner_line(b"")
+                            else:
+                                inspect_banner_line(b"")
+                            pending.clear()
+                            line_too_long = False
+                            start = nl + 1
+                    sys.stderr.buffer.write(chunk)
                     sys.stderr.buffer.flush()
+                if captured_session_id is None and line_no < 25 and pending and not line_too_long:
+                    inspect_banner_line(bytes(pending))
             except Exception:
                 pass
 
