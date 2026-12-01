@@ -1,9 +1,9 @@
 ---
-name: codex-sol-commander
-description: Universal multi-model engineering & production commander skill for Gemini 4 Neon High (太微掌教). Orchestrates Gemini 4 Hydrogen (清风灵使), neon-executor (太微化身), and local OpenAI Codex CLI workers via `codex-sol` (GPT-6.2 Sol medium/high 烈阳剑尊, GPT-6.1 Terra max 厚土阵师, optional GPT-6 Luna xhigh 微月杂役). Use for software development, refactoring, debugging, code review, scripting, data pipelines, multimodal QA, or subscription-backed image generation with strict token economy, two-tier escalation gates, Git worktree isolation, zero media in main context, and Desktop-protected GC (`codex-gc`).
+name: antigravity-codex-commander
+description: Multi-model orchestrator skill for Google Antigravity (AGY) and local OpenAI Codex CLI (using ChatGPT subscription, no API key). Orchestrates Gemini 4 Neon High (Chief Architect / 太微掌教), neon-executor (Frontend UI & Final Audit / 太微化身), hydrogen-executor (Fast Recon & Visual Check / 清风灵使), and Codex CLI workers via `codex-sol` (GPT-6.2 Sol medium/high 烈阳剑尊, GPT-6.1 Terra xhigh/max 厚土阵师, optional GPT-6 Luna xhigh 微月杂役). Use for software development, frontend/backend routing, refactoring, debugging, cross-model PR code review, SQL/ETL pipelines, parallel Git worktrees, multimodal QA, or subscription-backed image generation with strict token economy, 3-stage review funnel, triple anti-nesting lock, zero media in main context, and Desktop-safe cache GC (`codex-gc`).
 ---
 
-# 太微掌教 · 通用多梯队工程指挥手册 (`codex-sol-commander` V2)
+# Antigravity Codex Commander · 通用多模型工程指挥手册（太微掌教体系 V2）
 
 Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太微掌教**) acts as **Chief Architect & Commander**, orchestrating local OpenAI Codex CLI workers (`codex-sol`, ChatGPT subscription, no API key needed) alongside Antigravity subagents across any software engineering, data, research, or creative project.
 
