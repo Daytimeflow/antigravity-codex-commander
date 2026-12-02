@@ -4,9 +4,9 @@ Use these templates when creating `<task>.prompt.md` files for `codex-sol` or su
 
 ---
 
-## Template A: Backend / Pipeline / Non-Visual Implementation (`gpt-6.1-terra` max or `gpt-6.2-sol` medium/high)
+## Template A: Backend / Non-Visual Frontend Logic / Tests / Docs (`gpt-6.1-terra` xhigh/max or `gpt-6.2-sol` medium/high)
 
-> Routing: Use GPT workers for **backend, SQL/ETL, scripts, tests, debugging, and non-visual logic**. Do **NOT** assign frontend UI/CSS/visual design to GPT — use **Template A2 (`neon-executor`, `inherit`)** for frontend UI/CSS/pages instead.
+> Routing: Default GPT pool for **backend, SQL/ETL, scripts, frontend non-visual logic (API clients, TS types, state/adapters, mocks, Vitest/Playwright tests), unit/regression test completion (`Terra max`), targeted backend/test fixes, and README/CHANGELOG/release docs (`Terra xhigh`)**. Prefer dispatching 2–4 non-overlapping slices (or `--worktree`) in parallel. Do **NOT** assign frontend UI/CSS/visual layout design to GPT — use **Template A2 (`neon-executor`, `inherit`)** for visual/CSS work in parallel instead.
 
 ```markdown
 GOAL:
@@ -58,9 +58,9 @@ DONE | BLOCKED
 
 ---
 
-## Template A2: Frontend UI / Design System Implementation — 太微化身 (`neon-executor`, `Model: inherit`)
+## Template A2: Frontend Visual Layer & Design System — 太微化身 (`neon-executor`, `Model: inherit`)
 
-> Routing: Primary frontend builder (Aesthetic **40.0**, Maintainability **59.0**) operating in an isolated subagent context so the main Commander session stays lean and hands-off. Follow with deterministic gates (`typecheck / test / build`), `厚土阵师·副手 (Terra xhigh)` read-only code review for edge/layer/state bugs, and `清风灵使 (Hydrogen)` screenshot QA.
+> Routing: Focus `neon-executor` (Aesthetic **40.0**, Maintainability **59.0**) strictly on **Design Tokens, CSS, layout, and core visual components**. Split frontend API clients, state/data adapters, mocks, and full Vitest/Playwright suites out to **Template A (GPT `Sol medium` / `Terra max`)** in parallel so AGY quota is spent on visual craft rather than non-visual plumbing. Follow with deterministic gates (`typecheck / test / build`), `厚土阵师·副手 (Terra xhigh)` read-only review, and `清风灵使 (Hydrogen)` screenshot QA.
 
 ```markdown
 ROLE & GOAL:
@@ -90,9 +90,9 @@ REQUIRED DETERMINISTIC VERIFICATION:
 
 ---
 
-## Template B: Strict Read-Only Code Review / Heterogeneous Red-Team Audit (`gpt-6.1-terra` xhigh default; `gpt-6.2-sol` high for high-stakes)
+## Template B: Strict Read-Only Code Review / Heterogeneous Red-Team Audit (`gpt-6.1-terra` xhigh default; `gpt-6.2-sol` high for pre-release red-team)
 
-> Routing: Use **`gpt-6.1-terra` (`-Effort xhigh -Sandbox read-only`)** as the fast default for routine PR/diff reviews, maintainability checks, and doc-vs-code audits (106 tok/s, Maintainability 64.0). Escalate to **`gpt-6.2-sol` (`-Effort high -Sandbox read-only`)** for deep concurrency/algorithm bugs, pre-release red-team gates, or high-cost irreversible actions.
+> Routing: Use **`gpt-6.1-terra` (`-Effort xhigh -Sandbox read-only`)** as the fast default for routine PR/diff reviews, pure-text code/architecture audits, and doc-vs-code audits (106 tok/s, Maintainability 64.0). For **major feature completion or pre-release wrap-up**, run **`gpt-6.2-sol` (`-Effort high -Sandbox read-only`)** as a default heterogeneous red-team gate in parallel with `Terra max` test completion.
 
 ```markdown
 GOAL:

@@ -45,15 +45,15 @@ Running a single flagship model end-to-end hits four predictable bottlenecks:
 flowchart TD
     U["User Goal / Feature Spec"] --> C["L0 Chief Architect · Gemini 4 Neon High\nMain session never writes app code directly\nArchitecture / Contracts / git diff Gate / Zero Media"]
 
-    C -->|"Core Frontend UI / CSS / Design System\nHigh-Risk Architecture & Visual Final Audit"| N["L1 Frontend Lead & Final Audit\nneon-executor · Aesthetics 40.0"]
-    C -->|"Fast Codebase Recon / Screenshot Triage\nQuick UI Tweaks (AGY Pool ≤2–3)"| H["L3 Fast Recon & Visual Check\nhydrogen-executor · 91 tok/s · Aesthetics 36.0"]
+    C -->|"Frontend Visual Layer / CSS / Design System\nHigh-Risk Architecture & Visual Final Audit"| N["L1 Frontend Visual Lead & Final Audit\nneon-executor · Aesthetics 40.0"]
+    C -->|"Screenshot Visual Triage / 10s Recon\nTiny CSS Tweaks (AGY Pool ≤2–3)"| H["L3 Visual Triage & Fast Recon\nhydrogen-executor · 91 tok/s · Aesthetics 36.0"]
 
-    C -->|"codex-sol (ChatGPT Sub Pool · Backend & Review)\nCoupled repo ≤4 / Independent batch 6–10"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
+    C -->|"codex-sol (ChatGPT Sub Pool · Backend / Logic / Tests / Docs)\nSplit 2–4 parallel slices (or --worktree) / Batch 6–10"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
 
-    W -->|"Routine PR / git diff Code Review\nUtility Scripts (106 tok/s)"| TX["L4 Routine Reviewer\nGPT-6.1 Terra (xhigh) · Maintainability 64.0"]
-    W -->|"Complex Backend / SQL / ETL / Unit Tests"| TM["L4 Backend Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
-    W -->|"Multi-file Backend / Refactor / Built-in Image Gen"| SM["L2 Primary Backend Worker\nGPT-6.2 Sol (medium) · Backend 63.0"]
-    W -->|"Hard Debugging / Cross-Model Read-Only Red-Team"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
+    W -->|"Routine PR/diff Review · Text Audits\nTargeted Fixes · README/CHANGELOG"| TX["L4 Routine Reviewer & Utility\nGPT-6.1 Terra (xhigh) · Maintainability 64.0"]
+    W -->|"Complex Backend / SQL / ETL\nPre-Release Unit & Regression Test Suites"| TM["L4 Backend & Test Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
+    W -->|"Backend Dev · Non-Visual Frontend Logic\n(API/State/Mocks/Tests) · Image Gen"| SM["L2 Backend & Non-Visual Worker\nGPT-6.2 Sol (medium) · Backend 63.0"]
+    W -->|"Hard Debugging\nDefault Pre-Release Red-Team Audit"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
 
     TX & TM & SM & SH -->|"Plain-text handoff (-o) + git diff"| C
     H & N -->|"Concise plain-text handoff"| C
@@ -63,17 +63,17 @@ flowchart TD
 
 ## 📊 Model Tiering & Data-Driven Routing
 
-Routing defaults are grounded in public multi-dimensional coding benchmarks ([modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2, Nov 2026) and real-world production runs, enforcing a strict **Frontend → Gemini Neon subagent / Backend & Routine Review → Codex CLI** split.
+Routing defaults are grounded in public multi-dimensional coding benchmarks ([modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2, Nov 2026) and real-world production runs, enforcing a strict **Visual UI → Gemini Neon / Backend, Non-Visual Frontend Logic, Tests, Docs & Red-Team → Codex CLI in parallel** split.
 
 > **Model-agnostic CLI**: Default model IDs reflect the current benchmark baseline, while `codex-sol` accepts any `--model` and `--effort` supported by your Codex CLI installation. *(In the Chinese skill manual, tiers also carry optional Xianxia nicknames for fun—plain engineering roles and model names work everywhere.)*
 
 | Tier & Role | Model & Effort | Speed | Core Strengths | Guardrails / Do Not Use For | Best Suited For |
 |---|---|---:|---|---|---|
-| **L0 Chief Architect** | **Gemini 4 Neon (High)** *(Main Session)* | 57 tok/s | Maintainability **59.0** · Aesthetics **40.0** · Reasoning **90.0** | **No direct app coding**; zero images/videos in main context | Architecture, shared contracts, task orchestration, `git diff` review, final sign-off |
-| **L1 Frontend Lead & Final Audit** | **`neon-executor`** *(inherit)* | 57 tok/s | Same **40.0** aesthetics & **59.0** maintainability in isolated context | Never waste on repo recon, frame extraction, or routine backend | **Core frontend UI / CSS / Design Systems**; high-risk architecture & visual final audits |
-| **L2 Backend Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: multi-file backend features, refactoring, scripts, subscription image gen<br>`high`: hard bugs, cross-model read-only red-team review |
-| **L3 Fast Recon & Visual Check** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | Avoid complex backend SQL / ETL transformations | Fast repo exploration, screenshot visual triage, small UI components & quick tweaks |
-| **L4 PR Reviewer & Backend Infra** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no frontend UI/CSS**; never use `max` for reviews | **`xhigh`**: routine PR / `git diff` read-only code review, helper scripts<br>**`max`**: complex backend services, SQL/ETL pipelines, full unit-test suites |
+| **L0 Chief Architect** | **Gemini 4 Neon (High)** *(Main Session)* | 57 tok/s | Maintainability **59.0** · Aesthetics **40.0** · Reasoning **90.0** | **No direct repo edits beyond `scratch/` or ≤10-line hotfixes**; zero media in main context | Architecture, shared contracts, parallel slice orchestration, `git diff` review, final sign-off |
+| **L1 Frontend Visual Lead & Final Audit** | **`neon-executor`** *(inherit)* | 57 tok/s | Same **40.0** aesthetics & **59.0** maintainability in isolated context | Never bundle frontend API/state/tests, plain-text docs/CHANGELOGs, or routine backend here | **Visual frontend layer (Design Tokens, CSS, layout, core visual components)**; high-risk architecture & visual final audits |
+| **L2 Backend & Non-Visual Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: backend features/refactors, **non-visual frontend logic (API/state/mocks/tests)**, subscription image gen<br>`high`: hard bugs, **default pre-release read-only red-team** |
+| **L3 Visual Triage & Fast Recon** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | **Do not hijack backend/service fixes, test scripts, pure-text audits, or docs** (route to `Terra xhigh`) | Screenshot visual triage, 10s fast repo recon, 1–2 file UI styling tweaks |
+| **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no frontend UI/CSS**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **pre-release unit & regression test completion** |
 | **Optional Mechanical Batch** | **GPT-6 Luna** (`xhigh`) | **185 tok/s** | Ultra-fast & ultra-cheap | Zero-logic mechanical tasks only (use `xhigh`, not `max`) | Bulk renames, deterministic format conversions |
 
 ---
