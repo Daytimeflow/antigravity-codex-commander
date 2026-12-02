@@ -1,13 +1,16 @@
 # Reusable Dispatch Prompt Templates for `codex-sol` & Subagents (V2)
 
-Use these templates when creating `<task>.prompt.md` files for `codex-sol` or subagent briefs. Keep every brief self-contained, bounded, and explicit about deterministic verification and stop rules. Use a distinct `--output-file` for every worker and attempt; accept only after checking both launcher exit 0 and the structured `STATUS` / `VERDICT`.
+Transport: Templates A, B and D work with `codex-sol --prompt-file` and `cospan send --to codex --restricted [--readonly] --prompt-file`.
+Keep `Do not spawn subagents.` in every cospan prompt; pass `--restricted` on every send/continue and `--readonly --restricted` for read-only dispatches.
+Use `codex-sol` for `Terra max`, `--worktree`, and Template C reference images (`--image`).
+Keep briefs self-contained and bounded; check completion exit code and structured `STATUS` / `VERDICT`. For `codex-sol`, use a distinct `--output-file` for each attempt.
 
 ## Default offload playbook
 
 - **Deep recon:** When context is missing, ≥5 files, log/history archaeology and root-cause audits go to `Terra xhigh` or `Sol high` for complex causes; return a structured ≤30-line handoff. `Hydrogen` handles screenshot QA, ≤10-second probes of ≤2–3 files and quick CSS tweaks.
 - **Frontend:** `neon-executor` establishes Design Tokens, theme CSS, core layout shell and 1–2 flagship pages. After those are locked, fan out routine CRUD/forms/tables using only locked tokens/components and all non-visual API clients, TS types, state/adapters, mocks, Vitest/Playwright tests and build scripts to `Sol medium` / `Terra max`; `Hydrogen` checks screenshots and Neon polishes only visual defects.
 - **Draft first:** `Sol high` drafts architecture/red-team specs and `Terra xhigh` drafts docs/changelogs; use them for design docs, PRDs, shared contracts, migration plans, review packages and README/CHANGELOG over 30 lines, then Commander reviews and decides.
-- **Always-on:** When local `codex-sol` is installed, the dispatch rule defaults pure-text engineering to the GPT subscription pool even without this skill explicitly invoked.
+- **Always-on:** When local `codex-sol` or restricted `cospan` is installed, the dispatch rule defaults pure-text engineering to the GPT subscription pool even without this skill explicitly invoked.
 
 ---
 
@@ -186,11 +189,13 @@ DONE | NEEDS_REVIEW | UNAVAILABLE | BLOCKED
 
 ---
 
-## Template D: Targeted Rework (`codex-sol -SessionId <uuid>`)
+## Template D: Targeted Rework (resume or continue)
 
-> Only valid when the original session was launched with `-Persist` (or `-Worktree`). Use a distinct `--output-file` for each worker and attempt; acceptance requires launcher exit 0 and an acceptable structured `STATUS` / `VERDICT` (exit 0 can still publish `BLOCKED`). Do **not** pass `-Sandbox`, `-AddDir`, or `-Worktree` on resume; if sandbox/directory scope must change, spawn a fresh worker session instead.
+> For `codex-sol`, resume only when the original session was launched with `-Persist` (or `-Worktree`); cospan `continue --id <job-id> --restricted` inherits the original job's readonly/writable mode. Continue a writable job for writable rework or a readonly job for read-only follow-up; after a readonly review, start a fresh writable `send --to codex --restricted` job for fixes. For `codex-sol`, use a distinct `--output-file` for each worker and attempt; acceptance requires launcher exit 0 and an acceptable structured `STATUS` / `VERDICT` (exit 0 can still publish `BLOCKED`). Do **not** pass `-Sandbox`, `-AddDir`, or `-Worktree` on resume; if sandbox/directory scope must change, spawn a fresh worker session instead.
 
 ```markdown
+Do not spawn subagents.
+
 REWORK TARGET:
 Fix ONLY the specific defect(s) below from your previous handoff. Do not revert or rewrite passing parts.
 

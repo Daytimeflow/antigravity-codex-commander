@@ -1,11 +1,11 @@
 ---
 name: antigravity-codex-commander
-description: Multi-model orchestrator skill for Google Antigravity (AGY) and local OpenAI Codex CLI (using ChatGPT subscription, no API key). Orchestrates Gemini 4 Neon High (Chief Architect / 太微掌教), neon-executor (Frontend UI & Final Audit / 太微化身), hydrogen-executor (Fast Recon & Visual Check / 清风灵使), and Codex CLI workers via `codex-sol` (GPT-6.2 Sol medium/high 烈阳剑尊, GPT-6.1 Terra xhigh/max 厚土阵师, optional GPT-6 Luna xhigh 微月杂役). Use for software development, frontend/backend routing, refactoring, debugging, cross-model PR code review, SQL/ETL pipelines, parallel Git worktrees, multimodal QA, or subscription-backed image generation with strict token economy, 3-stage review funnel, triple anti-nesting lock, zero media in main context, and Desktop-safe cache GC (`codex-gc`).
+description: Multi-model orchestrator skill for Google Antigravity (AGY) and local OpenAI Codex CLI (using ChatGPT subscription, no API key). Orchestrates Gemini 4 Neon High (Chief Architect / 太微掌教), neon-executor (Frontend UI & Final Audit / 太微化身), hydrogen-executor (Fast Recon & Visual Check / 清风灵使), and Codex CLI workers via `codex-sol` or optional restricted `cospan` (GPT-6.2 Sol medium/high 烈阳剑尊, GPT-6.1 Terra xhigh/max 厚土阵师, optional GPT-6 Luna xhigh 微月杂役). Use for software development, frontend/backend routing, refactoring, debugging, cross-model PR code review, SQL/ETL pipelines, parallel Git worktrees, multimodal QA, or subscription-backed image generation with strict token economy, 3-stage review funnel, triple anti-nesting lock, zero media in main context, and Desktop-safe cache GC (`codex-gc`).
 ---
 
 # Antigravity Codex Commander · 通用多模型工程指挥手册（太微掌教体系 V2）
 
-Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太微掌教**) acts as **Chief Architect & Commander**, orchestrating local OpenAI Codex CLI workers (`codex-sol`, ChatGPT subscription, no API key needed) alongside Antigravity subagents across any software engineering, data, research, or creative project.
+Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太微掌教**) acts as **Chief Architect & Commander**, orchestrating local OpenAI Codex CLI workers (`codex-sol` by default; restricted `cospan` optionally, ChatGPT subscription, no API key needed) alongside Antigravity subagents across any software engineering, data, research, or creative project.
 
 > **Domain Plug-ins (On-Demand Only)**: Load domain-specific instructions only for tasks in that domain. For video production, start with the project's current handoff and read any video-specific instructions identified in its `AGENTS.md` or `references/domain-*.md`.
 >
@@ -15,7 +15,7 @@ Use this skill whenever the Antigravity main session (**Gemini 4 Neon High / 太
 
 ## 1. 五核心 + 一备用编制（按数据精准路由）
 
-Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-11-23). Always route to the cheapest tier that gets the job right on the first try:
+Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-11-23). Always route to the cheapest tier that gets the job right on the first try. The table shows the default `codex-sol` commands; eligible routine work may use restricted `cospan` as described in Section 5:
 
 | 品阶 | 仙号（简称） | 模型与档位 | 派发方式 | 账单池 | 核心强项 | 已知短板 / 禁区 | 通用开发与生产职责 |
 |---|---|---|---|---|---|---|---|
@@ -37,14 +37,14 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 2. **两级漏斗硬锁 + 三级代码审查漏斗 + 大改动收尾双路 GPT 必选**：
    - 无论用户怎么强调“务必超级严格审查”，**绝不允许跳过确定性检查和便宜梯队直接全量派 `太微化身 (neon-executor)` 做初检/抽帧/常规审查**！
    - 标准漏斗：**① 按任务运行确定性检查 → ② `Terra xhigh` 初筛文本/代码，`Hydrogen` 初筛截图/视觉 → ③ 仅重大代码改动或代码发版收尾走双 GPT：`Terra max` 补齐所缺测试并通过后，`Sol high` 只读红队；覆盖已足则不重复写测试。纯文档变更仅 `Terra xhigh` 审查。最高风险架构/安全或核心页面/重度多模态终审才升级 `neon-executor`**。
-3. **双账单池最大化协同（能走 GPT 的纯文本工程活一律走 `codex-sol`）**：
+3. **双账单池最大化协同（GPT 纯文本工程默认走 `codex-sol`，可选受限 `cospan`）**：
    - **AGY 侧只花在刀刃上**：架构决策由 `太微掌教` 拍板；`太微化身 (neon-executor)` 仅负责前端视觉施工，以及高风险架构/安全或核心视觉/重度多模态终审，不负责独立设计文档或常规文本审查（交 `Terra xhigh` / `Sol high`）；截图视觉初检、≤10 秒且 ≤2–3 文件微探测与 1–2 文件 UI 样式微调交 `Hydrogen`；
-   - **深度侦察与草稿先行**：≥5 文件阅读、日志/历史考古和根因审计交 `Terra xhigh`（复杂根因用 `Sol high`），回传 ≤30 行结构化交接；设计文档、PRD、共享契约、迁移方案、评审包与 >30 行 README/CHANGELOG 先交 `Sol high`（架构/红队规格）或 `Terra xhigh`（文档/变更日志）起草，掌教审阅决策。安装 `codex-sol` 时，常驻规则在普通会话亦默认执行此纯文本分流。
+   - **深度侦察与草稿先行**：≥5 文件阅读、日志/历史考古和根因审计交 `Terra xhigh`（复杂根因用 `Sol high`），回传 ≤30 行结构化交接；设计文档、PRD、共享契约、迁移方案、评审包与 >30 行 README/CHANGELOG 先交 `Sol high`（架构/红队规格）或 `Terra xhigh`（文档/变更日志）起草，掌教审阅决策。安装 `codex-sol` 或受限 `cospan` 时，常驻规则在普通会话亦默认执行此纯文本分流。
    - **Codex 订阅侧吃下全部重工程与纯文本体力活**：后端开发、SQL/ETL、前端非视觉逻辑与单测交 `烈阳剑尊 (Sol medium)` / `厚土阵师·筑 (Terra max)`；日常只读 Code Review、纯文本审计、后端/测试单点修复、README/CHANGELOG 与杂活脚本交 `厚土阵师·副手 (Terra xhigh)`；疑难排查、重大代码改动或代码发版的异构红队与订阅生图交 `烈阳剑尊 (Sol medium/high)`。
 4. **本尊零媒体原则**：
    - 图片、截图、视频帧、巨型日志**绝不读进掌教主会话上下文**（除非用户明确点名主会话直接看）。全部留在一次性子代理/外门上下文消化，只向掌教回报 ≤30 行的结构化纯文本交工单 + 文件路径。
 5. **严禁手动把 `-TimeoutSec` 压到 600 秒以下**：
-   - 实测证明短超时会拦腰斩断正在认真干活的 Sol 白烧额度。除秒级探测外，**一律信任 `codex-sol` 默认双层超时（`1800s` 总墙钟 + `600s` 静默挂死检测）**；超大重构可传 `-TimeoutSec 0`（仅留静默挂死保护）。
+   - 实测证明短超时会拦腰斩断正在认真干活的 Sol 白烧额度。需要双层超时的任务使用 `codex-sol`，除秒级探测外，**采用其默认双层超时（`1800s` 总墙钟 + `600s` 静默挂死检测）**；超大重构可传 `-TimeoutSec 0`（仅留静默挂死保护）。
 6. **高主观 / 不可逆动作「5 行预对齐」**：
    - 凡涉及**强主观偏好或高成本不可逆决策**（UI 视觉定调、数据库 Schema 变更、公共 API 破坏性改动、付费外部 API 批量调用、音频/配乐定调），动工前掌教先用 **≤5 行大白话** 向用户对齐关键假设，花 10 秒确认省掉后面 3 轮大返工。
 7. **主控“阶段换场”触发器**：
@@ -80,11 +80,13 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 |---|---|---|
 | **太微掌教**（本尊） | 阶段内持续（零媒体入栈） | ~500 步 / >1 MB / 跨大阶段 → 交接开新会话或 `/compact` |
 | **太微化身**（`neon-executor`） | 前端同模块精修/返工或同专题追问 1–2 轮 | 换页面/换专题/换新媒体 **必抛** |
-| **烈阳剑尊**（`Sol` 代码） | 同子任务定向返工 1–2 轮（需首轮带 `-Persist`） | 连卡 2 轮 / 换子任务 / 日志过脏 **必抛** |
-| **烈阳剑尊**（`Sol` 生图） | 同 1 张图微调最多 2–3 轮（带 `-Persist`） | 满 3 轮或画新图 **必抛**（需精修则带最佳图 `-Image` 开新会话） |
+| **烈阳剑尊**（`Sol` 代码） | 同子任务定向返工 1–2 轮（`codex-sol` 需首轮带 `-Persist`） | 连卡 2 轮 / 换子任务 / 日志过脏 **必抛** |
+| **烈阳剑尊**（`Sol` 生图） | 同 1 张图微调最多 2–3 轮（`codex-sol` 带 `-Persist`） | 满 3 轮或画新图 **必抛**（需精修则带最佳图 `-Image` 开新会话） |
 | **清风灵使**（`hydrogen-executor`） | 同专题侦察/同批视觉初检 2–3 轮 | 换专题 / 累计吃过 >4–5 张图 **必抛** |
 | **厚土阵师**（`Terra xhigh/max`） | 副手常规审查/杂活（`xhigh`）或后端脚本返工（`max`）1–2 轮 | 完事或连卡 2 轮 **必抛** |
-| **微月杂役**（`Luna xhigh`） | 不复用 | 用完即焚（默认 `--ephemeral`） |
+| **微月杂役**（`Luna xhigh`） | 不复用 | 用后结束（`codex-sol` 默认 `--ephemeral`） |
+
+表中的 `-Persist` / `--ephemeral` 仅指 `codex-sol`；cospan 的 Codex `send` 自动持久化会话。超过保留期后，`codex-gc` 可回收符合条件的底层 `codex_exec` rollout，即使 cospan 的任务记录仍可见。
 
 **三重防套娃锁（默认生效，不动 `~/.codex/config.toml`）**：`codex-sol` 自动附加 `-c agents.max_depth=0 -c agents.max_threads=1 --disable multi_agent --disable multi_agent_v2` 并覆写 `developer_instructions` 禁止开子代理。除非用户明确授权单兵带队，否则严禁传 `-AllowSubagents`。
 
@@ -92,10 +94,18 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 ## 5. `codex-sol` 派工与 `codex-gc` 安全回收速查（Windows & macOS 双平台通用）
 
-工单统一写入 `<Artifact Directory Path>/scratch/sol-tasks/<task>.prompt.md`（模板见 [references/prompt-templates.md](references/prompt-templates.md)），异步调用 `codex-sol`（`WaitMsBeforeAsync: 5000`）。
+默认使用零额外依赖的 `codex-sol` + `codex-gc`；工单统一写入 `<Artifact Directory Path>/scratch/sol-tasks/<task>.prompt.md`（模板见 [references/prompt-templates.md](references/prompt-templates.md)），异步调用 `codex-sol`（`WaitMsBeforeAsync: 5000`）。
 
 - **Windows**：直接调用 `codex-sol` / `codex-gc`（位于 `%USERPROFILE%\.local\bin\`）；若新机尚未安装，可直接使用本 Skill 内置的 `python3 scripts/codex-sol.py` 或将 `scripts/win/*` 复制到 `%USERPROFILE%\.local\bin\`。
 - **macOS / Linux**：导入 Skill 后可直接调用 `python3 <skill_dir>/scripts/codex-sol.py` 和 `python3 <skill_dir>/scripts/codex-gc.py`（无需额外依赖）；推荐运行一次 `bash <skill_dir>/scripts/install-mac.sh` 安装到 `~/.local/bin/codex-sol` 和 `~/.local/bin/codex-gc` 以便全局前缀放行。Python 版同时兼容 `--prompt-file` 与 `-PromptFile` 参数风格。
+
+### 可选高速通道：cospan 双通道协作
+
+安装 [cospan](https://github.com/keli-wen/cospan)（Node.js ≥ 20）后，每次 `send` / `continue` 必须显式传 `--restricted`；`~/.cospan/config.json` 的 `{"permissions": "restricted"}` 仅作纵深防护，不能替代命令参数，因为工作区或目标配置可能覆盖全局值。常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` 可用 AGY 的 **CLI**：`cospan send --to codex --model <terra|sol|luna> --effort <medium|high|xhigh> --restricted [--readonly] --prompt-file <task.prompt.md>`。未建命令链接时用 `node ~/.cospan/repo/bin/cospan.mjs` 代替 `cospan`。`wait <id1> <id2>` 可批量 WaitAll；也可用 `--wait`、`observe`、`continue`，并在 AGY 的 `Cospan` 实时侧栏（`cospan_board`）查看任务。
+
+- **必须走 `codex-sol`**：`Terra max`（cospan 将 `max` 降为 `xhigh`）、`--worktree`、带 `--image` 的多参考图生成、需要严格三重防套娃锁或墙钟 + 静默双超时，以及不安装 Node.js ≥ 20 的零额外依赖环境。高风险或长任务、全局启用 Codex multi-agent 的环境也用 `codex-sol`；cospan 不注入上述锁或双超时。
+- **派发和续办约束**：每份 cospan 提示词都写 `Do not spawn subagents.`；每次 `send` 和 `continue` 都显式传 `--restricted`。所有只读侦察、审计和审查的 `send` 必须同时传 `--readonly --restricted`；仅 `--restricted` 是 workspace-write。`continue` 继承原任务的只读或可写模式：只读任务仅续办只读追问，修复须新建可写的 `--restricted` 任务；可写任务可续办返工。验收须同时检查 `wait` / `--wait` 的退出码和结构化 `STATUS` / `VERDICT`，退出 0 且 `BLOCKED` 仍不算完成。
+- **持久会话回收**：cospan 的 Codex `send` 会产生 `codex_exec` / `exec` 会话，定期用 `codex-gc` 先预览、再按授权回收超过保留期的已识别 CLI 会话；它保护 Codex Desktop，`~/.cospan/trajectories/` 由 cospan 另行管理，`codex-gc` 不删除该目录。
 
 ### 关键机制与约束
 - **默认即焚 `--ephemeral`**：不写 `~/.codex/sessions` 几十 MB 垃圾日志；仅预计需 1–2 轮同会话返工时才显式传 **`-Persist` / `--persist`**；

@@ -87,7 +87,7 @@ flowchart TD
 - **深度侦察**：需要时，≥5 文件阅读、日志/历史考古与根因审计交 `Terra xhigh`，复杂根因交 `Sol high`，回传 ≤30 行结构化交接；`Hydrogen` 负责截图初检、≤10 秒且 ≤2–3 文件微探测及 CSS 微调。
 - **视觉基础与批量页面**：`neon-executor` 建立 Design Tokens、主题 CSS、核心布局及 1–2 个旗舰参考页面；其余 CRUD/表单/表格页仅复用锁定 Token/组件，不新造 CSS/配色，与 API、TS 类型、状态/适配器、Mock、Vitest/Playwright 测试及构建脚本按文件单写者并行交 `Sol medium` / `Terra max`。`Hydrogen` 截图初检，出现视觉缺陷才定向交 Neon 润色。
 - **草稿先行**：设计文档、PRD、共享契约、迁移计划、审查包及超过 30 行的 README/CHANGELOG 先由 `Sol high`（架构/红队规格）或 `Terra xhigh`（文档/变更日志）起草，主控审阅决策。
-- **常驻默认**：安装本机 `codex-sol` 后，[常驻规则](rules/antigravity-subagent-dispatch.md)在普通会话也默认把纯文本重工程交 GPT 订阅池。
+- **常驻默认**：安装本机 `codex-sol` 或受限 `cospan` 后，[常驻规则](rules/antigravity-subagent-dispatch.md)在普通会话也默认把纯文本重工程交 GPT 订阅池。
 
 ---
 
@@ -162,6 +162,49 @@ python3 scripts/codex-gc.py --help
 > **AGY 免弹窗提示**：如果不想开全自动 Turbo 模式，可在 AGY **Settings → Command Allowlist** 中放行 `codex-sol` 前缀（或首次弹窗点击 *Always allow*），即可实现多路并发派兵零打断。
 >
 > **老用户平滑兼容**：本仓库由 `codex-sol-commander` 更名而来，CLI 命令 `codex-sol` / `codex-gc` 名称与参数完全不变，已有 Allowlist 和脚本无需修改。
+
+---
+
+## 可选集成：结合 Cospan 双通道调度
+
+**Policy Brain + Transport Bus**：本 Skill 负责模型路由与工程护栏，[Cospan](https://github.com/keli-wen/cospan) 可选提供低摩擦的 `send` / `wait` 批量调度、`observe` / `continue`、AGY 实时侧栏 `cospan_board` 和多 harness 扩展（`dsh` / `claude` / `grok`）。内置默认仍是零额外依赖的 `codex-sol` + `codex-gc`。
+
+| 场景 | 路由 |
+|---|---|
+| 常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` | 可选 `cospan` CLI；每次传 `--restricted`，只读另加 `--readonly` |
+| `Terra max`、`--worktree`、多参考图 `--image` | `codex-sol`；Cospan 会将 `max` 降为 `xhigh`，且不传上述 worktree / image 参数 |
+| 严格防套娃、墙钟 + 静默双超时 | `codex-sol`；高风险、长任务或全局启用 Codex multi-agent 时也选此通道 |
+| 无 Node.js ≥ 20 的默认环境 | `codex-sol` + `codex-gc`，无需安装 Cospan |
+| 过期的 Codex CLI 会话 | `codex-gc` 先预览、授权后回收；Cospan 的 `~/.cospan/trajectories/` 另行管理 |
+
+macOS / Linux 安装示例（需要 Node.js ≥ 20 和已认证的 Codex CLI）：
+
+```bash
+node --version
+git clone https://github.com/keli-wen/cospan.git ~/.cospan/repo
+node ~/.cospan/repo/bin/cospan.mjs install --host agy
+# 合并配置，不覆盖其他键；无文件时创建。
+node -e 'const fs = require("fs"), p = process.env.HOME + "/.cospan/config.json"; const c = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; if (!c || typeof c !== "object" || Array.isArray(c)) throw Error("config must be an object"); c.permissions = "restricted"; fs.writeFileSync(p, JSON.stringify(c, null, 2) + "\n");'
+node ~/.cospan/repo/bin/cospan.mjs doctor --check
+# 可选：创建命令链接（目标已存在时请先检查，不覆盖）
+mkdir -p ~/.local/bin
+ln -s ~/.cospan/repo/bin/cospan.mjs ~/.local/bin/cospan
+```
+
+配置示例为 `{"permissions": "restricted"}`；已有 JSON 请合并该键，勿覆盖其他设置。Cospan 默认是 `unrestricted`，且目标或其他配置层可能覆盖全局值：派发和续办始终显式传 `--restricted`；提示词写入 `Do not spawn subagents.`。AGY 安装的是 CLI skills 和侧栏，重载 AGY 后查看侧栏；从 AGY 用 CLI，而非 Cospan MCP 工具。若未创建命令链接，以下命令中的 `cospan` 请替换为 `node ~/.cospan/repo/bin/cospan.mjs`。将示例中的尖括号占位符替换为实际任务 ID。示例：
+
+```bash
+cospan send --to codex --model terra --effort xhigh --restricted --readonly --prompt-file review.prompt.md  # <review-id>
+cospan send --to codex --model sol --effort medium --restricted --prompt-file implementation.prompt.md  # <work-id>
+cospan wait <review-id> <work-id>  # 批量等待
+cospan observe <review-id>
+cospan continue --id <work-id> --restricted --prompt-file rework.prompt.md --wait
+cospan send --to codex --model terra --effort xhigh --restricted --prompt-file review-fixes.prompt.md  # 新建可写任务
+```
+
+`continue` 继承原任务的只读或可写模式：可写任务可续办可写返工，只读审查任务只能续办只读追问；审查后的修复须新建可写的 `--restricted` 任务，如上例最后一行。
+
+验收需检查 `wait` / `--wait` 退出码及结构化 `STATUS` / `VERDICT`；仅退出 0 不代表任务成功。Cospan 的 Codex `send` 会持久化 `codex_exec` 会话，`codex-gc` 能识别符合保留条件的 CLI 会话并保护 Desktop；Cospan 未提供 `codex-sol` 的硬防套娃和双超时。
 
 ---
 

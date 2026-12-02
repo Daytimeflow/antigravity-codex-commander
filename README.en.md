@@ -83,7 +83,7 @@ Routing defaults are grounded in public multi-dimensional coding benchmarks ([mo
 - **Deep recon:** When context is missing, send ≥5-file reading, log/history archaeology and root-cause audits to `Terra xhigh`, or `Sol high` for complex causes; return a structured handoff of ≤30 lines. `Hydrogen` handles screenshots, ≤10-second probes of ≤2–3 files, and quick CSS tweaks.
 - **Visual foundation and bulk pages:** `neon-executor` establishes Design Tokens, theme CSS, the core layout shell and 1–2 flagship reference pages. Fan out remaining CRUD/form/table pages using only locked tokens/components, with no new CSS/palette, and all API clients, TS types, state/adapters, mocks, Vitest/Playwright tests and build scripts to `Sol medium` / `Terra max`, with one writer per file. `Hydrogen` checks screenshots; Neon polishes only visual defects.
 - **Draft first:** Have `Sol high` draft architecture/red-team specs or `Terra xhigh` draft documentation/changelogs for design docs, PRDs, shared contracts, migration plans, review packages and README/CHANGELOG over 30 lines; Commander reviews and decides.
-- **Always-on default:** When local `codex-sol` is installed, the [always-on rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to the GPT subscription pool even in ordinary sessions.
+- **Always-on default:** When local `codex-sol` or restricted `cospan` is installed, the [always-on rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to the GPT subscription pool even in ordinary sessions.
 
 ---
 
@@ -158,6 +158,49 @@ python3 scripts/codex-gc.py --help
 > **AGY Command Allowlist Tip**: Add `codex-sol` to **Settings → Command Allowlist** (or click *Always allow* once) to dispatch parallel Codex workers with zero approval popups—without enabling full Turbo mode.
 >
 > **Upgrading from `codex-sol-commander`**: CLI binaries remain `codex-sol` and `codex-gc` with identical flags, so existing allowlists and scripts keep working seamlessly.
+
+---
+
+## Optional Integration: Dual-Transport with Cospan
+
+**Policy Brain + Transport Bus**: this skill owns model routing and engineering guardrails; optional [Cospan](https://github.com/keli-wen/cospan) adds low-friction `send` / `wait` batching, `observe` / `continue`, the AGY live sidebar (`cospan_board`), and multi-harness extensibility (`dsh` / `claude` / `grok`). The built-in default remains `codex-sol` + `codex-gc` with no extra dependencies.
+
+| Scenario | Route |
+|---|---|
+| Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | Optional `cospan` CLI; always pass `--restricted`, plus `--readonly` for review |
+| `Terra max`, `--worktree`, multi-reference `--image` | `codex-sol`; Cospan maps `max` to `xhigh` and does not pass those worktree / image flags |
+| Strict anti-nesting or wall + idle timeouts | `codex-sol`; also use it for high-risk or long runs and globally enabled Codex multi-agent |
+| Default setup without Node.js ≥ 20 | `codex-sol` + `codex-gc`; Cospan is optional |
+| Expired Codex CLI sessions | Preview with `codex-gc`, then apply with authorization; Cospan manages `~/.cospan/trajectories/` separately |
+
+macOS / Linux setup (requires Node.js ≥ 20 and an authenticated Codex CLI):
+
+```bash
+node --version
+git clone https://github.com/keli-wen/cospan.git ~/.cospan/repo
+node ~/.cospan/repo/bin/cospan.mjs install --host agy
+# Merge the setting without replacing other keys; create the file if absent.
+node -e 'const fs = require("fs"), p = process.env.HOME + "/.cospan/config.json"; const c = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; if (!c || typeof c !== "object" || Array.isArray(c)) throw Error("config must be an object"); c.permissions = "restricted"; fs.writeFileSync(p, JSON.stringify(c, null, 2) + "\n");'
+node ~/.cospan/repo/bin/cospan.mjs doctor --check
+# Optional command link (inspect any existing destination first; do not overwrite it)
+mkdir -p ~/.local/bin
+ln -s ~/.cospan/repo/bin/cospan.mjs ~/.local/bin/cospan
+```
+
+The config example is `{"permissions": "restricted"}`; merge the key into existing JSON rather than overwriting it. Cospan defaults to `unrestricted`, and target-specific or other config layers may override the global value: always pass `--restricted` on dispatch and continuation, and include `Do not spawn subagents.` in the prompt. AGY installs CLI skills and the sidebar; reload AGY to see the sidebar, and invoke Cospan through the CLI rather than MCP tools on AGY. If you did not create the command link, replace `cospan` below with `node ~/.cospan/repo/bin/cospan.mjs`. Replace the angle-bracket placeholders with actual job IDs. For example:
+
+```bash
+cospan send --to codex --model terra --effort xhigh --restricted --readonly --prompt-file review.prompt.md  # <review-id>
+cospan send --to codex --model sol --effort medium --restricted --prompt-file implementation.prompt.md  # <work-id>
+cospan wait <review-id> <work-id>  # WaitAll
+cospan observe <review-id>
+cospan continue --id <work-id> --restricted --prompt-file rework.prompt.md --wait
+cospan send --to codex --model terra --effort xhigh --restricted --prompt-file review-fixes.prompt.md  # fresh writable job
+```
+
+`continue` inherits the original job's readonly/writable mode: continue a writable job for writable rework, or a readonly review for read-only follow-up. To fix findings from a readonly review, start a fresh writable `--restricted` job, as in the final command above.
+
+Check the `wait` / `--wait` exit code and structured `STATUS` / `VERDICT` before accepting a handoff; exit 0 alone is insufficient. Cospan persists Codex `send` sessions as `codex_exec`; `codex-gc` recognizes eligible expired CLI sessions and protects Desktop. Cospan does not provide `codex-sol`'s hard anti-nesting or dual timeouts.
 
 ---
 
