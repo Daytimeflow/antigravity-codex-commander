@@ -8,5 +8,6 @@ description: Antigravity 的子智能体并发与派发规则
 - 只有主会话派发子智能体。子智能体直接执行分派事项，需要新增工作时回报主会话。
 - 每个主会话平时最多同时运行 2 个子智能体，批量任务有 3 份独立工作且产物互不冲突时，当前批次可临时并发 3 个。批次结束恢复上限 2 个。
 - 主会话本身单独计数。运行中的执行、浏览器和生图子智能体均占用并发名额。有依赖的工作在前置结果就绪后派发。
-- 适合委派且有明确范围、交付物和验收口径的日常执行，优先派给 `hydrogen-executor`。此代理通过本机的 `flash` 模型档运行 Gemini 4 Hydrogen（High）。
-- 重要且能独立交付的深度执行或复核，在主会话已选择 Gemini 4 Neon（High）时派给 `neon-executor`，并使用 `inherit` 继承模型和档位。其他主模型下需要 Neon High 时，使用明确选择该档位的独立会话。
+- **GPT-First Pure-Text Offload**：本机安装 `codex-sol` 时，≥5 文件代码/日志侦察与根因审计、后端/脚本/测试、非视觉前端逻辑、复用锁定 Token 与组件的批量 CRUD 页面、PR/diff 审查、长设计文档/PRD/README/CHANGELOG 默认交 GPT 订阅池，而非 AGY 子智能体。深度侦察用 `Terra xhigh`，复杂根因与架构草案用 `Sol high`，回传 ≤30 行结构化交接。
+- `hydrogen-executor`（`flash`）仅用于截图等多模态视觉初检、≤10 秒且涉及 ≤2–3 文件的微探测、1–2 文件 CSS/UI 样式微调。
+- `neon-executor` 用于前端视觉设计系统、核心布局与旗舰页面，以及高风险架构/安全或多模态终审。仅从 Gemini 4 Neon（High）主会话以 `inherit` 派发；其他主模型需要该档位时使用明确选择该档位的独立会话。

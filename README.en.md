@@ -9,9 +9,9 @@
 *Let Gemini lead architecture & frontend UI while local OpenAI Codex CLI workers—powered by your existing ChatGPT subscription, zero API keys—handle backend engineering, unit tests, and cross-model code review.*
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#quickstart)
-[![Subscriptions](https://img.shields.io/badge/Auth-Dual%20Subscription%20%7C%20No%20API%20Key-blue.svg)](#quickstart)
-[![Zero Dependencies](https://img.shields.io/badge/Runtime-Python%203%20Stdlib%20%2F%20PowerShell-purple.svg)](#repository-structure)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-quickstart)
+[![Subscriptions](https://img.shields.io/badge/Auth-Dual%20Subscription%20%7C%20No%20API%20Key-blue.svg)](#-quickstart)
+[![Zero Dependencies](https://img.shields.io/badge/Runtime-Python%203%20Stdlib%20%2F%20PowerShell-purple.svg)](#-repository-structure)
 [![中文文档](https://img.shields.io/badge/Docs-简体中文-informational.svg)](README.md)
 
 </div>
@@ -48,12 +48,12 @@ flowchart TD
     C -->|"Frontend Visual Layer / CSS / Design System\nHigh-Risk Architecture & Visual Final Audit"| N["L1 Frontend Visual Lead & Final Audit\nneon-executor · Aesthetics 40.0"]
     C -->|"Screenshot Visual Triage / 10s Recon\nTiny CSS Tweaks (AGY Pool ≤2–3)"| H["L3 Visual Triage & Fast Recon\nhydrogen-executor · 91 tok/s · Aesthetics 36.0"]
 
-    C -->|"codex-sol (ChatGPT Sub Pool · Backend / Logic / Tests / Docs)\nSplit 2–4 parallel slices (or --worktree) / Batch 6–10"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
+    C -->|"codex-sol (ChatGPT Sub Pool · Backend / Logic / Tests / Docs)\nParallelize sufficient independent work / one writer per file"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
 
     W -->|"Routine PR/diff Review · Text Audits\nTargeted Fixes · README/CHANGELOG"| TX["L4 Routine Reviewer & Utility\nGPT-6.1 Terra (xhigh) · Maintainability 64.0"]
-    W -->|"Complex Backend / SQL / ETL\nPre-Release Unit & Regression Test Suites"| TM["L4 Backend & Test Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
+    W -->|"Complex Backend / SQL / ETL\nMissing Tests for Substantial Code Changes or Code Releases"| TM["L4 Backend & Test Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
     W -->|"Backend Dev · Non-Visual Frontend Logic\n(API/State/Mocks/Tests) · Image Gen"| SM["L2 Backend & Non-Visual Worker\nGPT-6.2 Sol (medium) · Backend 63.0"]
-    W -->|"Hard Debugging\nDefault Pre-Release Red-Team Audit"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
+    W -->|"Hard Debugging\nSubstantial Code Changes or Code Releases: Review After Tests"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
 
     TX & TM & SM & SH -->|"Plain-text handoff (-o) + git diff"| C
     H & N -->|"Concise plain-text handoff"| C
@@ -71,26 +71,35 @@ Routing defaults are grounded in public multi-dimensional coding benchmarks ([mo
 |---|---|---:|---|---|---|
 | **L0 Chief Architect** | **Gemini 4 Neon (High)** *(Main Session)* | 57 tok/s | Maintainability **59.0** · Aesthetics **40.0** · Reasoning **90.0** | **No direct repo edits beyond `scratch/` or ≤10-line hotfixes**; zero media in main context | Architecture, shared contracts, parallel slice orchestration, `git diff` review, final sign-off |
 | **L1 Frontend Visual Lead & Final Audit** | **`neon-executor`** *(inherit)* | 57 tok/s | Same **40.0** aesthetics & **59.0** maintainability in isolated context | Never bundle frontend API/state/tests, plain-text docs/CHANGELOGs, or routine backend here | **Visual frontend layer (Design Tokens, CSS, layout, core visual components)**; high-risk architecture & visual final audits |
-| **L2 Backend & Non-Visual Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: backend features/refactors, **non-visual frontend logic (API/state/mocks/tests)**, subscription image gen<br>`high`: hard bugs, **default pre-release read-only red-team** |
-| **L3 Visual Triage & Fast Recon** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | **Do not hijack backend/service fixes, test scripts, pure-text audits, or docs** (route to `Terra xhigh`) | Screenshot visual triage, 10s fast repo recon, 1–2 file UI styling tweaks |
-| **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no frontend UI/CSS**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **pre-release unit & regression test completion** |
+| **L2 Backend & Non-Visual Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: backend features/refactors, **non-visual frontend logic (API/state/mocks/tests)**, subscription image gen<br>`high`: hard bugs, **read-only red-team after tests for substantial code changes or code releases** |
+| **L3 Visual Triage & Fast Recon** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | **Do not hijack backend/service fixes, test scripts, pure-text audits, or docs** (route to `Terra xhigh`) | Screenshot visual triage, ≤10-second probes of ≤2–3 files, 1–2 file UI styling tweaks |
+| **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no UI/CSS design; routine pages use locked tokens/components only**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **missing test completion for substantial code changes or code releases** |
 | **Optional Mechanical Batch** | **GPT-6 Luna** (`xhigh`) | **185 tok/s** | Ultra-fast & ultra-cheap | Zero-logic mechanical tasks only (use `xhigh`, not `max`) | Bulk renames, deterministic format conversions |
+
+---
+
+## GPT-First Pure-Text Offload
+
+- **Deep recon:** When context is missing, send ≥5-file reading, log/history archaeology and root-cause audits to `Terra xhigh`, or `Sol high` for complex causes; return a structured handoff of ≤30 lines. `Hydrogen` handles screenshots, ≤10-second probes of ≤2–3 files, and quick CSS tweaks.
+- **Visual foundation and bulk pages:** `neon-executor` establishes Design Tokens, theme CSS, the core layout shell and 1–2 flagship reference pages. Fan out remaining CRUD/form/table pages using only locked tokens/components, with no new CSS/palette, and all API clients, TS types, state/adapters, mocks, Vitest/Playwright tests and build scripts to `Sol medium` / `Terra max`, with one writer per file. `Hydrogen` checks screenshots; Neon polishes only visual defects.
+- **Draft first:** Have `Sol high` draft architecture/red-team specs or `Terra xhigh` draft documentation/changelogs for design docs, PRDs, shared contracts, migration plans, review packages and README/CHANGELOG over 30 lines; Commander reviews and decides.
+- **Always-on default:** When local `codex-sol` is installed, the [always-on rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to the GPT subscription pool even in ordinary sessions.
 
 ---
 
 ## 🛡️ Six Production-Hardened Safeguards
 
 1. **3-Stage Code Review Funnel (Saves 60%+ Core Quota)**
-   - `1. Deterministic checks (lint / typecheck / test / build)` → `2. Fast AI triage (Terra xhigh for diff maintainability / Hydrogen for visual screenshots)` → `3. High-risk escalation only (Sol high read-only red-team / Neon final audit)`.
+   - 1. Run task-appropriate deterministic checks → 2. `Terra xhigh` screens text/code and `Hydrogen` screens screenshots → 3. **Only substantial code changes or code releases**: `Terra max` completes missing tests and passes them before `Sol high` performs a read-only red-team review. Skip redundant test writing when coverage is complete; docs-only changes use `Terra xhigh` review only. Escalate high-risk architecture/security or multimodal final audits to Neon. Before final review, pass applicable checks on the integrated result and record the reviewed snapshot; if later integration or rework changes code before sign-off, rerun affected checks and perform an incremental review.
 2. **Triple Anti-Nesting Lock (Zero Edits to `~/.codex/config.toml`)**
    - Automatically passes `--disable multi_agent --disable multi_agent_v2 -c agents.max_depth=0 -c agents.max_threads=1` and overrides `developer_instructions`, preventing `codex exec` from inheriting Codex Desktop subagent settings and spawning runaway recursive workers.
 3. **Dual Monotonic Timeout Guard (Wall + Idle Hang Detection)**
    - Lets heavy tasks finish (`--timeout-sec 1800` default, `0` for unlimited) while killing truly wedged processes after `--idle-timeout-sec 600` of zero output (`exit 124`), using concurrent async stdin/stdout/stderr pumps to eliminate large-prompt pipe deadlocks on Windows and macOS.
 4. **Atomic Handoff Publishing & Loop Breaker**
-   - Rejects same-file (`OutputFile == PromptFile/Image`) and symlink output targets upfront, **never pre-deletes existing files before launch**, writes to a unique `.tmp` file, and atomically replaces the target only on `exit 0` (use per-round output filenames on retries and check exit code). Prompt templates enforce a 2-strike same-root-cause circuit breaker (`STATUS: BLOCKED`).
-5. **Default `--ephemeral` + 100% Desktop-Safe Garbage Collector (`codex-gc`)**
+   - Rejects same-file (`OutputFile == PromptFile/Image`) and symlink output targets upfront, **never pre-deletes existing files before launch**, writes to a unique `.tmp` file, and atomically replaces the target only on `exit 0` (use distinct output paths per worker and attempt; accept only after checking both `exit 0` and the handoff `STATUS` / `VERDICT`, since `BLOCKED` can exit 0). Prompt templates enforce a 2-strike same-root-cause circuit breaker (`STATUS: BLOCKED`).
+5. **Default `--ephemeral` + Desktop-Safe Garbage Collector (`codex-gc`)**
    - `codex-sol` runs `--ephemeral` by default so one-off runs don't bloat `~/.codex/sessions` with multi-MB base64 logs (opt in with `--persist` for resumes; `--worktree` auto-persists).
-   - `codex-gc` defaults to `DRY_RUN` (`--apply` required to delete), rejects symlink/junction ancestors, and uses a file-locked ownership registry to clean **only `codex_exec` / `codex-sol` artifacts**—leaving Codex Desktop threads, archives, Desktop generated images, project workspaces, `auth.json`, `config.toml`, and `sqlite` databases completely untouched.
+   - Both Python and Windows `codex-gc` honor `CODEX_HOME` (default `~/.codex`) and print the effective `Codex Home` in the report. They default to `DRY_RUN` (`--apply` / `-Apply` deletes), check ancestors before scanning and deletion, and reject symlinks and Windows reparse points/junctions. Session and image cleanup targets proven CLI-owned cache beyond the retention period, protecting Codex Desktop sessions, archives and images, project workspaces, `auth.json`, `config.toml`, and SQLite databases. Separately, opt-in `--include-scratch` / `-IncludeScratch` deletes expired `.md`, `.txt`, `.json`, `.log`, and `.tmp` files under `scratch/sol-tasks` based on path, extension, and the `--scratch-days` / `-ScratchDays` age threshold, without requiring CLI ownership.
 6. **Lean Core + On-Demand Domain Plug-ins**
    - Core [SKILL.md](SKILL.md) stays 100% general software engineering; vertical addenda (e.g., video production, quant research, scraping) plug in on demand via `references/domain-*.md`.
 
@@ -120,6 +129,8 @@ cp ~/.gemini/config/skills/antigravity-codex-commander/rules/*.md ~/.gemini/conf
 
 ### Option B: Windows (PowerShell 7)
 
+`codex-sol.ps1` and `codex.cmd` require native `codex.exe`: the former checks Codex Desktop, PATH and `CODEX_CLI_BIN`; the latter checks PATH and Codex Desktop only. If npm provides only a command shim, set `CODEX_CLI_BIN` to the native binary and verify it directly; `codex.cmd` ignores this variable. Alternatively, from the repository root use the Python launchers `python3 scripts/codex-sol.py` and `python3 scripts/codex-gc.py`.
+
 ```powershell
 # 1. Clone into Antigravity's global skills directory
 git clone https://github.com/Daytimeflow/antigravity-codex-commander.git `
@@ -135,9 +146,13 @@ New-Item -ItemType Directory -Path "$env:USERPROFILE\.gemini\config\agents","$en
 Copy-Item "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander\agents\*.md" "$env:USERPROFILE\.gemini\config\agents\" -Force
 Copy-Item "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander\rules\*.md" "$env:USERPROFILE\.gemini\config\rules\" -Force
 
-# 4. Verify
-codex --version
-codex-gc
+# 4. Verify: choose the applicable Codex command
+codex --version  # When native codex.exe is on PATH or in Codex Desktop
+& $env:CODEX_CLI_BIN --version  # Verify the override directly when using it
+codex-gc  # Dry-run preview
+# Python fallback (first enter the cloned repository root)
+python3 scripts/codex-sol.py --help
+python3 scripts/codex-gc.py --help
 ```
 
 > **AGY Command Allowlist Tip**: Add `codex-sol` to **Settings → Command Allowlist** (or click *Always allow* once) to dispatch parallel Codex workers with zero approval popups—without enabling full Turbo mode.
@@ -156,7 +171,7 @@ codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file ta
 codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
 codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
 
-# Desktop-safe cache cleanup
+# Preview Desktop-safe cache cleanup
 codex-gc --image-days 7 --session-days 7 --include-scratch   # Safe dry-run preview
 codex-gc --apply --image-days 7 --session-days 7             # Apply cleanup
 ```

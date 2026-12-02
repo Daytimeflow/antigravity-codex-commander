@@ -13,11 +13,13 @@ Guarantees:
 from __future__ import annotations
 
 import argparse
+import ctypes
 import datetime
 import json
 import os
 import re
 import shutil
+import stat
 import sys
 from pathlib import Path
 
@@ -25,6 +27,11 @@ try:
     import fcntl  # type: ignore[attr-defined]
 except ImportError:
     fcntl = None
+
+if os.name == "nt":
+    get_file_attributes = ctypes.WinDLL("kernel32", use_last_error=True).GetFileAttributesW
+    get_file_attributes.argtypes = (ctypes.c_wchar_p,)
+    get_file_attributes.restype = ctypes.c_uint32
 
 UUID_RE = re.compile(r"([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\.jsonl$")
 PURE_UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$")
@@ -38,10 +45,35 @@ def positive_days(val: str) -> int:
     return n
 
 
+def is_reparse_or_symlink(path: Path) -> bool:
+    try:
+        if path.is_symlink():
+            return True
+        if os.name == "nt":
+            reparse_point = getattr(stat, "FILE_ATTRIBUTE_REPARSE_POINT", 0x0400)
+            # Inspect the entry itself: lstat can follow some Windows reparse points.
+            attributes = get_file_attributes(str(path))
+            if attributes == 0xFFFFFFFF:
+                return ctypes.get_last_error() not in (2, 3)  # File or path not found
+            if attributes & reparse_point:
+                return True
+            attributes = getattr(os.lstat(path), "st_file_attributes", 0)
+            if attributes & reparse_point:
+                return True
+            isjunction = getattr(os.path, "isjunction", None)
+            if isjunction is not None and isjunction(path):
+                return True
+    except FileNotFoundError:
+        return False
+    except OSError:
+        return True
+    return False
+
+
 def has_symlink_ancestor(target: Path) -> bool:
-    cur = Path(os.path.abspath(str(target)))
+    cur = target.absolute()
     while True:
-        if cur.is_symlink():
+        if is_reparse_or_symlink(cur):
             return True
         parent = cur.parent
         if parent == cur:
@@ -62,15 +94,14 @@ def safe_walk_files(root: Path, suffix: str | None = None) -> list[Path]:
     if not root.is_dir():
         return out
     if has_symlink_ancestor(root):
-        sys.stderr.write(f"[codex-gc] WARNING: Skipping root containing symlink: {root}\n")
+        sys.stderr.write(f"[codex-gc] WARNING: Skipping unsafe root (symlink, reparse point, or inaccessible path): {root}\n")
         return out
     canon_root = os.path.abspath(str(root)).rstrip(os.sep) + os.sep
     for dirpath, dirnames, filenames in os.walk(str(root), followlinks=False):
-        # Prune symlinked subdirs
-        dirnames[:] = [d for d in dirnames if not Path(dirpath, d).is_symlink()]
+        dirnames[:] = [d for d in dirnames if not is_reparse_or_symlink(Path(dirpath, d))]
         for fn in filenames:
             p = Path(dirpath, fn)
-            if p.is_symlink():
+            if is_reparse_or_symlink(p):
                 continue
             if not is_under_root(p, canon_root):
                 continue
@@ -92,14 +123,16 @@ def prune_empty_dirs_under(target_dir: Path, canon_boundary: str) -> int:
     removed = 0
     if not target_dir.is_dir() or has_symlink_ancestor(target_dir):
         return 0
-    for dirpath, _, _ in os.walk(str(target_dir), topdown=False, followlinks=False):
-        p = Path(dirpath)
+    dirs = []
+    for dirpath, dirnames, _ in os.walk(str(target_dir), followlinks=False):
+        dirnames[:] = [d for d in dirnames if not is_reparse_or_symlink(Path(dirpath, d))]
+        dirs.append(Path(dirpath))
+    for p in reversed(dirs):
         if not is_under_root(p, canon_boundary) or has_symlink_ancestor(p):
             continue
         try:
-            if not any(p.iterdir()):
-                p.rmdir()
-                removed += 1
+            p.rmdir()
+            removed += 1
         except OSError:
             pass
     return removed
@@ -133,7 +166,7 @@ def persist_owned_uuid(reg_path: Path, session_uuid: str) -> bool:
         return False
     try:
         reg_path.parent.mkdir(parents=True, exist_ok=True)
-        if reg_path.exists() and reg_path.is_symlink():
+        if has_symlink_ancestor(reg_path):
             return False
         with open(reg_path, "a", encoding="utf-8", newline="\n") as fh:
             if fcntl is not None:
@@ -162,7 +195,8 @@ def main() -> int:
     args = parser.parse_args()
 
     now_ts = datetime.datetime.now().timestamp()
-    codex_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
+    codex_home_env = os.environ.get("CODEX_HOME", "")
+    codex_home = Path(codex_home_env).expanduser().absolute() if codex_home_env.strip() else Path.home() / ".codex"
     ag_brain = Path.home() / ".gemini" / "antigravity" / "brain"
     reg_path = codex_home / ".codex-sol-owned-sessions.txt"
 
@@ -231,7 +265,8 @@ def main() -> int:
     if args.apply and elig_sessions and not has_symlink_ancestor(sessions_root):
         canon_sess = os.path.abspath(str(sessions_root)).rstrip(os.sep) + os.sep
         for sf, fid, size in elig_sessions:
-            if fid and fid not in registered_ids and (images_root / fid).is_dir():
+            image_dir = images_root / fid
+            if fid and fid not in registered_ids and not has_symlink_ancestor(image_dir) and image_dir.is_dir():
                 if not persist_owned_uuid(reg_path, fid):
                     sess_locked += 1
                     continue
@@ -251,7 +286,7 @@ def main() -> int:
 
     if images_root.is_dir() and not has_symlink_ancestor(images_root):
         for entry in images_root.iterdir():
-            if not entry.is_dir() or entry.is_symlink():
+            if is_reparse_or_symlink(entry) or not entry.is_dir():
                 continue
             u = entry.name.lower()
             is_proven = (u in exec_owned_ids) and (u not in desktop_protected_ids)
@@ -293,7 +328,7 @@ def main() -> int:
         sc_cutoff = now_ts - args.scratch_days * 86400
         sc_n = sc_b = sc_elig_n = sc_elig_b = sc_del_n = sc_del_b = sc_locked = 0
         for conv_dir in ag_brain.iterdir():
-            if not conv_dir.is_dir() or conv_dir.is_symlink():
+            if is_reparse_or_symlink(conv_dir) or not conv_dir.is_dir():
                 continue
             st_dir = conv_dir / "scratch" / "sol-tasks"
             if not st_dir.is_dir() or has_symlink_ancestor(st_dir):
@@ -325,6 +360,7 @@ def main() -> int:
     mode = "APPLIED" if args.apply else "DRY_RUN (no files deleted; pass --apply to reclaim)"
     now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     print(f"=== CODEX-GC REPORT (DESKTOP-PROTECTED) | MODE: {mode} | {now_str} ===")
+    print(f"Codex Home: {codex_home}")
     print(f"{'Target':<23} {'Days':>4} {'ExecFiles':>9} {'ExecMB':>9} {'ProtFiles':>9} {'ProtMB':>9} {'EligFiles':>9} {'EligMB':>9} {'DelFiles':>8} {'FreeMB':>8} {'Lock':>4}")
     print("-" * 112)
     for r in rows:
@@ -335,7 +371,7 @@ def main() -> int:
 
     free_gb = shutil.disk_usage(str(Path.home())).free / (1024 ** 3)
     print(f"\nHome volume free space: {free_gb:.2f} GB")
-    print("PROTECTION SCOPE: Codex Desktop sessions, archived_sessions, Desktop/unproven generated_images, workspaces, auth.json, config.toml, skills, sqlite DBs, symlinks, and files newer than retention window are excluded.")
+    print("PROTECTION SCOPE: Codex Desktop sessions, archived_sessions, Desktop/unproven generated_images, workspaces, auth.json, config.toml, skills, sqlite DBs, symlinks/reparse points, and files newer than retention window are excluded.")
     return 0
 
 

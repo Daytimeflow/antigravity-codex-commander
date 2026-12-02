@@ -1,12 +1,19 @@
 # Reusable Dispatch Prompt Templates for `codex-sol` & Subagents (V2)
 
-Use these templates when creating `<task>.prompt.md` files for `codex-sol` or subagent briefs. Keep every brief self-contained, bounded, and explicit about deterministic verification and stop rules.
+Use these templates when creating `<task>.prompt.md` files for `codex-sol` or subagent briefs. Keep every brief self-contained, bounded, and explicit about deterministic verification and stop rules. Use a distinct `--output-file` for every worker and attempt; accept only after checking both launcher exit 0 and the structured `STATUS` / `VERDICT`.
+
+## Default offload playbook
+
+- **Deep recon:** When context is missing, ≥5 files, log/history archaeology and root-cause audits go to `Terra xhigh` or `Sol high` for complex causes; return a structured ≤30-line handoff. `Hydrogen` handles screenshot QA, ≤10-second probes of ≤2–3 files and quick CSS tweaks.
+- **Frontend:** `neon-executor` establishes Design Tokens, theme CSS, core layout shell and 1–2 flagship pages. After those are locked, fan out routine CRUD/forms/tables using only locked tokens/components and all non-visual API clients, TS types, state/adapters, mocks, Vitest/Playwright tests and build scripts to `Sol medium` / `Terra max`; `Hydrogen` checks screenshots and Neon polishes only visual defects.
+- **Draft first:** `Sol high` drafts architecture/red-team specs and `Terra xhigh` drafts docs/changelogs; use them for design docs, PRDs, shared contracts, migration plans, review packages and README/CHANGELOG over 30 lines, then Commander reviews and decides.
+- **Always-on:** When local `codex-sol` is installed, the dispatch rule defaults pure-text engineering to the GPT subscription pool even without this skill explicitly invoked.
 
 ---
 
 ## Template A: Backend / Non-Visual Frontend Logic / Tests / Docs (`gpt-6.1-terra` xhigh/max or `gpt-6.2-sol` medium/high)
 
-> Routing: Default GPT pool for **backend, SQL/ETL, scripts, frontend non-visual logic (API clients, TS types, state/adapters, mocks, Vitest/Playwright tests), unit/regression test completion (`Terra max`), targeted backend/test fixes, and README/CHANGELOG/release docs (`Terra xhigh`)**. Prefer dispatching 2–4 non-overlapping slices (or `--worktree`) in parallel. Do **NOT** assign frontend UI/CSS/visual layout design to GPT — use **Template A2 (`neon-executor`, `inherit`)** for visual/CSS work in parallel instead.
+> Routing: Default GPT pool for **backend, SQL/ETL, scripts, frontend non-visual logic (API clients, TS types, state/adapters, mocks, Vitest/Playwright tests), unit/regression test completion (`Terra max`), targeted backend/test fixes, and README/CHANGELOG/release docs (`Terra xhigh`)**. Use parallel slices only when independent work justifies cold launches. Use `--worktree` for isolated branches, never to bypass single-writer ownership. GPT may assemble routine CRUD/forms/tables using locked tokens/components only, without new CSS or palette; visual design belongs to **Template A2 (`neon-executor`, `inherit`)**.
 
 ```markdown
 GOAL:
@@ -29,6 +36,7 @@ FILE OWNERSHIP & BOUNDARIES:
   - <exact file or folder list>
 - DO NOT TOUCH:
   - <forbidden files, lockfiles, shared configs, unrelated modules, and frontend CSS/UI visual files>
+- Each file, including mixed layout/logic components and test files, has exactly one writer; sequence dependent edits when they cannot be split. `--worktree` isolates branches, not file ownership.
 - Do NOT install packages, run DB migrations on shared DBs, leave dev servers running, or run `git commit` / `git push` / external deployments unless explicitly authorized here.
 
 ANTI-SPIN & STOP RULES:
@@ -38,9 +46,8 @@ ANTI-SPIN & STOP RULES:
 - Maximum 2 attempts per failing command or approach. If blocked on attempt #2 with the same root cause, STOP immediately and report `STATUS: BLOCKED` with the exact error and your top 1-2 hypotheses.
 
 REQUIRED DETERMINISTIC VERIFICATION & DONE CRITERIA:
-1. <Exact unit/integration test(s) to add or update>
-2. Run `<exact typecheck / lint / test / build command(s)>` and confirm exit code 0 with real output.
-3. Confirm modified files match `FILE OWNERSHIP`.
+1. For code edits, run the relevant tests and other necessary checks; add tests only when needed. For docs, check relevant links, anchors and examples. Specify exact commands: `<commands>`.
+2. Confirm actual results and modified files match `FILE OWNERSHIP`.
 
 HANDOFF FORMAT (Write this exact structure as your final message):
 ### STATUS
@@ -54,13 +61,19 @@ DONE | BLOCKED
 
 ### ASSUMPTIONS_OR_RISKS
 - <Explicit list of any working assumptions, edge cases, or blockers; write "None" if none>
+
+### WORKTREE (required when using --worktree)
+- WORKTREE_PATH: <actual checkout>
+- BASE_COMMIT: <base revision>
+- MODIFIED_FILES: <all modified files>
+- UNTRACKED_FILES: <all untracked files>
 ```
 
 ---
 
 ## Template A2: Frontend Visual Layer & Design System — 太微化身 (`neon-executor`, `Model: inherit`)
 
-> Routing: Focus `neon-executor` (Aesthetic **40.0**, Maintainability **59.0**) strictly on **Design Tokens, CSS, layout, and core visual components**. Split frontend API clients, state/data adapters, mocks, and full Vitest/Playwright suites out to **Template A (GPT `Sol medium` / `Terra max`)** in parallel so AGY quota is spent on visual craft rather than non-visual plumbing. Follow with deterministic gates (`typecheck / test / build`), `厚土阵师·副手 (Terra xhigh)` read-only review, and `清风灵使 (Hydrogen)` screenshot QA.
+> Routing: Focus `neon-executor` (Aesthetic **40.0**, Maintainability **59.0**) strictly on **Design Tokens, CSS, layout, and core visual components**. Split frontend API clients, state/data adapters, mocks, and full Vitest/Playwright suites out to **Template A (GPT `Sol medium` / `Terra max`)** in parallel so AGY quota is spent on visual craft rather than non-visual plumbing. Follow with applicable deterministic checks, `厚土阵师·副手 (Terra xhigh)` read-only review, and `清风灵使 (Hydrogen)` screenshot QA. Commander inspects each worktree, integrates serially into the main checkout, verifies the integrated result, then cleans up worktrees.
 
 ```markdown
 ROLE & GOAL:
@@ -79,20 +92,21 @@ VISUAL & COMPATIBILITY LOCK:
 
 FILE OWNERSHIP & BOUNDARIES:
 - Allowed to create/modify ONLY: <exact frontend paths>
-- DO NOT TOUCH: <backend, lockfiles, unrelated modules>
+- DO NOT TOUCH: <backend, GPT-owned test files, lockfiles, unrelated modules>
+- Enforce strict single-writer ownership per test file and mixed component; sequence edits if layout and logic cannot be cleanly separated.
 - Do NOT spawn subagents, install packages, leave servers running, or run `git commit` / `git push`.
 
 REQUIRED DETERMINISTIC VERIFICATION:
-1. Add/update Vitest tests covering key interactions, accessibility, and edge states.
+1. Run existing relevant checks without editing test files owned by GPT.
 2. Run `<exact typecheck / test / build & static compatibility commands>` and confirm exit code 0.
 3. Return a concise text-only handoff (<= 30 lines): `STATUS / FILES_CHANGED / VERIFICATION / ASSUMPTIONS_OR_RISKS`.
 ```
 
 ---
 
-## Template B: Strict Read-Only Code Review / Heterogeneous Red-Team Audit (`gpt-6.1-terra` xhigh default; `gpt-6.2-sol` high for pre-release red-team)
+## Template B: Strict Read-Only Code Review / Heterogeneous Red-Team Audit (`gpt-6.1-terra` xhigh default; `gpt-6.2-sol` high for substantial code changes or code releases)
 
-> Routing: Use **`gpt-6.1-terra` (`-Effort xhigh -Sandbox read-only`)** as the fast default for routine PR/diff reviews, pure-text code/architecture audits, and doc-vs-code audits (106 tok/s, Maintainability 64.0). For **major feature completion or pre-release wrap-up**, run **`gpt-6.2-sol` (`-Effort high -Sandbox read-only`)** as a default heterogeneous red-team gate in parallel with `Terra max` test completion.
+> Routing: Use **`gpt-6.1-terra` (`-Effort xhigh -Sandbox read-only`)** as the fast default for routine PR/diff reviews, pure-text code/architecture audits, and doc-vs-code audits (106 tok/s, Maintainability 64.0). Only for **substantial code changes or code releases**, first complete and pass missing tests with `Terra max`, then run **`gpt-6.2-sol` (`-Effort high -Sandbox read-only`)** as the heterogeneous red-team review. Skip redundant test writing when coverage is already complete; docs-only changes use `Terra xhigh` review only. Run and pass applicable integrated checks before final review. If later integration or rework changes code before sign-off, rerun affected checks and perform an incremental review of those changes.
 
 ```markdown
 GOAL:
@@ -114,6 +128,9 @@ CONSTRAINTS:
 - Cite exact file paths, line numbers, and concrete failure scenarios + minimal fix for every finding.
 
 HANDOFF FORMAT:
+### REVIEWED_SNAPSHOT
+- Exact reviewed commit SHA, branch, and diff scope (including any uncommitted changes): <details>
+
 ### VERDICT
 APPROVE | CHANGES_REQUIRED
 
@@ -171,7 +188,7 @@ DONE | NEEDS_REVIEW | UNAVAILABLE | BLOCKED
 
 ## Template D: Targeted Rework (`codex-sol -SessionId <uuid>`)
 
-> Only valid when the original session was launched with `-Persist` (or `-Worktree`). Do **not** pass `-Sandbox`, `-AddDir`, or `-Worktree` on resume; if sandbox/directory scope must change, spawn a fresh worker session instead.
+> Only valid when the original session was launched with `-Persist` (or `-Worktree`). Use a distinct `--output-file` for each worker and attempt; acceptance requires launcher exit 0 and an acceptable structured `STATUS` / `VERDICT` (exit 0 can still publish `BLOCKED`). Do **not** pass `-Sandbox`, `-AddDir`, or `-Worktree` on resume; if sandbox/directory scope must change, spawn a fresh worker session instead.
 
 ```markdown
 REWORK TARGET:
@@ -193,11 +210,11 @@ REQUIRED VERIFICATION:
 
 ## Template E: Final Gatekeeper / Specialist Dispatch — 太微化身 (`neon-executor`, `Model: inherit`)
 
-> **Two-Tier Funnel Gate**: Dispatch `neon-executor` **ONLY** after deterministic checks (`lint/test/build/hard-scan`) and `清风灵使 (hydrogen-executor)` first-pass screening have already cleared routine issues—OR for high-stakes architecture/security/multimodal final verdicts where loading heavy media/context into the main Commander session would bloat it.
+> **Two-Tier Funnel Gate**: Dispatch `neon-executor` **ONLY** after deterministic checks (`lint/test/build/hard-scan`) and `Terra xhigh` text/code first-pass screening and `Hydrogen (hydrogen-executor)` visual/screenshot first-pass screening, as applicable, have cleared routine issues; reserve final verdicts for high-stakes architecture/security or multimodal work.
 
 ```markdown
 ROLE & OBJECTIVE:
-You are acting as 太微化身 (Deputy Final Gatekeeper) for 太微掌教 (Commander). Deterministic checks and first-pass screening are complete. Perform a high-bar, independent final verdict on <target architecture / security diff / hero visual / video segment / heavy doc> so the Commander can decide without loading raw media or bulky artifacts into main context.
+You are acting as 太微化身 (Deputy Final Gatekeeper) for 太微掌教 (Commander). Deterministic checks and first-pass screening are complete. Perform a high-bar, independent final audit on <high-risk architecture or security diff / hero visual / video segment> so the Commander can decide without loading raw media or bulky artifacts into main context. Architecture decisions remain with the Commander. Standalone design documents and routine text reviews stay with GPT (`Terra xhigh` / `Sol high`); Neon is limited to visual frontend work and high-risk architecture/security or multimodal final audits.
 
 INPUTS TO INSPECT:
 - <exact file path(s)>

@@ -21,10 +21,10 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 |---|---|---|---|---|---|---|---|
 | **L0 · 主控** | **太微掌教**（掌教） | **Gemini 4 Neon (High)** | 主会话（本人） | AGY | 可维护性 **59.0**、审美 **40.0**、推理 **90.0**、全局把控 | **除 `scratch/` 与 ≤10 行紧急修补外，主会话禁直接改仓库代码/测试/文档**；严禁浪费在海量读文件、反复试错或吞图片/视频上 | 需求拆解、架构与共享契约、工单编写、并发编排、`git diff` 与可维护性把关、最终拍板 |
 | **L1 · 前端视觉主力 / 终审** | **太微化身**（化身） | **`neon-executor`** *(Neon High 子代理)* | `invoke_subagent` (`neon-executor`, `inherit`) | AGY *(高质独立上下文)* | 同主控级 **审美 40.0**、可维护性 **59.0**、深度推理 **90.0**；独立上下文不污染主会话 | 成本高（~3× 灵使）；**严禁拿来替代灵使做初检/侦察，严禁包揽前端非视觉逻辑/单测、纯文本 README/CHANGELOG 或常规后端** | **① 前端视觉主力**：Design Token、主题配色、CSS、布局与核心视觉组件施工；<br>**② 终审**：高风险架构/安全/并发终审、核心页面视觉与重度多模态终审；回传简洁纯文本交工单 |
-| **L2 · 后端与非视觉主力 / 红队** | **烈阳剑尊**（剑尊） | **GPT-6.2 Sol** *(`medium` 主力 / `high` 攻坚与红队)* | `codex-sol -Model gpt-6.2-sol -Effort medium\|high` | ChatGPT 订阅 | 后端 **63.0–64.3**、工程执行力极强、内置 `image_gen` + `view_image` | 偏慢（51 tok/s）、可维护性弱（50–52）、**审美弱（25–27）**；**禁止主导前端 UI/CSS/页面视觉设计**；**死禁 `xhigh`/`max`** | **`medium`**：后端多文件功能开发、后端重构、工程脚本、**前端非视觉逻辑（API Client / 状态管理 / 数据适配 / Mock / 自动化测试，禁碰 CSS/布局）**、订阅内生图与自检。<br>**`high`**：疑难 bug 排查、复杂核心算法、**大改动/上线前默认并发异构只读红队** |
-| **L3 · 看图初检 / 极速探路** | **清风灵使**（灵使） | **`hydrogen-executor`** *(Hydrogen High 子代理)* | `invoke_subagent` (`hydrogen-executor`, `flash`) | AGY *(轻量极速)* | 极速 **91 tok/s**（剑尊近 2 倍速）、**审美 36.0**（超 GPT 10+ 分）、代码边界理解 23/25 | 后端「查询与数据转换」极弱（**7.6/100**）；长链条连续性弱（3.1/9）；**禁截胡后端/服务层修复、测试脚本修复、纯文本代码审计与长文档编写** | **实测截图视觉初检**、10 秒级极速仓库探路、1–2 文件 UI 样式微调（非视觉代码修改与纯文本审计统一转交 `Terra xhigh`） |
-| **L4 · 常规审查 / 杂活与单测主力** | **厚土阵师**（阵师） | **GPT-6.1 Terra** *(`xhigh` 副手与杂活 / `max` 后端与单测)* | `codex-sol -Model gpt-6.1-terra -Effort xhigh\|max` | ChatGPT 订阅 | **`xhigh`**：**106 tok/s**（剑尊 2 倍速）、**可维护性 64.0（全场顶尖，高出 Sol 12 分）**、成本近半（\$5.84）；<br>**`max`**：后端 **56.6**、知识 **85.0**、76 tok/s | **前端（57.4）与审美（21.0）极弱，严禁写前端 UI/CSS**；**`max` 可维护性反跌至 53.0 且慢很多，审查绝不开 `max`** | **`xhigh`（高频副手）**：**日常 PR / `git diff` 只读审查、纯文本代码/架构审计、后端/服务层与测试脚本单点修复、README / CHANGELOG / 发版文档与杂活脚本**；<br>**`max`（后端基建与单测）**：从零写复杂后端逻辑、SQL/ETL/数据管道、**大改动收尾补齐前后端单元测试与回归测试** |
-| **备用** | **微月杂役**（杂役） | **GPT-6 Luna** *(`xhigh`)* | `codex-sol -Model gpt-6-luna -Effort xhigh` | ChatGPT 订阅 | 极速 **185 tok/s**、极低价（\$0.87） | 推理与后端偏弱；`max` 反而比 `xhigh` 分低更慢 | 可选备用：仅限零逻辑判断的纯机械批处理（批量改名、固定格式转换）。带一点逻辑即交阵师或灵使 |
+| **L2 · 后端与非视觉主力 / 红队** | **烈阳剑尊**（剑尊） | **GPT-6.2 Sol** *(`medium` 主力 / `high` 攻坚与红队)* | `codex-sol -Model gpt-6.2-sol -Effort medium\|high` | ChatGPT 订阅 | 后端 **63.0–64.3**、工程执行力极强、内置 `image_gen` + `view_image` | 偏慢（51 tok/s）、可维护性弱（50–52）、**审美弱（25–27）**；**禁止主导前端 UI/CSS/页面视觉设计**；**死禁 `xhigh`/`max`** | **`medium`**：后端多文件功能开发、后端重构、工程脚本、**前端非视觉逻辑（API Client / 状态管理 / 数据适配 / Mock / 自动化测试，禁碰 CSS/布局）**、订阅内生图与自检。<br>**`high`**：疑难 bug 排查、复杂核心算法、**重大代码改动或代码发版收尾的只读异构红队** |
+| **L3 · 看图初检 / 极速探路** | **清风灵使**（灵使） | **`hydrogen-executor`** *(Hydrogen High 子代理)* | `invoke_subagent` (`hydrogen-executor`, `flash`) | AGY *(轻量极速)* | 极速 **91 tok/s**（剑尊近 2 倍速）、**审美 36.0**（超 GPT 10+ 分）、代码边界理解 23/25 | 后端「查询与数据转换」极弱（**7.6/100**）；长链条连续性弱（3.1/9）；**禁截胡后端/服务层修复、测试脚本修复、纯文本代码审计与长文档编写** | **实测截图视觉初检**、≤10 秒且 ≤2–3 文件微探测、1–2 文件 UI 样式微调（非视觉代码修改与纯文本审计统一转交 `Terra xhigh`） |
+| **L4 · 常规审查 / 杂活与单测主力** | **厚土阵师**（阵师） | **GPT-6.1 Terra** *(`xhigh` 副手与杂活 / `max` 后端与单测)* | `codex-sol -Model gpt-6.1-terra -Effort xhigh\|max` | ChatGPT 订阅 | **`xhigh`**：**106 tok/s**（剑尊 2 倍速）、**可维护性 64.0（全场顶尖，高出 Sol 12 分）**、成本近半（\$5.84）；<br>**`max`**：后端 **56.6**、知识 **85.0**、76 tok/s | **前端（57.4）与审美（21.0）极弱，禁止设计 UI/CSS；仅可按锁定 Token 与组件组装常规页面**；**`max` 可维护性反跌至 53.0 且慢很多，审查绝不开 `max`** | **`xhigh`（高频副手）**：**日常 PR / `git diff` 只读审查、纯文本代码/架构审计、后端/服务层与测试脚本单点修复、README / CHANGELOG / 发版文档与杂活脚本**；<br>**`max`（后端基建与单测）**：从零写复杂后端逻辑、SQL/ETL/数据管道、**大改动收尾补齐前后端单元测试与回归测试** |
+| **备用** | **微月杂役**（杂役） | **GPT-6 Luna** *(`xhigh`)* | `codex-sol -Model gpt-6-luna -Effort xhigh` | ChatGPT 订阅 | 极速 **185 tok/s**、极低价（\$0.87） | 推理与后端偏弱；`max` 反而比 `xhigh` 分低更慢 | 可选备用：仅限零逻辑判断的纯机械批处理（批量改名、固定格式转换）。带一点逻辑即交阵师（Terra xhigh） |
 
 ---
 
@@ -32,14 +32,15 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 1. **视觉 vs 逻辑硬拆轨 + 主会话严禁顺手改仓库文件（把 GPT 订阅池吃满）**：
    - **主会话（太微掌教）除 `scratch/` 与 ≤10 行紧急修补外，禁止直接对仓库业务代码、测试、README/CHANGELOG 动刀**，只做架构锁契约、派工、审查把关与收口，防止主上下文膨胀；
-   - **前端任务必须拆成「视觉层 + 非视觉逻辑/测试层」双轨并行**：`太微化身 (neon-executor, 审美 40.0)` 只负责 Design Token、CSS、布局与核心视觉组件；前端中的 **API Client、TS 类型与状态管理、数据适配器、Mock 数据、Playwright/Vitest 单测与构建脚本** 默认并行拆单交给 **`烈阳剑尊·中境 (Sol medium)` 或 `厚土阵师·筑 (Terra max)`**（工单锁死 `DO NOT TOUCH: *.css / layout`）；**严禁让 GPT 主导前端 UI / CSS / 配色 / 布局**；
+   - **前端视觉基础与批量施工分工**：`太微化身 (neon-executor)` 建立 Design Tokens、主题 CSS、核心布局及 1–2 个旗舰参考页面；其余常规 CRUD/表单/表格页严格复用锁定 Token 与组件，不新造 CSS/配色，与 API Client、TS 类型、状态/适配器、Mock、Vitest/Playwright 与构建脚本按文件单写者并行交 `Sol medium` / `Terra max`。混合文件无法拆开时串行；交付后 `Hydrogen` 截图初检，仅发现视觉缺陷时定向交 `neon-executor` 润色；
    - **后端、服务层单点修复、测试脚本、纯文本代码审计与文档（README/CHANGELOG/发版说明）一律优先走 GPT 池**（`Terra xhigh` / `Terra max` / `Sol medium`），严禁因 `invoke_subagent` 省一步写工单文件而把这些活惯性派给 `清风灵使`、`太微化身` 或主会话自己改。
 2. **两级漏斗硬锁 + 三级代码审查漏斗 + 大改动收尾双路 GPT 必选**：
    - 无论用户怎么强调“务必超级严格审查”，**绝不允许跳过确定性检查和便宜梯队直接全量派 `太微化身 (neon-executor)` 做初检/抽帧/常规审查**！
-   - 标准质量与审查漏斗：**① 机器确定性门禁（`lint / typecheck / build / unit test`）→ ② 常规 AI 初筛（日常 `git diff` / PR 审查与纯文本代码审计默认派 `厚土阵师·副手 (Terra xhigh, 106 tok/s, 可维护性 64.0)`；截图/视觉初检派 `清风灵使 (Hydrogen, 91 tok/s, 审美 36.0)`）→ ③ 大改动/发版前收尾默认同轮并发 2 路 GPT：`厚土阵师·筑 (Terra max)` 补齐边界单测与回归测试 + `烈阳剑尊·高境 (Sol high, 只读)` 做并发/安全/边界异构红队；仅最高风险架构安全决策或核心页面/重度多模态终审，才升级派 `太微化身 (neon-executor)`**。
+   - 标准漏斗：**① 按任务运行确定性检查 → ② `Terra xhigh` 初筛文本/代码，`Hydrogen` 初筛截图/视觉 → ③ 仅重大代码改动或代码发版收尾走双 GPT：`Terra max` 补齐所缺测试并通过后，`Sol high` 只读红队；覆盖已足则不重复写测试。纯文档变更仅 `Terra xhigh` 审查。最高风险架构/安全或核心页面/重度多模态终审才升级 `neon-executor`**。
 3. **双账单池最大化协同（能走 GPT 的纯文本工程活一律走 `codex-sol`）**：
-   - **AGY 侧只花在刀刃上**：架构决策、核心前端 UI 视觉施工与终审交 `太微化身 (neon-executor)`；看图视觉初检、10 秒级极速探路与 1–2 文件 UI 样式微调交 `清风灵使 (Hydrogen)`；
-   - **Codex 订阅侧吃下全部重工程与纯文本体力活**：后端开发、SQL/ETL、前端非视觉逻辑与单测交 `烈阳剑尊 (Sol medium)` / `厚土阵师·筑 (Terra max)`；日常只读 Code Review、纯文本审计、后端/测试单点修复、README/CHANGELOG 与杂活脚本交 `厚土阵师·副手 (Terra xhigh)`；疑难排查、上线前异构红队与订阅生图交 `烈阳剑尊 (Sol medium/high)`。
+   - **AGY 侧只花在刀刃上**：架构决策由 `太微掌教` 拍板；`太微化身 (neon-executor)` 仅负责前端视觉施工，以及高风险架构/安全或核心视觉/重度多模态终审，不负责独立设计文档或常规文本审查（交 `Terra xhigh` / `Sol high`）；截图视觉初检、≤10 秒且 ≤2–3 文件微探测与 1–2 文件 UI 样式微调交 `Hydrogen`；
+   - **深度侦察与草稿先行**：≥5 文件阅读、日志/历史考古和根因审计交 `Terra xhigh`（复杂根因用 `Sol high`），回传 ≤30 行结构化交接；设计文档、PRD、共享契约、迁移方案、评审包与 >30 行 README/CHANGELOG 先交 `Sol high`（架构/红队规格）或 `Terra xhigh`（文档/变更日志）起草，掌教审阅决策。安装 `codex-sol` 时，常驻规则在普通会话亦默认执行此纯文本分流。
+   - **Codex 订阅侧吃下全部重工程与纯文本体力活**：后端开发、SQL/ETL、前端非视觉逻辑与单测交 `烈阳剑尊 (Sol medium)` / `厚土阵师·筑 (Terra max)`；日常只读 Code Review、纯文本审计、后端/测试单点修复、README/CHANGELOG 与杂活脚本交 `厚土阵师·副手 (Terra xhigh)`；疑难排查、重大代码改动或代码发版的异构红队与订阅生图交 `烈阳剑尊 (Sol medium/high)`。
 4. **本尊零媒体原则**：
    - 图片、截图、视频帧、巨型日志**绝不读进掌教主会话上下文**（除非用户明确点名主会话直接看）。全部留在一次性子代理/外门上下文消化，只向掌教回报 ≤30 行的结构化纯文本交工单 + 文件路径。
 5. **严禁手动把 `-TimeoutSec` 压到 600 秒以下**：
@@ -54,18 +55,17 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 ## 3. 通用软件工程协作闭环
 
 ### 标准并发开发流水线（Git 仓库）
-1. **侦察与契约先行**：派 1–2 路 `清风灵使` 快速摸清相关模块，掌教产出 ≤30 行的共享契约（数据结构、接口签名、文件路径、样式 Token），所有并发工单共同引用，杜绝多路接口字段名打架。
+1. **按需侦察与契约**：仅上下文不足时侦察；≥5 文件、日志/历史及根因审计交 `Terra xhigh` / `Sol high`，≤10 秒、≤2–3 文件微探测可交 `Hydrogen`。已知的小文档或单文件修改不强制侦察；有并发依赖时由掌教锁定 ≤30 行共享契约。
 2. **共享资源单点串行**：依赖安装（`npm/pip/cargo install`）、lockfile 修改、数据库迁移、共享测试端口、整包构建**严禁多路并发争抢**——由掌教先统一就绪环境，工单明令禁止并发力工私自改共享环境或常驻起服务。
-3. **并发拆单与隔离施工（默认多路并发，避免单路串行）**：
-   - **拆单优先**：凡后端模块、前端非视觉逻辑（API/状态/Mock/单测）、文档或测试包可拆成 **2–4 个独立文件集合** 时，**默认同轮并发派出多路 `codex-sol`**（与前端 `太微化身` 视觉施工并行推进），禁止习惯性单路串行；
-   - **同仓强耦合写代码**：外门 **≤ 4 路**（`Sol high` 建议 ≤ 2–3 路），文件零重叠可直接并发，存在跨文件/分支潜在重叠时显式加 **`--worktree` / `-Worktree`** 隔离；
-   - **零耦合独立批量**（独立脚本/文档/单测/批量生图/只读审查）：外门常规 **6 路**，大批量可拉到 **8–10 路**（遇 429 自动退避降速）；
+3. **按工作量拆单与隔离施工**：
+   - **拆单优先**：仅当后端、非视觉前端、文档或测试有足够独立工作量值得多次冷启动时，才将 2–4 个不重叠文件集合并行交 `codex-sol`；不要为两个微小修改拆出两个力工；
+   - **同仓强耦合写代码**：外门 **≤ 4 路**（`Sol high` 建议 ≤ 2–3 路），文件零重叠可直接并发；隔离并行分支用 **`--worktree` / `-Worktree`**，但重叠路径仍须单一写者并串行，不能靠 worktree 隐藏写冲突；
+   - **零耦合独立批量**（独立脚本/文档/单测/批量生图/只读审查）：外门常规 **6 路**，大批量可拉到 **8–10 路**（遇 429 由掌教队列有界退避、减少并发并限制重试；启动器不内置此调度）；
    - **内门 AGY 池**（灵使 / 化身 / 浏览器）：遵守全局规则 `antigravity-subagent-dispatch.md`（平时 2，独立 3 份批量临时 3），并与外门错峰流水线接力（外门先交工、内门先初检，不干等）。
 4. **机器门禁 → 双路 GPT 收口 → diff 把关 → 收口清理**：
-   - 力工交工前必须跑通工单指定的确定性验证命令（`lint / typecheck / test / build`）；**测试未过不进 AI Code Review**；
-   - **重大功能收尾 / 发版前默认同轮并发 2 路 GPT**：`厚土阵师·筑 (Terra max)` 补齐边界单测与回归测试 + `烈阳剑尊·高境 (Sol high, 只读)` 做并发/安全/边界异构红队；日常小改动走 `厚土阵师·副手 (Terra xhigh, 只读)` 即可；
-   - 掌教只读 `-OutputFile` 交工单 + `git diff --stat` / 关键 hunk 把关可维护性；
-   - 用 `-Worktree` 并发改完合入主干并验证后，**当场清理临时 worktree**；
+   - 力工按任务跑通工单指定检查：代码改动运行相关测试/构建，文档检查链接、锚点和示例；集成完成后须对集成结果运行适用检查并通过，才进入最终 AI 审查。审查交接记录实际审查的 commit SHA、分支和 diff 范围；签署验收前若后续集成或返工修改代码，须重跑受影响检查并对后续改动进行增量审查；
+   - **仅重大代码改动或代码发版收尾走双 GPT**：`Terra max` 补齐缺失测试并通过后，`Sol high` 只读红队；覆盖完整则不重复写测试。纯文档变更与日常小改动走 `Terra xhigh` 只读审查；
+   - worktree 力工须在交接中报告 `WORKTREE_PATH`、`BASE_COMMIT`、修改文件及未跟踪文件；掌教逐个检查 worktree 内容，串行集成至主检出，运行集成验证，再清理临时 worktree；普通力工也需检查 `-OutputFile` 与 diff；
    - **授权边界**：本地改代码与跑测试属于默认施工授权；`git commit`、`git push`、部署、删库、调用真实线上/付费外部接口必须有用户显式授权。
 
 ---
@@ -99,11 +99,11 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 ### 关键机制与约束
 - **默认即焚 `--ephemeral`**：不写 `~/.codex/sessions` 几十 MB 垃圾日志；仅预计需 1–2 轮同会话返工时才显式传 **`-Persist` / `--persist`**；
-- **`-Worktree` / `--worktree`**：Codex CLI 禁止 `--worktree` 与 `--ephemeral` 或 `resume` 混用；传 `-Worktree` 时自动持久化，且与 `-SessionId` / `-Ephemeral` 互斥；
+- **包装器参数约束**：`codex-sol` 的 `--worktree` 自动持久化，包装器拒绝它与 `--session-id` 或 `--ephemeral` 同用；包装器也拒绝 `--persist` 与 `--ephemeral` 同用。这些限制属于包装器，不能推断为原生 CLI 的限制；
 - **`-SessionId` / `--session-id`（`resume`）**：不可覆盖 `-Sandbox` 或 `-AddDir`（需要改沙箱请起新会话，`codex-sol` 会直接拦截报错）；
 - **多路径传参**：支持用分号拼接多个 `-Image` 或 `-AddDir`（如 `-Image "a.png;b.png"`），macOS/Python 版也支持重复传 `--image a.png --image b.png`；
-- **原子交工发布与路径防呆**：`codex-sol` 启动前拦截同路径（`OutputFile` 与 `PromptFile`/`Image` 冲突）与符号链接目标，**绝不预删已有文件**；运行期写唯一 `.tmp`，仅 `exit 0` 后原子落盘，失败自动删 `.tmp` 并保留原文件（返工轮次建议换新交工单文件名，如 `task.r2.handoff.md`，并以退出码判断成败）；
-- **Desktop 100% 免疫回收（`codex-gc`）**：默认 `DRY_RUN`，传 `-Apply` / `--apply` 才真删；逐级校验祖先路径拒绝符号链接/联接点，**只清理明确归属 `codex_exec` / `codex-sol` 且超过保留期的会话日志与生图目录**，对 Codex Desktop 会话/归档/生图、未证明历史目录、项目工作区、`auth.json`、`config.toml`、`sqlite` 库及 24 小时内新文件 100% 免疫。
+- **原子交工发布与路径防呆**：`codex-sol` 启动前拦截同路径（`OutputFile` 与 `PromptFile`/`Image` 冲突）与符号链接目标，**绝不预删已有文件**；运行期写唯一 `.tmp`，仅 `exit 0` 后原子落盘，失败自动删 `.tmp` 并保留原文件（每个力工及每次尝试必须使用不同 `--output-file`；验收同时检查启动器 `exit 0` 和交工单的 `STATUS` / `VERDICT`，`STATUS: BLOCKED` 即使退出码为 0 也不算完成）；
+- **Desktop 100% 免疫缓存回收（`codex-gc`）**：Python 与 Windows 版均读取 `CODEX_HOME`（默认 `~/.codex`），报告中打印实际 `Codex Home`；默认 `DRY_RUN`，传 `-Apply` / `--apply` 才删除。扫描及删除前检查各级祖先，拒绝符号链接和 Windows 重解析点/联接点；会话和生图缓存仅回收已证明 CLI 归属且超过保留期的目标，保护 Desktop 会话、归档与生图、项目工作区、`auth.json`、`config.toml` 和 SQLite 数据库。另行显式启用 `--include-scratch` / `-IncludeScratch` 时，`scratch/sol-tasks` 下的 `.md`、`.txt`、`.json`、`.log`、`.tmp` 文件按路径、扩展名和 `--scratch-days` / `-ScratchDays` 年龄阈值判定过期并删除，不要求 CLI 归属证明。
 
 ```powershell
 # ===== Windows (PowerShell) =====
@@ -143,5 +143,5 @@ codex-gc --apply --image-days 7 --session-days 7
 
 1. **锁死架构与假设红线**：6.2 Sol 默认倾向自行做假设推进；工单必须锁死 `GOAL`、`CONTEXT`、`DESIGN & ARCHITECTURE LOCK`、`FILE OWNERSHIP`、`DO NOT TOUCH`，并声明缺前置契约立刻停手报 `STATUS: BLOCKED`。
 2. **禁止写旧式“保持简洁 / be concise”**：改为明确要求固定交工结构（`STATUS` / `FILES_CHANGED` / `VERIFICATION` / `ASSUMPTIONS_OR_RISKS`）。
-3. **显式写死必写测试、必跑命令与非交互参数**，以及**原地打转熔断器**（同一报错最多尝试 2 次，第 2 次同根因失败立刻停手报 `STATUS: BLOCKED`）。
+3. **显式写明按任务需要的测试、检查命令与非交互参数**，以及**原地打转熔断器**（同一报错最多尝试 2 次，第 2 次同根因失败立刻停手报 `STATUS: BLOCKED`）。
 4. **内置生图（零媒体进掌教）**：剑尊内置 `image_gen` 单次最多 5 张参照图、不带精确像素参数（指定比例/构图，如需精确像素显式授权本地等比缩放；≥6 参照图需用户显式授权 API 模式），生成后由剑尊 `view_image` 自检搬运并只回纯文本交工单 → 常规复核交 `清风灵使` → 核心大片终审再交 `太微化身`。

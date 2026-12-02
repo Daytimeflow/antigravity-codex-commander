@@ -110,7 +110,7 @@ def is_same_file_target(output_raw: Path, input_path: Path) -> bool:
 
 
 def has_symlink_ancestor(target: Path) -> bool:
-    cur = Path(os.path.abspath(str(target)))
+    cur = target.absolute()
     while True:
         if cur.is_symlink():
             return True
@@ -425,10 +425,14 @@ def main() -> int:
             with act_lock:
                 idle_sec = now - last_activity[0]
             if args.timeout_sec > 0 and (now - start_ts) >= args.timeout_sec:
+                if proc.poll() is not None:
+                    break
                 timed_out = True
                 timeout_reason = f"wall-clock limit ({args.timeout_sec}s)"
                 break
             if args.idle_timeout_sec > 0 and idle_sec >= args.idle_timeout_sec:
+                if proc.poll() is not None:
+                    break
                 timed_out = True
                 timeout_reason = f"idle/no-output hang limit ({args.idle_timeout_sec}s)"
                 break
@@ -448,7 +452,8 @@ def main() -> int:
 
         # Register ONLY newly created codex-sol sessions whose UUID came from CLI banner
         if (not args.session_id) and captured_session_id:
-            codex_home = Path(os.environ.get("CODEX_HOME", str(Path.home() / ".codex")))
+            codex_home_env = os.environ.get("CODEX_HOME", "")
+            codex_home = Path(codex_home_env).expanduser().absolute() if codex_home_env.strip() else Path.home() / ".codex"
             reg_path = codex_home / ".codex-sol-owned-sessions.txt"
             if not append_owned_session(reg_path, captured_session_id):
                 sys.stderr.write(

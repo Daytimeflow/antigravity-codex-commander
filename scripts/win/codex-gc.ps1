@@ -20,7 +20,11 @@ $utf8NoBom = [System.Text.UTF8Encoding]::new($false)
 $OutputEncoding = $utf8NoBom
 
 $now = Get-Date
-$codexHome = Join-Path $env:USERPROFILE ".codex"
+$codexHome = if (-not [string]::IsNullOrWhiteSpace($env:CODEX_HOME)) {
+    $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($env:CODEX_HOME.Trim())
+} else {
+    Join-Path $env:USERPROFILE ".codex"
+}
 $agBrain = Join-Path $env:USERPROFILE ".gemini\antigravity\brain"
 $ownedRegistryPath = Join-Path $codexHome ".codex-sol-owned-sessions.txt"
 
@@ -408,6 +412,7 @@ if ($IncludeScratch -and (Test-Path -LiteralPath $agBrain -PathType Container) -
 
 $mode = if ($Apply) { "APPLIED" } else { "DRY_RUN (no files deleted; pass -Apply to reclaim)" }
 Write-Output "=== CODEX-GC REPORT (DESKTOP-PROTECTED) | MODE: $mode | $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') ==="
+Write-Output "Codex Home: $codexHome"
 $summary | Format-Table -AutoSize
 
 $procs = @(Get-Process -Name "codex*" -ErrorAction SilentlyContinue)
