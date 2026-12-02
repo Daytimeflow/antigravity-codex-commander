@@ -1,0 +1,390 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Antigravity Codex Commander Architecture</title>
+  <desc id="banner-desc">Three-column left-to-right orchestration architecture connecting Google Antigravity (AGY) Gemini agents through Dual Transport Bus (Cospan CLI and codex-sol) to OpenAI Codex CLI Worker Fleet, protected by codex-gc Desktop-Safe Cache GC.</desc>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-grid: #1e293b;
+      --mask: #0f172a;
+      --divider: rgba(148, 163, 184, 0.20);
+      --text: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --arrow: #64748b;
+      --arrow-active: #38bdf8;
+      --arrow-bus: #fb923c;
+      --arrow-return: #34d399;
+
+      --color-primary-fill: rgba(8, 51, 68, 0.56);
+      --color-primary-stroke: #22d3ee;
+      --color-primary-soft: rgba(34, 211, 238, 0.16);
+      --color-primary-text: #67e8f9;
+
+      --color-highlight-fill: rgba(30, 58, 138, 0.48);
+      --color-highlight-stroke: #38bdf8;
+      --color-highlight-soft: rgba(56, 189, 248, 0.18);
+      --color-highlight-text: #7dd3fc;
+
+      --color-connector-fill: rgba(124, 45, 18, 0.44);
+      --color-connector-stroke: #fb923c;
+      --color-connector-soft: rgba(251, 146, 60, 0.16);
+      --color-connector-text: #fdba74;
+
+      --color-accent-fill: rgba(120, 53, 15, 0.38);
+      --color-accent-stroke: #fbbf24;
+      --color-accent-soft: rgba(251, 191, 36, 0.16);
+      --color-accent-text: #fcd34d;
+
+      --color-secondary-fill: rgba(6, 78, 59, 0.48);
+      --color-secondary-stroke: #34d399;
+      --color-secondary-soft: rgba(52, 211, 153, 0.16);
+      --color-secondary-text: #6ee7b7;
+
+      --color-tertiary-fill: rgba(76, 29, 149, 0.44);
+      --color-tertiary-stroke: #a78bfa;
+      --color-tertiary-soft: rgba(167, 139, 250, 0.18);
+      --color-tertiary-text: #c4b5fd;
+
+      --color-alert-fill: rgba(136, 19, 55, 0.36);
+      --color-alert-stroke: #fb7185;
+      --color-alert-soft: rgba(251, 113, 133, 0.15);
+      --color-alert-text: #fda4af;
+
+      --color-neutral-fill: rgba(30, 41, 59, 0.72);
+      --color-neutral-stroke: #475569;
+
+      --region-agy-fill: rgba(8, 51, 68, 0.16);
+      --region-bus-fill: rgba(124, 45, 18, 0.14);
+      --region-codex-fill: rgba(6, 78, 59, 0.15);
+    }
+
+    text {
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', 'Helvetica Neue', sans-serif;
+    }
+
+    .mono {
+      font-family: 'SF Mono', 'JetBrains Mono', 'Menlo', monospace;
+    }
+
+    .title-main {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      fill: var(--text);
+    }
+
+    .title-sub {
+      font-size: 12px;
+      font-weight: 500;
+      fill: var(--text-muted);
+    }
+
+    .pill-text {
+      font-size: 11px;
+      font-weight: 600;
+      fill: var(--text-secondary);
+    }
+
+    .region-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--text);
+    }
+
+    .card-tier {
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .card-model {
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 10.5px;
+      font-weight: 400;
+      fill: var(--text-muted);
+    }
+
+    .bus-tag {
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .bus-cmd {
+      font-size: 10.2px;
+      font-weight: 600;
+    }
+
+    .arrow-badge-text {
+      font-size: 9.5px;
+      font-weight: 600;
+    }
+
+    .arrow-badge-text.mono {
+      font-size: 8.8px;
+    }
+
+    .return-text {
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--color-secondary-text);
+    }
+
+    .guard-title {
+      font-size: 13px;
+      font-weight: 700;
+      fill: var(--text);
+    }
+
+    .guard-sub {
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      fill: var(--color-alert-text);
+    }
+
+    .guard-pill-text {
+      font-size: 10.5px;
+      font-weight: 600;
+      fill: var(--text-secondary);
+    }
+  </style>
+
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="var(--bg-grid)" stroke-width="0.6" />
+    </pattern>
+
+    <marker id="arrow-active" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0.5, 9 3.5, 0 6.5" fill="var(--arrow-active)" />
+    </marker>
+
+    <marker id="arrow-bus" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0.5, 9 3.5, 0 6.5" fill="var(--arrow-bus)" />
+    </marker>
+
+    <marker id="arrow-return" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto">
+      <polygon points="0 0.5, 9 3.5, 0 6.5" fill="var(--arrow-return)" />
+    </marker>
+  </defs>
+
+  <!-- 1. Background + Architectural Grid -->
+  <rect width="1280" height="640" fill="var(--bg)" />
+  <rect width="1280" height="640" fill="url(#grid)" />
+
+  <!-- 2. Region Boundaries (Dashed Containers) -->
+  <!-- Column 1: AGY Policy Brain & Visual Tier -->
+  <rect x="44" y="148" width="352" height="364" rx="12" fill="var(--region-agy-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.25" stroke-dasharray="7,4" />
+  <circle cx="64" cy="166" r="4" fill="var(--color-primary-stroke)" />
+  <text x="76" y="170" class="region-label" fill="var(--color-primary-text)">AGY POLICY BRAIN &amp; VISUAL TIER · GEMINI</text>
+
+  <!-- Column 2: Dual Transport Bus -->
+  <rect x="488" y="148" width="304" height="364" rx="12" fill="var(--region-bus-fill)" stroke="var(--color-connector-stroke)" stroke-width="1.25" stroke-dasharray="7,4" />
+  <circle cx="508" cy="166" r="4" fill="var(--color-connector-stroke)" />
+  <text x="520" y="170" class="region-label" fill="var(--color-connector-text)">DUAL TRANSPORT BUS</text>
+
+  <!-- Column 3: Codex Worker Fleet -->
+  <rect x="884" y="148" width="352" height="364" rx="12" fill="var(--region-codex-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.25" stroke-dasharray="7,4" />
+  <circle cx="904" cy="166" r="4" fill="var(--color-secondary-stroke)" />
+  <text x="916" y="170" class="region-label" fill="var(--color-secondary-text)">CODEX WORKER FLEET · CHATGPT SUB</text>
+
+  <!-- 3. Connection Arrows & Corridors -->
+  <!-- Flow 1: L0 Chief Architect -> Dual Transport Bus -->
+  <path d="M 380,231 L 442,231 L 442,267 L 502,267" fill="none" stroke="var(--arrow-active)" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#arrow-active)" />
+  <path d="M 442,267 L 442,415 L 502,415" fill="none" stroke="var(--arrow-active)" stroke-width="1.75" stroke-linejoin="round" marker-end="url(#arrow-active)" />
+  <circle cx="442" cy="267" r="3" fill="var(--arrow-active)" />
+
+  <!-- Flow 2: Dual Transport Bus -> Codex Worker Fleet -->
+  <path d="M 776,267 L 838,267" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" />
+  <path d="M 776,415 L 838,415" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" />
+  <path d="M 838,231 L 838,451" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" />
+  <path d="M 838,231 L 898,231" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" marker-end="url(#arrow-bus)" />
+  <path d="M 838,341 L 898,341" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" marker-end="url(#arrow-bus)" />
+  <path d="M 838,451 L 898,451" fill="none" stroke="var(--arrow-bus)" stroke-width="1.75" marker-end="url(#arrow-bus)" />
+  <circle cx="838" cy="267" r="3" fill="var(--arrow-bus)" />
+  <circle cx="838" cy="341" r="3" fill="var(--arrow-bus)" />
+  <circle cx="838" cy="415" r="3" fill="var(--arrow-bus)" />
+
+  <!-- Flow 3: Top Return Corridor (Codex Worker Fleet -> AGY Policy Brain) -->
+  <path d="M 1060,148 L 1060,124 L 220,124 L 220,145" fill="none" stroke="var(--arrow-return)" stroke-width="1.5" stroke-dasharray="5,4" stroke-linejoin="round" marker-end="url(#arrow-return)" />
+
+  <!-- Corridor 1 Badge: Pure-Text Offload -->
+  <rect x="401" y="186" width="82" height="34" rx="7" fill="var(--mask)" />
+  <rect x="401" y="186" width="82" height="34" rx="7" fill="var(--color-highlight-soft)" stroke="var(--color-highlight-stroke)" stroke-width="1" />
+  <text x="442" y="200" text-anchor="middle" class="arrow-badge-text" fill="var(--color-highlight-text)">Pure-Text</text>
+  <text x="442" y="213" text-anchor="middle" class="arrow-badge-text" fill="var(--color-highlight-text)">Offload</text>
+
+  <!-- Corridor 2 Badge: restricted / Sandbox -->
+  <rect x="797" y="186" width="82" height="34" rx="7" fill="var(--mask)" />
+  <rect x="797" y="186" width="82" height="34" rx="7" fill="var(--color-connector-soft)" stroke="var(--color-connector-stroke)" stroke-width="1" />
+  <text x="838" y="200" text-anchor="middle" class="arrow-badge-text mono" fill="var(--color-connector-text)">--restricted</text>
+  <text x="838" y="213" text-anchor="middle" class="arrow-badge-text" fill="var(--color-connector-text)">Sandbox</text>
+
+  <!-- Top Return Path Badge -->
+  <rect x="514" y="112" width="252" height="24" rx="12" fill="var(--mask)" />
+  <rect x="514" y="112" width="252" height="24" rx="12" fill="var(--color-secondary-soft)" stroke="var(--arrow-return)" stroke-width="1" />
+  <text x="640" y="127.5" text-anchor="middle" class="return-text mono">&lt;=30-line handoff + git diff</text>
+
+  <!-- 4 & 5 & 6. Opaque Masks + Component Boxes + Text Labels -->
+  <!-- COLUMN 1 CARDS (x=60..380, width=320, height=90) -->
+  <!-- Card 1.1: L0 Chief Architect -->
+  <rect x="60" y="186" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="60" y="186" width="320" height="90" rx="8" fill="var(--color-highlight-fill)" stroke="var(--color-highlight-stroke)" stroke-width="1.6" />
+  <rect x="76" y="200" width="28" height="19" rx="5" fill="var(--color-highlight-soft)" stroke="var(--color-highlight-stroke)" stroke-width="1" />
+  <text x="90" y="213" text-anchor="middle" class="card-tier mono" fill="var(--color-highlight-text)">L0</text>
+  <text x="112" y="214" class="card-title">Chief Architect</text>
+  <text x="76" y="237" class="card-model mono" fill="var(--color-highlight-text)">Gemini 4 Neon High</text>
+  <text x="76" y="259" class="card-desc">Contracts · Orchestration · git diff · Zero Media</text>
+
+  <!-- Card 1.2: L1 Frontend Visual Lead -->
+  <rect x="60" y="296" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="60" y="296" width="320" height="90" rx="8" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5" />
+  <rect x="76" y="310" width="28" height="19" rx="5" fill="var(--color-primary-soft)" stroke="var(--color-primary-stroke)" stroke-width="1" />
+  <text x="90" y="323" text-anchor="middle" class="card-tier mono" fill="var(--color-primary-text)">L1</text>
+  <text x="112" y="324" class="card-title">Frontend Visual Lead</text>
+  <text x="76" y="347" class="card-model mono" fill="var(--color-primary-text)">neon-executor</text>
+  <text x="76" y="369" class="card-desc">Design Tokens · CSS · Flagship UI · Final Audit</text>
+
+  <!-- Card 1.3: L3 Visual Triage -->
+  <rect x="60" y="406" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="60" y="406" width="320" height="90" rx="8" fill="var(--color-primary-fill)" stroke="var(--color-primary-stroke)" stroke-width="1.5" />
+  <rect x="76" y="420" width="28" height="19" rx="5" fill="var(--color-primary-soft)" stroke="var(--color-primary-stroke)" stroke-width="1" />
+  <text x="90" y="433" text-anchor="middle" class="card-tier mono" fill="var(--color-primary-text)">L3</text>
+  <text x="112" y="434" class="card-title">Visual Triage</text>
+  <text x="76" y="457" class="card-model mono" fill="var(--color-primary-text)">hydrogen-executor (91 tok/s)</text>
+  <text x="76" y="479" class="card-desc">Screenshot QA · &lt;=10s Probes · Tiny CSS Tweaks</text>
+
+  <!-- COLUMN 2 CARDS (x=504..776, width=272, height=110) -->
+  <!-- Card 2.1: Cospan CLI -->
+  <rect x="504" y="212" width="272" height="110" rx="8" fill="var(--mask)" />
+  <rect x="504" y="212" width="272" height="110" rx="8" fill="var(--color-connector-fill)" stroke="var(--color-connector-stroke)" stroke-width="1.5" />
+  <text x="520" y="236" class="card-title">Cospan CLI</text>
+  <rect x="648" y="222" width="112" height="19" rx="5" fill="var(--color-connector-soft)" stroke="var(--color-connector-stroke)" stroke-width="0.9" />
+  <text x="704" y="235" text-anchor="middle" class="bus-tag" fill="var(--color-connector-text)">Optional Fast Lane</text>
+  <rect x="520" y="251" width="240" height="26" rx="5" fill="var(--mask)" />
+  <rect x="520" y="251" width="240" height="26" rx="5" fill="var(--color-connector-soft)" stroke="var(--color-connector-stroke)" stroke-width="0.75" />
+  <text x="640" y="268" text-anchor="middle" class="bus-cmd mono" fill="var(--color-connector-text)">send / wait / observe / continue</text>
+  <text x="520" y="302" class="card-desc">AGY Live Sidebar · --restricted</text>
+
+  <!-- Subtle OR separator between transport buses -->
+  <line x1="528" y1="341" x2="618" y2="341" stroke="var(--divider)" stroke-width="1" stroke-dasharray="3,3" />
+  <line x1="662" y1="341" x2="752" y2="341" stroke="var(--divider)" stroke-width="1" stroke-dasharray="3,3" />
+  <rect x="622" y="331" width="36" height="20" rx="10" fill="var(--mask)" />
+  <rect x="622" y="331" width="36" height="20" rx="10" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="0.9" />
+  <text x="640" y="344.5" text-anchor="middle" class="bus-tag mono" fill="var(--text-muted)">OR</text>
+
+  <!-- Card 2.2: codex-sol -->
+  <rect x="504" y="360" width="272" height="110" rx="8" fill="var(--mask)" />
+  <rect x="504" y="360" width="272" height="110" rx="8" fill="var(--color-accent-fill)" stroke="var(--color-accent-stroke)" stroke-width="1.5" />
+  <text x="520" y="384" class="card-title mono">codex-sol</text>
+  <rect x="652" y="370" width="108" height="19" rx="5" fill="var(--color-accent-soft)" stroke="var(--color-accent-stroke)" stroke-width="0.9" />
+  <text x="706" y="383" text-anchor="middle" class="bus-tag" fill="var(--color-accent-text)">Built-In Zero-Dep</text>
+  <rect x="520" y="399" width="240" height="26" rx="5" fill="var(--mask)" />
+  <rect x="520" y="399" width="240" height="26" rx="5" fill="var(--color-accent-soft)" stroke="var(--color-accent-stroke)" stroke-width="0.75" />
+  <text x="640" y="416" text-anchor="middle" class="bus-cmd mono" fill="var(--color-accent-text)">Terra max · --worktree · --image</text>
+  <text x="520" y="450" class="card-desc">Triple Anti-Nesting · Dual Timeout</text>
+
+  <!-- COLUMN 3 CARDS (x=900..1220, width=320, height=90) -->
+  <!-- Card 3.1: L4 Routine & Recon -->
+  <rect x="900" y="186" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="900" y="186" width="320" height="90" rx="8" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5" />
+  <rect x="916" y="200" width="28" height="19" rx="5" fill="var(--color-secondary-soft)" stroke="var(--color-secondary-stroke)" stroke-width="1" />
+  <text x="930" y="213" text-anchor="middle" class="card-tier mono" fill="var(--color-secondary-text)">L4</text>
+  <text x="952" y="214" class="card-title">Routine &amp; Recon</text>
+  <text x="916" y="237" class="card-model mono" fill="var(--color-secondary-text)">GPT-6.1 Terra xhigh (106 tok/s)</text>
+  <text x="916" y="259" class="card-desc">Deep Recon · PR Review · Docs · Targeted Fixes</text>
+
+  <!-- Card 3.2: L2 Backend & Red-Team -->
+  <rect x="900" y="296" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="900" y="296" width="320" height="90" rx="8" fill="var(--color-tertiary-fill)" stroke="var(--color-tertiary-stroke)" stroke-width="1.5" />
+  <rect x="916" y="310" width="28" height="19" rx="5" fill="var(--color-tertiary-soft)" stroke="var(--color-tertiary-stroke)" stroke-width="1" />
+  <text x="930" y="323" text-anchor="middle" class="card-tier mono" fill="var(--color-tertiary-text)">L2</text>
+  <text x="952" y="324" class="card-title">Backend &amp; Red-Team</text>
+  <text x="916" y="347" class="card-model mono" fill="var(--color-tertiary-text)">GPT-6.2 Sol medium / high</text>
+  <text x="916" y="369" class="card-desc">Backend · Non-Visual FE &amp; CRUD · Code Red-Team</text>
+
+  <!-- Card 3.3: L4 Backend & Test Suites -->
+  <rect x="900" y="406" width="320" height="90" rx="8" fill="var(--mask)" />
+  <rect x="900" y="406" width="320" height="90" rx="8" fill="var(--color-secondary-fill)" stroke="var(--color-secondary-stroke)" stroke-width="1.5" />
+  <rect x="916" y="420" width="28" height="19" rx="5" fill="var(--color-secondary-soft)" stroke="var(--color-secondary-stroke)" stroke-width="1" />
+  <text x="930" y="433" text-anchor="middle" class="card-tier mono" fill="var(--color-secondary-text)">L4</text>
+  <text x="952" y="434" class="card-title">Backend &amp; Test Suites</text>
+  <text x="916" y="457" class="card-model mono" fill="var(--color-secondary-text)">GPT-6.1 Terra max</text>
+  <text x="916" y="479" class="card-desc">Complex SQL/ETL · Missing Unit &amp; Regression Tests</text>
+
+  <!-- 7. Bottom Guardrail Strip (y=536..604, x=44..1236) -->
+  <rect x="44" y="536" width="1192" height="68" rx="10" fill="var(--mask)" />
+  <rect x="44" y="536" width="1192" height="68" rx="10" fill="var(--color-alert-fill)" stroke="var(--color-alert-stroke)" stroke-width="1.5" />
+
+  <!-- Minimal geometric shield icon -->
+  <g transform="translate(64, 557)">
+    <path d="M 11,1 L 21,5 L 21,12.5 C 21,18.2 16.7,22.8 11,25 C 5.3,22.8 1,18.2 1,12.5 L 1,5 Z" fill="var(--color-alert-soft)" stroke="var(--color-alert-stroke)" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M 7.2,12.6 L 9.9,15.3 L 15.2,9.8" fill="none" stroke="var(--color-alert-stroke)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  <text x="98" y="567" class="guard-title"><tspan class="mono">codex-gc</tspan>  ·  Desktop-Safe Cache GC</text>
+  <text x="98" y="586" class="guard-sub mono">SAFEGUARD LAYER · ZERO-DESTRUCTION HYGIENE</text>
+
+  <line x1="406" y1="550" x2="406" y2="590" stroke="var(--divider)" stroke-width="1" />
+
+  <!-- 4 Guardrail Pills -->
+  <rect x="424" y="554" width="132" height="32" rx="6" fill="var(--mask)" />
+  <rect x="424" y="554" width="132" height="32" rx="6" fill="var(--color-neutral-fill)" stroke="var(--color-alert-stroke)" stroke-width="0.9" />
+  <text x="490" y="573.5" text-anchor="middle" class="guard-pill-text mono">DRY_RUN Default</text>
+
+  <rect x="568" y="554" width="234" height="32" rx="6" fill="var(--mask)" />
+  <rect x="568" y="554" width="234" height="32" rx="6" fill="var(--color-neutral-fill)" stroke="var(--color-alert-stroke)" stroke-width="0.9" />
+  <text x="685" y="573.5" text-anchor="middle" class="guard-pill-text">Symlink &amp; Windows Junction Guard</text>
+
+  <rect x="814" y="554" width="154" height="32" rx="6" fill="var(--mask)" />
+  <rect x="814" y="554" width="154" height="32" rx="6" fill="var(--color-neutral-fill)" stroke="var(--color-alert-stroke)" stroke-width="0.9" />
+  <text x="891" y="573.5" text-anchor="middle" class="guard-pill-text mono">CODEX_HOME Aware</text>
+
+  <rect x="980" y="554" width="240" height="32" rx="6" fill="var(--mask)" />
+  <rect x="980" y="554" width="240" height="32" rx="6" fill="var(--color-neutral-fill)" stroke="var(--color-alert-stroke)" stroke-width="0.9" />
+  <text x="1100" y="573.5" text-anchor="middle" class="guard-pill-text">100% Codex Desktop Protection</text>
+
+  <!-- 8. Header Block (y=32..102, x=44..1236) -->
+  <!-- Minimal architectural dual-subscription emblem -->
+  <g transform="translate(44, 42)">
+    <rect x="0" y="0" width="38" height="38" rx="9" fill="var(--mask)" />
+    <rect x="0" y="0" width="38" height="38" rx="9" fill="var(--color-neutral-fill)" stroke="var(--color-neutral-stroke)" stroke-width="1.2" />
+    <circle cx="13" cy="19" r="5" fill="var(--color-primary-soft)" stroke="var(--color-primary-stroke)" stroke-width="1.6" />
+    <circle cx="25" cy="19" r="5" fill="var(--color-secondary-soft)" stroke="var(--color-secondary-stroke)" stroke-width="1.6" />
+    <line x1="17.5" y1="19" x2="20.5" y2="19" stroke="var(--color-connector-stroke)" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <text x="94" y="60" class="title-main">Antigravity Codex Commander</text>
+  <text x="94" y="81" class="title-sub">Google Antigravity (AGY) × OpenAI Codex CLI  ·  Dual Subscriptions, Zero API Keys</text>
+
+  <!-- 3 Right Header Pill Badges (right-aligned to x=1236) -->
+  <!-- Badge 1: GPT-First Offload -->
+  <rect x="822" y="47" width="142" height="28" rx="14" fill="var(--mask)" />
+  <rect x="822" y="47" width="142" height="28" rx="14" fill="var(--color-neutral-fill)" stroke="var(--color-primary-stroke)" stroke-width="1" />
+  <circle cx="838" cy="61" r="3.5" fill="var(--color-primary-stroke)" />
+  <text x="899" y="65" text-anchor="middle" class="pill-text">GPT-First Offload</text>
+
+  <!-- Badge 2: Cospan-Ready -->
+  <rect x="974" y="47" width="118" height="28" rx="14" fill="var(--mask)" />
+  <rect x="974" y="47" width="118" height="28" rx="14" fill="var(--color-neutral-fill)" stroke="var(--color-connector-stroke)" stroke-width="1" />
+  <circle cx="990" cy="61" r="3.5" fill="var(--color-connector-stroke)" />
+  <text x="1039" y="65" text-anchor="middle" class="pill-text">Cospan-Ready</text>
+
+  <!-- Badge 3: Desktop-Safe GC -->
+  <rect x="1102" y="47" width="134" height="28" rx="14" fill="var(--mask)" />
+  <rect x="1102" y="47" width="134" height="28" rx="14" fill="var(--color-neutral-fill)" stroke="var(--color-alert-stroke)" stroke-width="1" />
+  <circle cx="1118" cy="61" r="3.5" fill="var(--color-alert-stroke)" />
+  <text x="1175" y="65" text-anchor="middle" class="pill-text">Desktop-Safe GC</text>
+
+  <!-- Subtle Header Hairline -->
+  <line x1="44" y1="100" x2="1236" y2="100" stroke="var(--divider)" stroke-width="1" />
+</svg>

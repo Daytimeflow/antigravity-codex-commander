@@ -12,9 +12,16 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-quickstart)
 [![Subscriptions](https://img.shields.io/badge/Auth-Dual%20Subscription%20%7C%20No%20API%20Key-blue.svg)](#-quickstart)
 [![Zero Dependencies](https://img.shields.io/badge/Runtime-Python%203%20Stdlib%20%2F%20PowerShell-purple.svg)](#-repository-structure)
+[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#optional-integration-dual-transport-with-cospan)
 [![中文文档](https://img.shields.io/badge/Docs-简体中文-informational.svg)](README.md)
 
 </div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-banner.light.png">
+  <img src="assets/social-preview.png" alt="Antigravity Codex Commander multi-model orchestration architecture" width="100%">
+</picture>
 
 ---
 
@@ -23,6 +30,7 @@
 - **Developers with both Google Antigravity (AGY) and ChatGPT Plus/Pro subscriptions**: Pool both subscriptions together for parallel multi-model engineering with **zero API keys**.
 - **Teams wanting a strict Frontend vs. Backend model split**: Use Gemini's design taste and architectural clarity for UI/CSS/Design Systems, while routing heavy backend code, SQL/ETL, tests, and adversarial code review to OpenAI Codex CLI.
 - **Heavy agent users tired of context bloat & token burn**: Keep the main session lean with zero images/videos in commander context, a 3-stage review funnel, and structured ≤30-line plain-text handoffs.
+- **Existing [Cospan](https://github.com/keli-wen/cospan) users**: Add a battle-tested multi-model routing policy brain, `--restricted` sandbox guardrails, and Desktop-safe `codex-gc` cleanup.
 - **Anyone running `codex exec` in scripts or subagents (even without Antigravity)**: Get a battle-tested cross-platform CLI wrapper (`codex-sol`) with triple anti-nesting locks, dual wall+idle timeouts, parallel `git worktree` support, and a Desktop-safe cache garbage collector (`codex-gc`).
 
 ---
@@ -238,6 +246,11 @@ antigravity-codex-commander/
 ├── README.en.md                               # English documentation
 ├── LICENSE                                    # MIT License
 ├── SKILL.md                                   # Antigravity commander skill manual
+├── assets/
+│   ├── architecture-banner.svg
+│   ├── architecture-banner.light.svg
+│   ├── social-preview.png
+│   └── architecture-banner.light.png
 ├── references/
 │   └── prompt-templates.md                    # 5 standard work-order templates (dev / review / image / rework / audit)
 ├── agents/                                    # Companion AGY subagent profiles

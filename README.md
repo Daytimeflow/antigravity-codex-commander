@@ -12,11 +12,18 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-快速上手-quickstart)
 [![Subscriptions](https://img.shields.io/badge/Auth-Dual%20Subscription%20%7C%20No%20API%20Key-blue.svg)](#-快速上手-quickstart)
 [![Zero Dependencies](https://img.shields.io/badge/Runtime-Python%203%20Stdlib%20%2F%20PowerShell-purple.svg)](#-仓库结构)
+[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#可选集成结合-cospan-双通道调度)
 [![English Docs](https://img.shields.io/badge/Docs-English%20README-informational.svg)](README.en.md)
 
 > *Open-source **Google Antigravity (AGY) Skill** + **cross-platform OpenAI Codex CLI orchestrator & safe GC toolkit**. Route architecture & frontend UI to Gemini while dispatching backend coding, PR code reviews, parallel `git worktree` tasks, and image generation to local Codex CLI workers using your existing ChatGPT subscription (no API keys). Read the [English README](README.en.md).*
 
 </div>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-banner.light.png">
+  <img src="assets/social-preview.png" alt="Antigravity Codex Commander 多模型调度架构" width="100%">
+</picture>
 
 ---
 
@@ -27,6 +34,7 @@
 - **同时拥有 Antigravity / Gemini 与 ChatGPT Plus/Pro 订阅**：想把两套订阅额度协同用满，**无需额外购买 API Key**；
 - **想要「Gemini 做架构与前端审美 + Codex 写后端与代码审查」的分工流水线**：告别单一模型写前端丑或写后端慢/易钻牛角尖；
 - **被主会话上下文爆炸和 Token 消耗折磨**：需要「主控零图片/零视频入栈 + 三级审查漏斗 + 独立子上下文消化大日志与多模态」；
+- **已使用 [Cospan](https://github.com/keli-wen/cospan)**：需要实战打磨的多模型路由策略大脑、`--restricted` 沙箱护栏和保护 Desktop 的 `codex-gc` 清理；
 - **裸调 `codex exec` 踩过一堆坑（即使不用 AGY 也能单用 CLI 工具箱）**：受够了继承 Codex Desktop 配置导致**递归套娃**、Windows 管道卡死、长任务误杀，或 `~/.codex` 会话与生图缓存涨到几十 GB 却不敢乱删。
 
 ---
@@ -248,6 +256,11 @@ antigravity-codex-commander/
 ├── README.en.md                               # English documentation
 ├── LICENSE                                    # MIT 开源协议
 ├── SKILL.md                                   # Antigravity 指挥官主 Skill（通用多模型编排规范）
+├── assets/
+│   ├── architecture-banner.svg
+│   ├── architecture-banner.light.svg
+│   ├── social-preview.png
+│   └── architecture-banner.light.png
 ├── references/
 │   └── prompt-templates.md                    # 5 套标准工单模板（开发 / 审查 / 生图 / 返工 / 终审）
 ├── agents/                                    # 配套 AGY 子智能体模板
