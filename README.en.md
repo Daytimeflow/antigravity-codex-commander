@@ -2,122 +2,54 @@
 
 [简体中文](README.md) | **English**
 
-# ⚔️ Antigravity Codex Commander
+# Antigravity Codex Commander
 
-**Multi-Model Engineering Orchestration Skill for Google Antigravity (AGY) + Cross-Platform OpenAI Codex CLI Toolkit**
+**Turn your Google Antigravity and ChatGPT subscriptions into one coordinated AI engineering team — zero API bills.**
 
-*Let Gemini lead architecture & frontend UI while local OpenAI Codex CLI workers—powered by your existing ChatGPT subscription, zero API keys—handle backend engineering, unit tests, and cross-model code review.*
+Prompt Antigravity once: Gemini owns architecture and visual taste,<br>while Codex absorbs heavy repo reading, backend builds, tests, docs, and cross-model code review.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-quickstart)
-[![Subscriptions](https://img.shields.io/badge/Auth-Dual%20Subscription%20%7C%20No%20API%20Key-blue.svg)](#-quickstart)
-[![Zero Dependencies](https://img.shields.io/badge/Runtime-Python%203%20Stdlib%20%2F%20PowerShell-purple.svg)](#-repository-structure)
-[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#optional-integration-dual-transport-with-cospan)
-[![中文文档](https://img.shields.io/badge/Docs-简体中文-informational.svg)](README.md)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#3-minute-quickstart)
+[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#3-minute-quickstart)
+[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#optional-upgrade-cospan-live-sidebar)
+[![中文文档](https://img.shields.io/badge/Docs-中文-informational.svg)](README.md)
+
+[Why It Clicks](#why-it-clicks) · [3-Minute Quickstart](#3-minute-quickstart) · [Cospan Live Sidebar](#optional-upgrade-cospan-live-sidebar) · [Architecture & Guardrails](#under-the-hood-architecture-routing-and-guardrails)
+
+<br>
+
+<img alt="Antigravity Codex Commander — Two Subscriptions, One AI Dev Team" src="assets/hero-promo.png" width="100%">
 
 </div>
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
-  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-banner.light.png">
-  <img src="assets/social-preview.png" alt="Antigravity Codex Commander multi-model orchestration architecture" width="100%">
-</picture>
+## Why It Clicks
+
+If you already pay for **Google Antigravity** and **ChatGPT / Codex**, the most wasteful setup is forcing a single flagship session to do everything—burning half its context reading 50 files, grinding through boilerplate CRUD and unit tests, and then grading its own homework.
+
+**Antigravity Codex Commander does one thing well: it keeps every model in its highest-win-rate lane.**
+
+### Remember it in 3 lines
+
+1. **One front door**: Talk to Antigravity as usual. Your main session handles architecture, shared contracts, and `git diff` sign-off—never choking its own context window.
+2. **Gemini for taste, Codex for heavy lifting — zero API cost**: Gemini locks the design system, flagship screens, and screenshot QA. Heavy reading, backend code, routine CRUD pages, tests, and docs flow straight into your ChatGPT / Codex subscription in parallel.
+3. **Cross-model friction + battle-tested guardrails**: GPT red-teams for concurrency and security bugs in read-only mode while Gemini protects maintainability—backed by anti-nesting locks, hang timeouts, atomic handoffs, and Desktop-safe cache cleanup.
+
+### Before vs. After at a Glance
+
+| Real-World Scenario | Before (Solo Flagship / Raw CLI) | After (Antigravity Codex Commander) |
+|---|---|---|
+| **Full-stack feature**<br>UI + API + tests | One model blows its context reading dozens of files—ending in sluggish backend code or generic AI-looking UI. | Gemini locks the design system and 1–2 flagship pages; Codex builds the backend, API, routine CRUD pages, and tests in parallel, closed out by a fast screenshot check. |
+| **Pre-release code review** | A model easily misses its own bugs, while asking a flagship model to audit every file burns through quota. | Deterministic checks first, then a fast `Terra xhigh` pass. For substantial code changes or code releases, `Sol high` runs a cross-model read-only red-team review after required tests pass. GPT hunts bugs; Gemini guards maintainability. |
+| **Custom scripts / Cospan + Codex CLI** | Recursive subagent loops, hung large prompts, Cospan's unrestricted default, and tens of GB of cache you're afraid to touch. | `codex-sol` enforces a triple anti-nesting lock and wall + idle timeouts; Cospan uses explicit `--restricted` guardrails; `codex-gc` previews cleanup first and protects Desktop 100%. |
 
 ---
 
-## 🎯 Who Is This For?
-
-- **Developers with both Google Antigravity (AGY) and ChatGPT Plus/Pro subscriptions**: Pool both subscriptions together for parallel multi-model engineering with **zero API keys**.
-- **Teams wanting a strict Frontend vs. Backend model split**: Use Gemini's design taste and architectural clarity for UI/CSS/Design Systems, while routing heavy backend code, SQL/ETL, tests, and adversarial code review to OpenAI Codex CLI.
-- **Heavy agent users tired of context bloat & token burn**: Keep the main session lean with zero images/videos in commander context, a 3-stage review funnel, and structured ≤30-line plain-text handoffs.
-- **Existing [Cospan](https://github.com/keli-wen/cospan) users**: Add a battle-tested multi-model routing policy brain, `--restricted` sandbox guardrails, and Desktop-safe `codex-gc` cleanup.
-- **Anyone running `codex exec` in scripts or subagents (even without Antigravity)**: Get a battle-tested cross-platform CLI wrapper (`codex-sol`) with triple anti-nesting locks, dual wall+idle timeouts, parallel `git worktree` support, and a Desktop-safe cache garbage collector (`codex-gc`).
-
----
-
-## 💡 Why Build This?
-
-Running a single flagship model end-to-end hits four predictable bottlenecks:
-1. **Context explosion**: Reading dozens of files, looping on stack traces, and loading screenshots/video frames rapidly degrades speed and burns tokens in your main session.
-2. **Wasted flagship quota**: You already pay for both Antigravity/Gemini and ChatGPT Plus/Pro, yet one expensive main session ends up doing all the grunt work.
-3. **Single-model blind spots**: Some models excel at backend execution but struggle with UI aesthetics or spiral on bugs; others are ultra-fast with top maintainability scores but weak on complex frontend polish.
-4. **Raw `codex exec` pitfalls**: Inheriting Codex Desktop's global multi-agent config triggers **recursive subagent nesting**; naive pipes deadlock on Windows; short timeouts kill healthy long runs; and session logs + base64 image caches silently eat tens of gigabytes—risking accidental deletion of real Codex Desktop threads.
-
-**`antigravity-codex-commander`** *(formerly `codex-sol-commander`)* packages lessons from real 1,000+ step multimodal and engineering projects into a zero-dependency toolkit for **macOS, Linux, and Windows**.
-
----
-
-## 🏗️ Orchestration Architecture
-
-```mermaid
-flowchart TD
-    U["User Goal / Feature Spec"] --> C["L0 Chief Architect · Gemini 4 Neon High\nMain session never writes app code directly\nArchitecture / Contracts / git diff Gate / Zero Media"]
-
-    C -->|"Frontend Visual Layer / CSS / Design System\nHigh-Risk Architecture & Visual Final Audit"| N["L1 Frontend Visual Lead & Final Audit\nneon-executor · Aesthetics 40.0"]
-    C -->|"Screenshot Visual Triage / 10s Recon\nTiny CSS Tweaks (AGY Pool ≤2–3)"| H["L3 Visual Triage & Fast Recon\nhydrogen-executor · 91 tok/s · Aesthetics 36.0"]
-
-    C -->|"codex-sol (ChatGPT Sub Pool · Backend / Logic / Tests / Docs)\nParallelize sufficient independent work / one writer per file"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
-
-    W -->|"Routine PR/diff Review · Text Audits\nTargeted Fixes · README/CHANGELOG"| TX["L4 Routine Reviewer & Utility\nGPT-6.1 Terra (xhigh) · Maintainability 64.0"]
-    W -->|"Complex Backend / SQL / ETL\nMissing Tests for Substantial Code Changes or Code Releases"| TM["L4 Backend & Test Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
-    W -->|"Backend Dev · Non-Visual Frontend Logic\n(API/State/Mocks/Tests) · Image Gen"| SM["L2 Backend & Non-Visual Worker\nGPT-6.2 Sol (medium) · Backend 63.0"]
-    W -->|"Hard Debugging\nSubstantial Code Changes or Code Releases: Review After Tests"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
-
-    TX & TM & SM & SH -->|"Plain-text handoff (-o) + git diff"| C
-    H & N -->|"Concise plain-text handoff"| C
-```
-
----
-
-## 📊 Model Tiering & Data-Driven Routing
-
-Routing defaults are grounded in public multi-dimensional coding benchmarks ([modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2, Nov 2026) and real-world production runs, enforcing a strict **Visual UI → Gemini Neon / Backend, Non-Visual Frontend Logic, Tests, Docs & Red-Team → Codex CLI in parallel** split.
-
-> **Model-agnostic CLI**: Default model IDs reflect the current benchmark baseline, while `codex-sol` accepts any `--model` and `--effort` supported by your Codex CLI installation. *(In the Chinese skill manual, tiers also carry optional Xianxia nicknames for fun—plain engineering roles and model names work everywhere.)*
-
-| Tier & Role | Model & Effort | Speed | Core Strengths | Guardrails / Do Not Use For | Best Suited For |
-|---|---|---:|---|---|---|
-| **L0 Chief Architect** | **Gemini 4 Neon (High)** *(Main Session)* | 57 tok/s | Maintainability **59.0** · Aesthetics **40.0** · Reasoning **90.0** | **No direct repo edits beyond `scratch/` or ≤10-line hotfixes**; zero media in main context | Architecture, shared contracts, parallel slice orchestration, `git diff` review, final sign-off |
-| **L1 Frontend Visual Lead & Final Audit** | **`neon-executor`** *(inherit)* | 57 tok/s | Same **40.0** aesthetics & **59.0** maintainability in isolated context | Never bundle frontend API/state/tests, plain-text docs/CHANGELOGs, or routine backend here | **Visual frontend layer (Design Tokens, CSS, layout, core visual components)**; high-risk architecture & visual final audits |
-| **L2 Backend & Non-Visual Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: backend features/refactors, **non-visual frontend logic (API/state/mocks/tests)**, subscription image gen<br>`high`: hard bugs, **read-only red-team after tests for substantial code changes or code releases** |
-| **L3 Visual Triage & Fast Recon** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | **Do not hijack backend/service fixes, test scripts, pure-text audits, or docs** (route to `Terra xhigh`) | Screenshot visual triage, ≤10-second probes of ≤2–3 files, 1–2 file UI styling tweaks |
-| **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no UI/CSS design; routine pages use locked tokens/components only**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **missing test completion for substantial code changes or code releases** |
-| **Optional Mechanical Batch** | **GPT-6 Luna** (`xhigh`) | **185 tok/s** | Ultra-fast & ultra-cheap | Zero-logic mechanical tasks only (use `xhigh`, not `max`) | Bulk renames, deterministic format conversions |
-
----
-
-## GPT-First Pure-Text Offload
-
-- **Deep recon:** When context is missing, send ≥5-file reading, log/history archaeology and root-cause audits to `Terra xhigh`, or `Sol high` for complex causes; return a structured handoff of ≤30 lines. `Hydrogen` handles screenshots, ≤10-second probes of ≤2–3 files, and quick CSS tweaks.
-- **Visual foundation and bulk pages:** `neon-executor` establishes Design Tokens, theme CSS, the core layout shell and 1–2 flagship reference pages. Fan out remaining CRUD/form/table pages using only locked tokens/components, with no new CSS/palette, and all API clients, TS types, state/adapters, mocks, Vitest/Playwright tests and build scripts to `Sol medium` / `Terra max`, with one writer per file. `Hydrogen` checks screenshots; Neon polishes only visual defects.
-- **Draft first:** Have `Sol high` draft architecture/red-team specs or `Terra xhigh` draft documentation/changelogs for design docs, PRDs, shared contracts, migration plans, review packages and README/CHANGELOG over 30 lines; Commander reviews and decides.
-- **Always-on default:** When local `codex-sol` or restricted `cospan` is installed, the [always-on rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to the GPT subscription pool even in ordinary sessions.
-
----
-
-## 🛡️ Six Production-Hardened Safeguards
-
-1. **3-Stage Code Review Funnel (Saves 60%+ Core Quota)**
-   - 1. Run task-appropriate deterministic checks → 2. `Terra xhigh` screens text/code and `Hydrogen` screens screenshots → 3. **Only substantial code changes or code releases**: `Terra max` completes missing tests and passes them before `Sol high` performs a read-only red-team review. Skip redundant test writing when coverage is complete; docs-only changes use `Terra xhigh` review only. Escalate high-risk architecture/security or multimodal final audits to Neon. Before final review, pass applicable checks on the integrated result and record the reviewed snapshot; if later integration or rework changes code before sign-off, rerun affected checks and perform an incremental review.
-2. **Triple Anti-Nesting Lock (Zero Edits to `~/.codex/config.toml`)**
-   - Automatically passes `--disable multi_agent --disable multi_agent_v2 -c agents.max_depth=0 -c agents.max_threads=1` and overrides `developer_instructions`, preventing `codex exec` from inheriting Codex Desktop subagent settings and spawning runaway recursive workers.
-3. **Dual Monotonic Timeout Guard (Wall + Idle Hang Detection)**
-   - Lets heavy tasks finish (`--timeout-sec 1800` default, `0` for unlimited) while killing truly wedged processes after `--idle-timeout-sec 600` of zero output (`exit 124`), using concurrent async stdin/stdout/stderr pumps to eliminate large-prompt pipe deadlocks on Windows and macOS.
-4. **Atomic Handoff Publishing & Loop Breaker**
-   - Rejects same-file (`OutputFile == PromptFile/Image`) and symlink output targets upfront, **never pre-deletes existing files before launch**, writes to a unique `.tmp` file, and atomically replaces the target only on `exit 0` (use distinct output paths per worker and attempt; accept only after checking both `exit 0` and the handoff `STATUS` / `VERDICT`, since `BLOCKED` can exit 0). Prompt templates enforce a 2-strike same-root-cause circuit breaker (`STATUS: BLOCKED`).
-5. **Default `--ephemeral` + Desktop-Safe Garbage Collector (`codex-gc`)**
-   - `codex-sol` runs `--ephemeral` by default so one-off runs don't bloat `~/.codex/sessions` with multi-MB base64 logs (opt in with `--persist` for resumes; `--worktree` auto-persists).
-   - Both Python and Windows `codex-gc` honor `CODEX_HOME` (default `~/.codex`) and print the effective `Codex Home` in the report. They default to `DRY_RUN` (`--apply` / `-Apply` deletes), check ancestors before scanning and deletion, and reject symlinks and Windows reparse points/junctions. Session and image cleanup targets proven CLI-owned cache beyond the retention period, protecting Codex Desktop sessions, archives and images, project workspaces, `auth.json`, `config.toml`, and SQLite databases. Separately, opt-in `--include-scratch` / `-IncludeScratch` deletes expired `.md`, `.txt`, `.json`, `.log`, and `.tmp` files under `scratch/sol-tasks` based on path, extension, and the `--scratch-days` / `-ScratchDays` age threshold, without requiring CLI ownership.
-6. **Lean Core + On-Demand Domain Plug-ins**
-   - Core [SKILL.md](SKILL.md) stays 100% general software engineering; vertical addenda (e.g., video production, quant research, scraping) plug in on demand via `references/domain-*.md`.
-
----
-
-## 🚀 Quickstart
+## 3-Minute Quickstart
 
 ### Prerequisites
-1. **Google Antigravity (AGY)** installed and signed in (**Gemini 4 Neon High** recommended for the main session).
-2. **OpenAI Codex CLI** installed (`npm i -g @openai/codex` or **Codex Desktop** app) and authenticated via `codex login` (ChatGPT subscription—no API key required).
+
+- **Google Antigravity (AGY)** installed and signed in (**Gemini 4 Neon High** recommended for the main session).
+- **OpenAI Codex CLI** installed (`npm i -g @openai/codex` or **Codex Desktop**) and authenticated via `codex login` (uses your ChatGPT subscription—no API key needed).
 
 ### Option A: macOS / Linux (Recommended)
 
@@ -137,14 +69,15 @@ cp ~/.gemini/config/skills/antigravity-codex-commander/rules/*.md ~/.gemini/conf
 
 ### Option B: Windows (PowerShell 7)
 
-`codex-sol.ps1` and `codex.cmd` require native `codex.exe`: the former checks Codex Desktop, PATH and `CODEX_CLI_BIN`; the latter checks PATH and Codex Desktop only. If npm provides only a command shim, set `CODEX_CLI_BIN` to the native binary and verify it directly; `codex.cmd` ignores this variable. Alternatively, from the repository root use the Python launchers `python3 scripts/codex-sol.py` and `python3 scripts/codex-gc.py`.
+> [!NOTE]
+> `codex-sol.ps1` and `codex.cmd` require native `codex.exe`: `codex-sol.ps1` checks Codex Desktop, PATH, or `CODEX_CLI_BIN`, whereas `codex.cmd` checks PATH and Codex Desktop only (it ignores `CODEX_CLI_BIN`). If npm provides only a command shim, point `CODEX_CLI_BIN` to the native binary and verify it directly. Alternatively, run the Python launchers `python3 scripts/codex-sol.py` and `python3 scripts/codex-gc.py` from the cloned repository root.
 
 ```powershell
 # 1. Clone into Antigravity's global skills directory
 git clone https://github.com/Daytimeflow/antigravity-codex-commander.git `
   "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander"
 
-# 2. Install Windows wrappers to ~/.local/bin (ensure %USERPROFILE%\.local\bin is in PATH)
+# 2. Install Windows wrappers to ~/.local/bin (ensure %USERPROFILE%\.local\bin is on PATH)
 New-Item -ItemType Directory -Path "$env:USERPROFILE\.local\bin" -Force | Out-Null
 Copy-Item "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander\scripts\win\*" `
   "$env:USERPROFILE\.local\bin\" -Force
@@ -154,48 +87,59 @@ New-Item -ItemType Directory -Path "$env:USERPROFILE\.gemini\config\agents","$en
 Copy-Item "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander\agents\*.md" "$env:USERPROFILE\.gemini\config\agents\" -Force
 Copy-Item "$env:USERPROFILE\.gemini\config\skills\antigravity-codex-commander\rules\*.md" "$env:USERPROFILE\.gemini\config\rules\" -Force
 
-# 4. Verify: choose the applicable Codex command
+# 4. Verify using the command that matches your setup
 codex --version  # When native codex.exe is on PATH or in Codex Desktop
-& $env:CODEX_CLI_BIN --version  # Verify the override directly when using it
-codex-gc  # Dry-run preview
+& $env:CODEX_CLI_BIN --version  # Verify the override directly when using CODEX_CLI_BIN
+codex-gc  # Safe dry-run preview
 # Python fallback (first enter the cloned repository root)
 python3 scripts/codex-sol.py --help
 python3 scripts/codex-gc.py --help
 ```
 
-> **AGY Command Allowlist Tip**: Add `codex-sol` to **Settings → Command Allowlist** (or click *Always allow* once) to dispatch parallel Codex workers with zero approval popups—without enabling full Turbo mode.
->
-> **Upgrading from `codex-sol-commander`**: CLI binaries remain `codex-sol` and `codex-gc` with identical flags, so existing allowlists and scripts keep working seamlessly.
+### How to Use It
+
+Prompt Antigravity normally, or invoke `/antigravity-codex-commander` and describe what you want built:
+
+```text
+Build a feature with an API, admin pages and tests, then check screenshots and review the code.
+```
+
+> [!TIP]
+> **Fewer approval prompts & seamless upgrades**
+> - Under AGY **Settings → General → Global Permissions → Allow**, add `command(codex-sol)`, `command(codex-gc)`, and `command(cospan)` as needed.
+> - **Upgrading from `codex-sol-commander`:** CLI binaries remain `codex-sol` and `codex-gc` with identical flags, so existing allowlists and scripts keep working untouched.
 
 ---
 
-## Optional Integration: Dual-Transport with Cospan
+## Optional Upgrade: Cospan Live Sidebar
 
-**Policy Brain + Transport Bus**: this skill owns model routing and engineering guardrails; optional [Cospan](https://github.com/keli-wen/cospan) adds low-friction `send` / `wait` batching, `observe` / `continue`, the AGY live sidebar (`cospan_board`), and multi-harness extensibility (`dsh` / `claude` / `grok`). The built-in default remains `codex-sol` + `codex-gc` with no extra dependencies.
+**Policy Brain (this skill) + Transport Bus (Cospan):** zero-dependency `codex-sol` + `codex-gc` work out of the box. Pair optional [Cospan](https://github.com/keli-wen/cospan) when you want batch `send` / `wait`, interactive `observe` / `continue`, the live AGY sidebar (`cospan_board`), or multi-harness routing (`dsh` / `claude` / `grok`).
 
-| Scenario | Route |
+| Scenario | Recommended Transport |
 |---|---|
-| Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | Optional `cospan` CLI; always pass `--restricted`, plus `--readonly` for review |
-| `Terra max`, `--worktree`, multi-reference `--image` | `codex-sol`; Cospan maps `max` to `xhigh` and does not pass those worktree / image flags |
-| Strict anti-nesting or wall + idle timeouts | `codex-sol`; also use it for high-risk or long runs and globally enabled Codex multi-agent |
-| Default setup without Node.js ≥ 20 | `codex-sol` + `codex-gc`; Cospan is optional |
-| Expired Codex CLI sessions | Preview with `codex-gc`, then apply with authorization; Cospan manages `~/.cospan/trajectories/` separately |
+| Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | Optional `cospan` CLI — always pass `--restricted`, plus `--readonly` for reviews/recon |
+| `Terra max`, `--worktree`, multi-reference `--image` | Stay on `codex-sol` (Cospan maps `max` to `xhigh` and does not forward those worktree / image flags) |
+| Strict anti-nesting or wall + idle timeouts | Stay on `codex-sol` (also use for high-risk/long runs or globally enabled Codex multi-agent) |
+| Default setup without Node.js ≥ 20 | Use `codex-sol` + `codex-gc` — Cospan is completely optional |
+| Cleaning expired Codex CLI sessions | Preview with `codex-gc`, then apply with authorization; Cospan manages `~/.cospan/trajectories/` separately |
 
-macOS / Linux setup (requires Node.js ≥ 20 and an authenticated Codex CLI):
+### Setup & Quick Commands (macOS / Linux, requires Node.js ≥ 20 + authenticated Codex CLI)
 
 ```bash
 node --version
 git clone https://github.com/keli-wen/cospan.git ~/.cospan/repo
 node ~/.cospan/repo/bin/cospan.mjs install --host agy
-# Merge the setting without replacing other keys; create the file if absent.
+
+# Merge {"permissions": "restricted"} without overwriting other keys; creates file if missing
 node -e 'const fs = require("fs"), p = process.env.HOME + "/.cospan/config.json"; const c = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, "utf8")) : {}; if (!c || typeof c !== "object" || Array.isArray(c)) throw Error("config must be an object"); c.permissions = "restricted"; fs.writeFileSync(p, JSON.stringify(c, null, 2) + "\n");'
 node ~/.cospan/repo/bin/cospan.mjs doctor --check
-# Optional command link (inspect any existing destination first; do not overwrite it)
+
+# Optional command symlink (inspect any existing destination first; do not overwrite it)
 mkdir -p ~/.local/bin
 ln -s ~/.cospan/repo/bin/cospan.mjs ~/.local/bin/cospan
 ```
 
-The config example is `{"permissions": "restricted"}`; merge the key into existing JSON rather than overwriting it. Cospan defaults to `unrestricted`, and target-specific or other config layers may override the global value: always pass `--restricted` on dispatch and continuation, and include `Do not spawn subagents.` in the prompt. AGY installs CLI skills and the sidebar; reload AGY to see the sidebar, and invoke Cospan through the CLI rather than MCP tools on AGY. If you did not create the command link, replace `cospan` below with `node ~/.cospan/repo/bin/cospan.mjs`. Replace the angle-bracket placeholders with actual job IDs. For example:
+Common workflow (if you skipped the symlink, replace `cospan` with `node ~/.cospan/repo/bin/cospan.mjs`, and swap angle-bracket placeholders with real job IDs):
 
 ```bash
 cospan send --to codex --model terra --effort xhigh --restricted --readonly --prompt-file review.prompt.md  # <review-id>
@@ -206,15 +150,91 @@ cospan continue --id <work-id> --restricted --prompt-file rework.prompt.md --wai
 cospan send --to codex --model terra --effort xhigh --restricted --prompt-file review-fixes.prompt.md  # fresh writable job
 ```
 
-`continue` inherits the original job's readonly/writable mode: continue a writable job for writable rework, or a readonly review for read-only follow-up. To fix findings from a readonly review, start a fresh writable `--restricted` job, as in the final command above.
+**4 non-negotiable rules when pairing with Cospan:**
 
-Check the `wait` / `--wait` exit code and structured `STATUS` / `VERDICT` before accepting a handoff; exit 0 alone is insufficient. Cospan persists Codex `send` sessions as `codex_exec`; `codex-gc` recognizes eligible expired CLI sessions and protects Desktop. Cospan does not provide `codex-sol`'s hard anti-nesting or dual timeouts.
+- **Always pass `--restricted` explicitly:** Cospan defaults to `unrestricted`, and target or other config layers can override global `~/.cospan/config.json` (config example: `{"permissions": "restricted"}`; merge into existing JSON instead of overwriting). Pass `--restricted` on every `send` and `continue`, add `--readonly` for reviews/recon, and include `Do not spawn subagents.` in your prompt.
+- **Use CLI + sidebar on AGY, not MCP:** `install --host agy` installs CLI skills and the `cospan_board` live sidebar (reload AGY to view it). Invoke Cospan via CLI from AGY, not through Cospan MCP tools.
+- **`continue` inherits readonly/writable mode:** Continue a writable job for writable rework, or a readonly review for read-only follow-up. To fix findings from a readonly review, dispatch a **fresh writable `--restricted` job** (as in the last line above).
+- **Check both exit status and handoff fields:** Always verify both the `wait` / `--wait` exit code and structured `STATUS` / `VERDICT` before accepting work (exit `0` alone is not enough). Cospan persists Codex `send` sessions as `codex_exec`; `codex-gc` recognizes eligible expired CLI sessions and protects Desktop. Note that Cospan does not provide `codex-sol`'s hard anti-nesting lock or dual timeouts.
 
 ---
 
-## 🛠️ Standalone CLI Usage (Without Antigravity)
+## Under the Hood: Architecture, Routing, and Guardrails
 
-You can also use `codex-sol` and `codex-gc` directly from any terminal, CI script, or other coding agent as a safer cross-platform wrapper around `codex exec`:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
+  <source media="(prefers-color-scheme: light)" srcset="assets/architecture-banner.light.png">
+  <img src="assets/social-preview.png" alt="Antigravity Codex Commander multi-model orchestration architecture" width="100%">
+</picture>
+
+<p align="center"><sub>Vector diagram sources: <a href="assets/architecture-banner.svg">Dark SVG</a> · <a href="assets/architecture-banner.light.svg">Light SVG</a></sub></p>
+
+<details>
+<summary>Expand the full Mermaid orchestration flowchart</summary>
+
+```mermaid
+flowchart TD
+    U["User Goal / Feature Spec"] --> C["L0 Chief Architect · Gemini 4 Neon High\nMain session never writes app code directly\nArchitecture / Contracts / git diff Gate / Zero Media"]
+
+    C -->|"Frontend Visual Layer / CSS / Design System\nHigh-Risk Architecture & Visual Final Audit"| N["L1 Frontend Visual Lead & Final Audit\nneon-executor · Aesthetics 40.0"]
+    C -->|"Screenshot Visual Triage / 10s Recon\nTiny CSS Tweaks (AGY Pool ≤2–3)"| H["L3 Visual Triage & Fast Recon\nhydrogen-executor · 91 tok/s · Aesthetics 36.0"]
+
+    C -->|"codex-sol (ChatGPT Sub Pool · Backend / Logic / Tests / Docs)\nParallelize sufficient independent work / one writer per file"| W{"Codex CLI Worker Fleet\nTriple Anti-Nesting + Default Ephemeral + Dual Timeout + Worktrees"}
+
+    W -->|"Routine PR/diff Review · Text Audits\nTargeted Fixes · README/CHANGELOG"| TX["L4 Routine Reviewer & Utility\nGPT-6.1 Terra (xhigh) · Maintainability 64.0"]
+    W -->|"Complex Backend / SQL / ETL\nMissing Tests for Substantial Code Changes or Code Releases"| TM["L4 Backend & Test Builder\nGPT-6.1 Terra (max) · Backend 56.6"]
+    W -->|"Backend Dev · Non-Visual Frontend Logic\n(API/State/Mocks/Tests) · Image Gen"| SM["L2 Backend & Non-Visual Worker\nGPT-6.2 Sol (medium) · Backend 63.0"]
+    W -->|"Hard Debugging\nSubstantial Code Changes or Code Releases: Review After Tests"| SH["L2 Hard Debugging & Red-Team\nGPT-6.2 Sol (high) · Backend 64.3 · Reasoning 90"]
+
+    TX & TM & SM & SH -->|"Plain-text handoff (-o) + git diff"| C
+    H & N -->|"Concise plain-text handoff"| C
+```
+
+</details>
+
+### Model Tiering & Data-Driven Routing
+
+Default routing is grounded in public multi-dimensional coding benchmarks ([modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2, Nov 2026) and real-world production runs, enforcing a clean split: **Main session orchestrates only · Visual UI goes to Gemini Neon · Backend, non-visual frontend logic, tests, docs, and red-team reviews fan out across Codex CLI in parallel**.
+
+> **Model-agnostic CLI:** Defaults reflect the current benchmark baseline, while `codex-sol` accepts any `--model` and `--effort` supported by your Codex CLI install. *(The Chinese manual also includes optional Xianxia nicknames for fun—plain engineering roles and model names work everywhere.)*
+
+| Tier & Role | Model & Effort | Speed | Core Strengths | Guardrails / Do Not Use For | Best Suited For |
+|---|---|---:|---|---|---|
+| **L0 Chief Architect** | **Gemini 4 Neon (High)** *(Main Session)* | 57 tok/s | Maintainability **59.0** · Aesthetics **40.0** · Reasoning **90.0** | **No direct repo edits beyond `scratch/` or ≤10-line hotfixes**; zero media in main context | Architecture, shared contracts, parallel slice orchestration, `git diff` review, final sign-off |
+| **L1 Frontend Visual Lead & Final Audit** | **`neon-executor`** *(inherit)* | 57 tok/s | Same **40.0** aesthetics & **59.0** maintainability in isolated context | Never bundle frontend API/state/tests, plain-text docs/CHANGELOGs, or routine backend here | **Visual frontend layer (Design Tokens, CSS, layout, core visual components)**; high-risk architecture & visual final audits |
+| **L2 Backend & Non-Visual Worker / Red-Team** | **GPT-6.2 Sol** (`medium` / `high`) | 51 tok/s | Backend **64.3** · Strong execution · Built-in `image_gen` | **Weak aesthetics (25–27)—no UI/CSS ownership**; capped at `high` | `medium`: backend features/refactors, **non-visual frontend logic (API/state/mocks/tests)**, subscription image gen<br>`high`: hard bugs, **read-only red-team after tests for substantial code changes or code releases** |
+| **L3 Visual Triage & Fast Recon** | **`hydrogen-executor`** *(flash)* | **91 tok/s** | Nearly 2× faster · **Aesthetics 36.0** · Strong code boundary reading | **Do not hijack backend/service fixes, test scripts, pure-text audits, or docs** (route to `Terra xhigh`) | Screenshot visual triage, ≤10-second probes of ≤2–3 files, 1–2 file UI styling tweaks |
+| **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no UI/CSS design; routine pages use locked tokens/components only**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **missing test completion for substantial code changes or code releases** |
+| **Optional Mechanical Batch** | **GPT-6 Luna** (`xhigh`) | **185 tok/s** | Ultra-fast & ultra-cheap | Zero-logic mechanical tasks only (use `xhigh`, not `max`) | Bulk renames, deterministic format conversions |
+
+### GPT-First Pure-Text Offload
+
+- **Deep recon:** Send ≥5-file reading, log/history archaeology, and root-cause audits to `Terra xhigh` (or `Sol high` for complex causes), returning a structured handoff of ≤30 lines. Keep `Hydrogen` on screenshots, ≤10-second probes of ≤2–3 files, and quick CSS tweaks.
+- **Visual foundation & bulk pages:** `neon-executor` establishes Design Tokens, theme CSS, the core layout shell, and 1–2 flagship reference pages. Remaining CRUD/form/table pages reuse locked tokens/components only (no new CSS or palette) and fan out—along with API clients, TS types, state/adapters, mocks, Vitest/Playwright tests, and build scripts—to `Sol medium` / `Terra max` with one writer per file. `Hydrogen` checks screenshots; Neon polishes only real visual defects.
+- **Draft first:** Have `Sol high` draft architecture/red-team specs or `Terra xhigh` draft documentation/changelogs for design docs, PRDs, shared contracts, migration plans, review packages, and README/CHANGELOG files over 30 lines; the Commander reviews and decides.
+- **Always-on default:** Once local `codex-sol` or restricted `cospan` is installed, the [always-on dispatch rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to your GPT subscription pool even in ordinary sessions.
+
+### Six Production-Hardened Safeguards
+
+1. **3-Stage Code Review Funnel (Saves 60%+ Core Quota)**
+   - Stage 1: task-appropriate deterministic checks → Stage 2: `Terra xhigh` screens text/code while `Hydrogen` screens screenshots → Stage 3 (**substantial code changes or code releases only**): `Terra max` completes missing tests and passes them before `Sol high` runs a snapshot-bound read-only red-team review. Skip redundant test writing when coverage is already sufficient; docs-only changes use `Terra xhigh` only. Escalate high-risk architecture/security or multimodal final audits to Neon.
+   - Pass applicable checks on the integrated result and record the reviewed snapshot before final review; if later integration or rework modifies code before sign-off, rerun affected checks and perform an incremental re-review.
+2. **Triple Anti-Nesting Lock (Zero Edits to `~/.codex/config.toml`)**
+   - Automatically passes `--disable multi_agent --disable multi_agent_v2 -c agents.max_depth=0 -c agents.max_threads=1` and overrides `developer_instructions`, stopping `codex exec` from inheriting Codex Desktop subagent settings and triggering runaway recursive workers.
+3. **Dual Monotonic Timeout Guard (Wall + Idle Hang Detection)**
+   - Lets heavy builds run (`--timeout-sec 1800` default, `0` for unlimited) while killing genuinely wedged processes after `--idle-timeout-sec 600` of zero output (`exit 124`), backed by concurrent async stdin/stdout/stderr pumps that eliminate large-prompt pipe deadlocks on Windows and macOS.
+4. **Atomic Handoff Publishing & Loop Breaker**
+   - Rejects same-file (`OutputFile == PromptFile/Image`) and symlink output targets upfront, **never pre-deletes existing files before launch**, writes to a unique `.tmp` file, and atomically replaces the target only on `exit 0` (use distinct output paths per worker and attempt; accept only after checking both `exit 0` and handoff `STATUS` / `VERDICT`, since `BLOCKED` can exit `0`). Prompt templates enforce a 2-strike same-root-cause circuit breaker (`STATUS: BLOCKED`) and replace workers stuck for two rounds.
+5. **Default `--ephemeral` + Desktop-Safe Garbage Collector (`codex-gc`)**
+   - `codex-sol` runs `--ephemeral` by default so one-off tasks don't bloat `~/.codex/sessions` with multi-MB base64 logs (opt in with `--persist` for `resume`; `--worktree` auto-persists).
+   - Both Python and Windows `codex-gc` honor `CODEX_HOME` (default `~/.codex`) and report the effective `Codex Home`. They default to `DRY_RUN` (`--apply` / `-Apply` actually deletes), validate every ancestor directory before scanning and deletion, and reject symlinks as well as Windows reparse points/junctions.
+   - Session and image cleanup deletes only **proven CLI-owned** cache past the retention period, protecting Codex Desktop sessions, archives and images, project workspaces, `auth.json`, `config.toml`, and SQLite databases. Separately, opt-in `--include-scratch` / `-IncludeScratch` removes expired `.md`, `.txt`, `.json`, `.log`, and `.tmp` files under `scratch/sol-tasks` by path, extension, and the `--scratch-days` / `-ScratchDays` age threshold without requiring CLI ownership proof.
+6. **Lean Core + On-Demand Domain Plug-ins**
+   - Core [SKILL.md](SKILL.md) stays 100% general software engineering; vertical addenda (e.g., video production, quant research, scraping) plug in on demand via `references/domain-*.md`.
+
+### Standalone CLI Usage (Without Antigravity)
+
+Even without Antigravity, `codex-sol` and `codex-gc` work standalone from any terminal, CI pipeline, or other coding agent as a hardened cross-platform wrapper around `codex exec`:
 
 ```bash
 # macOS / Linux
@@ -222,7 +242,7 @@ codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file ta
 codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
 codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
 
-# Preview Desktop-safe cache cleanup
+# Preview Desktop-safe cache cleanup (verify reported Codex Home first)
 codex-gc --image-days 7 --session-days 7 --include-scratch   # Safe dry-run preview
 codex-gc --apply --image-days 7 --session-days 7             # Apply cleanup
 ```
@@ -238,7 +258,7 @@ codex-gc -Apply -ImageDays 7 -SessionDays 7
 
 ---
 
-## 📁 Repository Structure
+### Repository Structure
 
 ```text
 antigravity-codex-commander/
@@ -247,6 +267,8 @@ antigravity-codex-commander/
 ├── LICENSE                                    # MIT License
 ├── SKILL.md                                   # Antigravity commander skill manual
 ├── assets/
+│   ├── hero-promo-zh.png
+│   ├── hero-promo.png
 │   ├── architecture-banner.svg
 │   ├── architecture-banner.light.svg
 │   ├── social-preview.png
@@ -270,16 +292,12 @@ antigravity-codex-commander/
         └── codex-gc.ps1
 ```
 
----
-
-## 🤝 Scope & Contributions
+### Scope & Contributions
 
 - Designed for **Google Antigravity (AGY)** orchestrating **OpenAI Codex CLI** workers and native AGY subagents, coexisting cleanly with Codex Desktop.
 - Execution boundaries remain strictly enforced by Codex CLI sandboxes (`workspace-write` / `read-only`) and explicit file-ownership contracts.
-- PRs and Issues are welcome for new vertical domain addenda (`references/domain-*.md`), model routing updates, or cross-CLI adapters!
+- PRs and Issues are welcome for new vertical domain addenda (`references/domain-*.md`), model routing updates, or cross-CLI adapters.
 
----
-
-## 📄 License
+### License
 
 Released under the [MIT License](LICENSE).
