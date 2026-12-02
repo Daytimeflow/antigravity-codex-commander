@@ -2,19 +2,19 @@
 
 **简体中文** | [English](README.en.md)
 
-# Antigravity Codex Commander
+# ⚔️ Antigravity Codex Commander
 
 **把 Google Antigravity 和 ChatGPT 订阅合编成一支分工明确的 AI 工程团队 — 零 API 账单。**
 
 你只管在 Antigravity 里提需求，它自动让 Gemini 管架构与审美，<br>把啃代码、写后端、补测试、写文档和跨模型挑刺全塞进 Codex 订阅池。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#3-分钟上手)
-[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#3-分钟上手)
-[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#可选升级配对-cospan-实时侧栏)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-3-分钟上手)
+[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#-3-分钟上手)
+[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#-可选升级配对-cospan-实时侧栏)
 [![English Docs](https://img.shields.io/badge/Docs-English-informational.svg)](README.en.md)
 
-[为什么这么好用](#为什么这么好用) · [3 分钟上手](#3-分钟上手) · [Cospan 实时侧栏](#可选升级配对-cospan-实时侧栏) · [架构与六大护栏](#深入底层架构路由与六大护栏)
+[为什么这么好用](#-为什么这么好用) · [3 分钟上手](#-3-分钟上手) · [Cospan 实时侧栏](#-可选升级配对-cospan-实时侧栏) · [架构与六大护栏](#-深入底层架构路由与六大护栏)
 
 <br>
 
@@ -22,7 +22,7 @@
 
 </div>
 
-## 为什么这么好用
+## ✨ 为什么这么好用
 
 如果你同时手握 **Google Antigravity** 和 **ChatGPT / Codex 订阅**，最可惜的用法就是让一个旗舰会话单打独斗——啃完几十个文件上下文就快满，写一堆 CRUD 和单测消耗主额度，最后还得自己审自己写的代码。
 
@@ -44,7 +44,7 @@
 
 ---
 
-## 3 分钟上手
+## 🚀 3 分钟上手
 
 ### 准备工作
 
@@ -111,7 +111,7 @@ python3 scripts/codex-gc.py --help
 
 ---
 
-## 可选升级：配对 Cospan 实时侧栏
+## 🔌 可选升级：配对 Cospan 实时侧栏
 
 **策略大脑（本 Skill） + 传输总线（Cospan）**：零依赖的 `codex-sol` + `codex-gc` 开箱即用；如果你想在 AGY 里看实时任务看板（`cospan_board`）、批量 `send` / `wait`、按任务 `observe` / `continue`，或顺手接更多 CLI（`dsh` / `claude` / `grok`），可以可选配对 [Cospan](https://github.com/keli-wen/cospan)。
 
@@ -159,7 +159,7 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 
 ---
 
-## 深入底层：架构、路由与六大护栏
+## 🏗️ 深入底层：架构、路由与六大护栏
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
@@ -192,7 +192,7 @@ flowchart TD
 
 </details>
 
-### 五核心 + 一备用：数据驱动路由
+### 📊 五核心 + 一备用：数据驱动路由
 
 路由默认映射基于公开多维编码评测（[modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2，2026-11 基准）与千步实战调优，坚持一条硬拆轨原则：**主会话不操刀 · 前端视觉归 Gemini Neon · 后端 / 前端非视觉逻辑 / 单测 / 纯文本杂活与红队全量交 Codex CLI 并行吃满**。
 
@@ -207,14 +207,14 @@ flowchart TD
 | **L4 审查副手 / 杂活与单测** | **GPT-6.1 Terra** (`xhigh` / `max`)<br>*（厚土阵师）* | **106 / 76 tok/s** | **`xhigh` 可维护性 64.0（高出 Sol 12 分）且半价**；`max` 后端 **56.6** | **审美极弱（21.0），不设计 UI/CSS；常规页面仅用锁定 Token/组件**；审查绝不开 `max` | **`xhigh`**：日常 PR/diff 审查、纯文本审计、后端/测试单点修复、README/CHANGELOG 与杂活脚本<br>**`max`**：复杂后端/SQL/ETL、**核心代码重大改动或代码发版时补齐所缺前后端单测与回归测试** |
 | **备用机械批处理** | **GPT-6 Luna** (`xhigh`)<br>*（微月杂役）* | **185 tok/s** | 极速极低成本 | 仅限零逻辑机械活（用 `xhigh` 非 `max`） | 批量重命名、纯模板格式转换 |
 
-### 纯文本优先分流（GPT-First Offload）
+### ⚡ 纯文本优先分流（GPT-First Offload）
 
 - **深度侦察**：≥5 文件阅读、日志/历史考古与根因审计交 `Terra xhigh`，复杂根因交 `Sol high`，回传 ≤30 行结构化交接；`Hydrogen` 专注截图初检、≤10 秒且 ≤2–3 文件微探测及 CSS 微调。
 - **视觉基础与批量页面**：`neon-executor` 负责 Design Tokens、主题 CSS、核心布局与 1–2 个旗舰参考页面；其余 CRUD/表单/表格页仅复用锁定 Token/组件（不新造 CSS/配色），连同 API、TS 类型、状态/适配器、Mock、Vitest/Playwright 测试及构建脚本按文件单一写者并行交 `Sol medium` / `Terra max`；`Hydrogen` 截图初检，仅发现视觉缺陷时定向交 Neon 润色。
 - **草稿先行**：设计文档、PRD、共享契约、迁移计划、审查包及超过 30 行的 README/CHANGELOG，先由 `Sol high`（架构/红队规格）或 `Terra xhigh`（文档/变更日志）起草，主控审阅定稿。
 - **常驻默认**：本机安装 `codex-sol` 或受限 `cospan` 后，[常驻派发规则](rules/antigravity-subagent-dispatch.md)会在普通会话中也默认把重纯文本工程分流至 GPT 订阅池。
 
-### 六大生产级护栏
+### 🛡️ 六大生产级护栏
 
 1. **三级代码审查漏斗（省 60%+ 核心额度）**
    - ① 按任务运行确定性检查 → ② `Terra xhigh` 初筛文本/代码，`Hydrogen` 初筛截图 → ③ **仅重大代码改动或代码发版**：`Terra max` 先补齐所缺测试并通过，再由 `Sol high` 执行跨模型只读红队审查（覆盖已足则跳过重复写测试）；纯文档变更仅走 `Terra xhigh` 审查；高风险架构/安全或多模态终审再升级交 Neon。
@@ -232,7 +232,7 @@ flowchart TD
 6. **精简核心 + 垂直领域插件即插即用**
    - 核心 [SKILL.md](SKILL.md) 保持 100% 通用软件工程视角；特定垂类规范（如视频制作、量化、爬虫）按需放到 `references/domain-*.md` 挂载，互不污染日常开发上下文。
 
-### 脱离 AGY 独立使用（Standalone Codex CLI 工具箱）
+### 🛠️ 脱离 AGY 独立使用（Standalone Codex CLI 工具箱）
 
 就算不用 Antigravity，也可以把本仓库的 **`codex-sol`** 和 **`codex-gc`** 当作独立的跨平台 Codex CLI 生产封装来用——自带防套娃、防大 Prompt 卡死、并发 worktree 与安全清理缓存：
 
@@ -264,7 +264,7 @@ codex-gc -Apply -ImageDays 7 -SessionDays 7                  # 确认回收
 
 ---
 
-### 仓库结构
+### 📁 仓库结构
 
 ```text
 antigravity-codex-commander/
@@ -298,12 +298,12 @@ antigravity-codex-commander/
         └── codex-gc.ps1
 ```
 
-### 适用边界与贡献
+### 🤝 适用边界与贡献
 
 - 本 Skill 专为 **Google Antigravity (AGY) 主控** 调度 **OpenAI Codex CLI** 与 AGY 子智能体而设计，与 Codex Desktop 原生线程工作流互不冲突；
 - 所有代码执行权限仍严格受 Codex CLI 自身沙箱（`workspace-write` / `read-only`）与工单边界约束；
 - 欢迎提 Issue / PR 分享垂直领域插件模板（`references/domain-*.md`）、其他 CLI 适配或新模型实测路由调优。
 
-### License
+### 📄 License
 
 Released under the [MIT License](LICENSE).

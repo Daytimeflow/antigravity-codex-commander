@@ -2,19 +2,19 @@
 
 [简体中文](README.md) | **English**
 
-# Antigravity Codex Commander
+# ⚔️ Antigravity Codex Commander
 
 **Turn your Google Antigravity and ChatGPT subscriptions into one coordinated AI engineering team — zero API bills.**
 
 Prompt Antigravity once: Gemini owns architecture and visual taste,<br>while Codex absorbs heavy repo reading, backend builds, tests, docs, and cross-model code review.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#3-minute-quickstart)
-[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#3-minute-quickstart)
-[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#optional-upgrade-cospan-live-sidebar)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-3-minute-quickstart)
+[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#-3-minute-quickstart)
+[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#-optional-upgrade-cospan-live-sidebar)
 [![中文文档](https://img.shields.io/badge/Docs-中文-informational.svg)](README.md)
 
-[Why It Clicks](#why-it-clicks) · [3-Minute Quickstart](#3-minute-quickstart) · [Cospan Live Sidebar](#optional-upgrade-cospan-live-sidebar) · [Architecture & Guardrails](#under-the-hood-architecture-routing-and-guardrails)
+[Why It Clicks](#-why-it-clicks) · [3-Minute Quickstart](#-3-minute-quickstart) · [Cospan Live Sidebar](#-optional-upgrade-cospan-live-sidebar) · [Architecture & Guardrails](#-under-the-hood-architecture-routing-and-guardrails)
 
 <br>
 
@@ -22,7 +22,7 @@ Prompt Antigravity once: Gemini owns architecture and visual taste,<br>while Cod
 
 </div>
 
-## Why It Clicks
+## ✨ Why It Clicks
 
 If you already pay for **Google Antigravity** and **ChatGPT / Codex**, the most wasteful setup is forcing a single flagship session to do everything—burning half its context reading 50 files, grinding through boilerplate CRUD and unit tests, and then grading its own homework.
 
@@ -44,7 +44,7 @@ If you already pay for **Google Antigravity** and **ChatGPT / Codex**, the most 
 
 ---
 
-## 3-Minute Quickstart
+## 🚀 3-Minute Quickstart
 
 ### Prerequisites
 
@@ -111,7 +111,7 @@ Build a feature with an API, admin pages and tests, then check screenshots and r
 
 ---
 
-## Optional Upgrade: Cospan Live Sidebar
+## 🔌 Optional Upgrade: Cospan Live Sidebar
 
 **Policy Brain (this skill) + Transport Bus (Cospan):** zero-dependency `codex-sol` + `codex-gc` work out of the box. Pair optional [Cospan](https://github.com/keli-wen/cospan) when you want batch `send` / `wait`, interactive `observe` / `continue`, the live AGY sidebar (`cospan_board`), or multi-harness routing (`dsh` / `claude` / `grok`).
 
@@ -159,7 +159,7 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 
 ---
 
-## Under the Hood: Architecture, Routing, and Guardrails
+## 🏗️ Under the Hood: Architecture, Routing, and Guardrails
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
@@ -192,7 +192,7 @@ flowchart TD
 
 </details>
 
-### Model Tiering & Data-Driven Routing
+### 📊 Model Tiering & Data-Driven Routing
 
 Default routing is grounded in public multi-dimensional coding benchmarks ([modeldial.com](https://modeldial.com/leaderboard/coding) Coding Leaderboard v2, Nov 2026) and real-world production runs, enforcing a clean split: **Main session orchestrates only · Visual UI goes to Gemini Neon · Backend, non-visual frontend logic, tests, docs, and red-team reviews fan out across Codex CLI in parallel**.
 
@@ -207,14 +207,14 @@ Default routing is grounded in public multi-dimensional coding benchmarks ([mode
 | **L4 PR Reviewer, Utility & Test Builder** | **GPT-6.1 Terra** (`xhigh` / `max`) | **106 / 76 tok/s** | **`xhigh`: 64.0 maintainability (+12 over Sol) at half cost**; `max`: Backend **56.6** | **Weak aesthetics (21.0)—no UI/CSS design; routine pages use locked tokens/components only**; never use `max` for reviews | **`xhigh`**: routine PR/`git diff` reviews, pure-text audits, targeted backend/test fixes, README/CHANGELOG & helper scripts<br>**`max`**: complex backend/SQL/ETL, **missing test completion for substantial code changes or code releases** |
 | **Optional Mechanical Batch** | **GPT-6 Luna** (`xhigh`) | **185 tok/s** | Ultra-fast & ultra-cheap | Zero-logic mechanical tasks only (use `xhigh`, not `max`) | Bulk renames, deterministic format conversions |
 
-### GPT-First Pure-Text Offload
+### ⚡ GPT-First Pure-Text Offload
 
 - **Deep recon:** Send ≥5-file reading, log/history archaeology, and root-cause audits to `Terra xhigh` (or `Sol high` for complex causes), returning a structured handoff of ≤30 lines. Keep `Hydrogen` on screenshots, ≤10-second probes of ≤2–3 files, and quick CSS tweaks.
 - **Visual foundation & bulk pages:** `neon-executor` establishes Design Tokens, theme CSS, the core layout shell, and 1–2 flagship reference pages. Remaining CRUD/form/table pages reuse locked tokens/components only (no new CSS or palette) and fan out—along with API clients, TS types, state/adapters, mocks, Vitest/Playwright tests, and build scripts—to `Sol medium` / `Terra max` with one writer per file. `Hydrogen` checks screenshots; Neon polishes only real visual defects.
 - **Draft first:** Have `Sol high` draft architecture/red-team specs or `Terra xhigh` draft documentation/changelogs for design docs, PRDs, shared contracts, migration plans, review packages, and README/CHANGELOG files over 30 lines; the Commander reviews and decides.
 - **Always-on default:** Once local `codex-sol` or restricted `cospan` is installed, the [always-on dispatch rule](rules/antigravity-subagent-dispatch.md) routes heavy pure-text engineering to your GPT subscription pool even in ordinary sessions.
 
-### Six Production-Hardened Safeguards
+### 🛡️ Six Production-Hardened Safeguards
 
 1. **3-Stage Code Review Funnel (Saves 60%+ Core Quota)**
    - Stage 1: task-appropriate deterministic checks → Stage 2: `Terra xhigh` screens text/code while `Hydrogen` screens screenshots → Stage 3 (**substantial code changes or code releases only**): `Terra max` completes missing tests and passes them before `Sol high` runs a snapshot-bound read-only red-team review. Skip redundant test writing when coverage is already sufficient; docs-only changes use `Terra xhigh` only. Escalate high-risk architecture/security or multimodal final audits to Neon.
@@ -232,7 +232,7 @@ Default routing is grounded in public multi-dimensional coding benchmarks ([mode
 6. **Lean Core + On-Demand Domain Plug-ins**
    - Core [SKILL.md](SKILL.md) stays 100% general software engineering; vertical addenda (e.g., video production, quant research, scraping) plug in on demand via `references/domain-*.md`.
 
-### Standalone CLI Usage (Without Antigravity)
+### 🛠️ Standalone CLI Usage (Without Antigravity)
 
 Even without Antigravity, `codex-sol` and `codex-gc` work standalone from any terminal, CI pipeline, or other coding agent as a hardened cross-platform wrapper around `codex exec`:
 
@@ -258,7 +258,7 @@ codex-gc -Apply -ImageDays 7 -SessionDays 7
 
 ---
 
-### Repository Structure
+### 📁 Repository Structure
 
 ```text
 antigravity-codex-commander/
@@ -292,12 +292,12 @@ antigravity-codex-commander/
         └── codex-gc.ps1
 ```
 
-### Scope & Contributions
+### 🤝 Scope & Contributions
 
 - Designed for **Google Antigravity (AGY)** orchestrating **OpenAI Codex CLI** workers and native AGY subagents, coexisting cleanly with Codex Desktop.
 - Execution boundaries remain strictly enforced by Codex CLI sandboxes (`workspace-write` / `read-only`) and explicit file-ownership contracts.
 - PRs and Issues are welcome for new vertical domain addenda (`references/domain-*.md`), model routing updates, or cross-CLI adapters.
 
-### License
+### 📄 License
 
 Released under the [MIT License](LICENSE).
