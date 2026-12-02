@@ -113,12 +113,12 @@ Build a feature with an API, admin pages and tests, then check screenshots and r
 
 ## 🔌 Optional Upgrade: Cospan Live Sidebar
 
-**Policy Brain (this skill) + Transport Bus (Cospan):** zero-dependency `codex-sol` + `codex-gc` work out of the box. Pair optional [Cospan](https://github.com/keli-wen/cospan) when you want batch `send` / `wait`, interactive `observe` / `continue`, the live AGY sidebar (`cospan_board`), or multi-harness routing (`dsh` / `claude` / `grok`).
+**Policy Brain (this skill) + Transport Bus (Cospan):** zero-dependency `codex-sol` + `codex-gc` work out of the box. When [Cospan](https://github.com/keli-wen/cospan) is installed, routine tasks default to `cospan` first from the active AGY workspace directory so the sidebar (`cospan_board`) shows live progress; otherwise, fall back to `codex-sol`. Cospan also supports batch `send` / `wait`, interactive `observe` / `continue`, and multi-harness routing (`dsh` / `claude` / `grok`).
 
 | Scenario | Recommended Transport |
 |---|---|
-| Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | Optional `cospan` CLI — always pass `--restricted`, plus `--readonly` for reviews/recon |
-| `Terra max`, `--worktree`, multi-reference `--image` | Stay on `codex-sol` (Cospan maps `max` to `xhigh` and does not forward those worktree / image flags) |
+| Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | When installed, default to `cospan` CLI first from the active workspace directory for live AGY `Cospan` sidebar progress; otherwise fall back to zero-dependency `codex-sol`. Always pass `--restricted`, plus `--readonly` for reviews/recon |
+| `Terra max`, `--worktree`, `--image` (including multi-reference) | Stay on `codex-sol` (Cospan maps `max` to `xhigh` and does not forward those worktree / image flags) |
 | Strict anti-nesting or wall + idle timeouts | Stay on `codex-sol` (also use for high-risk/long runs or globally enabled Codex multi-agent) |
 | Default setup without Node.js ≥ 20 | Use `codex-sol` + `codex-gc` — Cospan is completely optional |
 | Cleaning expired Codex CLI sessions | Preview with `codex-gc`, then apply with authorization; Cospan manages `~/.cospan/trajectories/` separately |

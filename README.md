@@ -113,12 +113,12 @@ python3 scripts/codex-gc.py --help
 
 ## 🔌 可选升级：配对 Cospan 实时侧栏
 
-**策略大脑（本 Skill） + 传输总线（Cospan）**：零依赖的 `codex-sol` + `codex-gc` 开箱即用；如果你想在 AGY 里看实时任务看板（`cospan_board`）、批量 `send` / `wait`、按任务 `observe` / `continue`，或顺手接更多 CLI（`dsh` / `claude` / `grok`），可以可选配对 [Cospan](https://github.com/keli-wen/cospan)。
+**策略大脑（本 Skill） + 传输总线（Cospan）**：零依赖的 `codex-sol` + `codex-gc` 开箱即用；安装 [Cospan](https://github.com/keli-wen/cospan) 后，常规任务默认优先从当前 AGY 工作区目录运行 `cospan`，让实时任务显示在侧栏（`cospan_board`）；未安装时回退到 `codex-sol`。Cospan 还支持批量 `send` / `wait`、按任务 `observe` / `continue`，以及更多 CLI（`dsh` / `claude` / `grok`）。
 
 | 场景 | 走哪条通道？ |
 |---|---|
-| 常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` | 可选 `cospan` CLI；每次显式传 `--restricted`，只读任务另加 `--readonly` |
-| `Terra max`、`--worktree`、多参考图 `--image` | 留给 `codex-sol`（Cospan 会将 `max` 降为 `xhigh`，且不传递上述 worktree / image 参数） |
+| 常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` | 已安装时默认优先从当前工作区目录运行 `cospan` CLI，让 AGY `Cospan` 侧栏实时显示；未安装时回退到零依赖 `codex-sol`。每次显式传 `--restricted`，只读任务另加 `--readonly` |
+| `Terra max`、`--worktree`、`--image`（包括多参考图） | 留给 `codex-sol`（Cospan 会将 `max` 降为 `xhigh`，且不传递上述 worktree / image 参数） |
 | 严格防套娃、墙钟 + 静默双超时 | 留给 `codex-sol`（高风险、长任务或全局开启 Codex multi-agent 时必选） |
 | 无 Node.js ≥ 20 的默认环境 | 直接用 `codex-sol` + `codex-gc`，无需安装 Cospan |
 | 清理过期 Codex CLI 会话 | 用 `codex-gc` 先预览、授权后回收；Cospan 的 `~/.cospan/trajectories/` 另行管理 |
