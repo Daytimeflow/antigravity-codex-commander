@@ -106,7 +106,7 @@ Build a feature with an API, admin pages and tests, then check screenshots and r
 
 > [!TIP]
 > **Fewer approval prompts & seamless upgrades**
-> - Under AGY **Settings → General → Global Permissions → Allow**, add `command(codex-sol)`, `command(codex-gc)`, and `command(cospan)` as needed.
+> - Under AGY **Settings → General → Global Permissions → Allow**, add the commands `codex-sol`, `codex-gc`, and `cospan` as needed (enter the command names directly — the UI saves them as `command(...)` rules automatically).
 > - **Upgrading from `codex-sol-commander`:** CLI binaries remain `codex-sol` and `codex-gc` with identical flags, so existing allowlists and scripts keep working untouched.
 
 ---

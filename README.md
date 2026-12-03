@@ -106,7 +106,7 @@ python3 scripts/codex-gc.py --help
 
 > [!TIP]
 > **减少授权弹窗 & 老用户无缝升级**
-> - 在 AGY **Settings → General → Global Permissions → Allow** 中可按需添加 `command(codex-sol)`、`command(codex-gc)`、`command(cospan)`。
+> - 在 AGY **Settings → General → Global Permissions → Allow** 中可按需添加命令 `codex-sol`、`codex-gc`、`cospan`（直接填命令名即可，UI 会自动保存为 `command(...)` 规则）。
 > - 本仓库由 `codex-sol-commander` 更名而来，CLI 命令 `codex-sol` / `codex-gc` 名称与参数完全不变，已有 Allowlist 和脚本无需任何改动。
 
 ---
