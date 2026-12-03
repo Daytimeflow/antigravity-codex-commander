@@ -33,7 +33,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 1. **视觉 vs 逻辑硬拆轨 + 主会话严禁顺手改仓库文件（把 GPT 订阅池吃满）**：
    - **主会话（太微掌教）除 `scratch/` 与 ≤10 行紧急修补外，禁止直接对仓库业务代码、测试、README/CHANGELOG 动刀**，只做架构锁契约、派工、审查把关与收口，防止主上下文膨胀；
    - **前端视觉基础与批量施工分工**：`太微化身 (neon-executor)` 建立 Design Tokens、主题 CSS、核心布局及 1–2 个旗舰参考页面；其余常规 CRUD/表单/表格页严格复用锁定 Token 与组件，不新造 CSS/配色，与 API Client、TS 类型、状态/适配器、Mock、Vitest/Playwright 与构建脚本按文件单写者并行交 `Sol medium` / `Terra max`。混合文件无法拆开时串行；交付后 `Hydrogen` 截图初检，仅发现视觉缺陷时定向交 `neon-executor` 润色；
-   - **后端、服务层单点修复、测试脚本、纯文本代码审计与文档（README/CHANGELOG/发版说明）一律优先走 GPT 池**（`Terra xhigh` / `Terra max` / `Sol medium`），严禁因 `invoke_subagent` 省一步写工单文件而把这些活惯性派给 `清风灵使`、`太微化身` 或主会话自己改。
+   - **后端、服务层单点修复、测试脚本、纯文本代码审计与文档（README/CHANGELOG/发版说明）一律优先走 GPT 池**（`Terra xhigh` / `Terra max` / `Sol medium`）；发版及多文件文档、版本清单更新交 `Terra xhigh`，不由主会话直接修改。严禁因 `invoke_subagent` 省一步写工单文件而把这些活惯性派给 `清风灵使`、`太微化身` 或主会话自己改。
 2. **两级漏斗硬锁 + 三级代码审查漏斗 + 大改动收尾双路 GPT 必选**：
    - 无论用户怎么强调“务必超级严格审查”，**绝不允许跳过确定性检查和便宜梯队直接全量派 `太微化身 (neon-executor)` 做初检/抽帧/常规审查**！
    - 标准漏斗：**① 按任务运行确定性检查 → ② `Terra xhigh` 初筛文本/代码，`Hydrogen` 初筛截图/视觉 → ③ 仅重大代码改动或代码发版收尾走双 GPT：`Terra max` 补齐所缺测试并通过后，`Sol high` 只读红队；覆盖已足则不重复写测试。纯文档变更仅 `Terra xhigh` 审查。最高风险架构/安全或核心页面/重度多模态终审才升级 `neon-executor`**。
@@ -101,13 +101,14 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 ### 可选高速通道：cospan 双通道协作
 
-安装 [cospan](https://github.com/keli-wen/cospan)（Node.js ≥ 20）后，常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` 默认优先走 AGY **CLI**，必须从当前 Antigravity 工作区目录运行，不要 `cd` 到 `/tmp` 或 `scratch/`，才能让任务实时显示在 `Cospan` 侧栏（`cospan_board`）。每次 `send` / `continue` 必须显式传 `--restricted`；`~/.cospan/config.json` 的 `{"permissions": "restricted"}` 仅作纵深防护，不能替代命令参数，因为工作区或目标配置可能覆盖全局值。命令：`cospan send --to codex --model <terra|sol|luna> --effort <medium|high|xhigh> --restricted [--readonly] --prompt-file <task.prompt.md>`。未建命令链接时用 `node ~/.cospan/repo/bin/cospan.mjs` 代替 `cospan`。`wait <id1> <id2>` 可批量 WaitAll；也可用 `--wait`、`observe`、`continue`。
+安装 [cospan](https://github.com/keli-wen/cospan)（Node.js ≥ 20）后，常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` 默认优先走 AGY **CLI**，必须从当前 Antigravity 工作区目录运行，不要 `cd` 到 `/tmp` 或 `scratch/`，才能让任务实时显示在 `Cospan` 侧栏（`cospan_board`）；直接将目标仓库作为 AGY 项目打开可最大化侧栏覆盖。每次 `send` / `continue` 必须显式传 `--restricted`；`~/.cospan/config.json` 的 `{"permissions": "restricted"}` 仅作纵深防护，不能替代命令参数，因为工作区或目标配置可能覆盖全局值。命令：`cospan send --to codex --model <terra|sol|luna> --effort <medium|high|xhigh> --restricted [--readonly] --prompt-file <task.prompt.md>`。未建命令链接时用 `node ~/.cospan/repo/bin/cospan.mjs` 代替 `cospan`。`wait <id1> <id2>` 可批量 WaitAll；也可用 `--wait`、`observe`、`continue`。
 
-- **必须走 `codex-sol`**：`Terra max`（cospan 将 `max` 降为 `xhigh`）、`--worktree`、`--image`（包括多参考图生成）、**写入当前工作区之外目录**（如 `--add-dir` 或直接向 `<Artifact Directory Path>/scratch/` 落盘产物；`cospan --restricted` 的 Codex 沙箱固定为 `workspace-write` 且无 `--add-dir` / `--work-dir`；只读引用 `scratch/` 仍走 `cospan --readonly --restricted`，或将临时产出放在当前工作区内再走 `cospan`）、需要严格三重防套娃锁或墙钟 + 静默双超时，以及不安装 Node.js ≥ 20 的零额外依赖环境。高风险或长任务、全局启用 Codex multi-agent 的环境也用 `codex-sol`；cospan 不注入上述锁或双超时。
+- **必须走 `codex-sol`**：`Terra max`（cospan 将 `max` 降为 `xhigh`）、`--worktree`、`--image`（包括多参考图生成）、**写入当前工作区之外目录**（如 `--add-dir` 或直接向 `<Artifact Directory Path>/scratch/` 落盘产物；`cospan --restricted` 的 Codex 沙箱固定为 `workspace-write` 且无 `--add-dir` / `--work-dir`；跨目录只读侦察和审查在可读时仍优先走 `cospan --readonly --restricted`）、需要严格三重防套娃锁或墙钟 + 静默双超时，以及不安装 Node.js ≥ 20 的零额外依赖环境。高风险或长任务、全局启用 Codex multi-agent 的环境也用 `codex-sol`；cospan 不注入上述锁或双超时。
 - **派发和续办约束**：每份 cospan 提示词都写 `Do not spawn subagents.`；每次 `send` 和 `continue` 都显式传 `--restricted`。所有只读侦察、审计和审查的 `send` 必须同时传 `--readonly --restricted`；仅 `--restricted` 是 workspace-write。`continue` 继承原任务的只读或可写模式：只读任务仅续办只读追问，修复须新建可写的 `--restricted` 任务；可写任务可续办返工。验收须同时检查 `wait` / `--wait` 的退出码和结构化 `STATUS` / `VERDICT`，退出 0 且 `BLOCKED` 仍不算完成。本机已装 `cospan` 但因上述边界改走 `codex-sol` 时，派发汇报须顺带注明原因（例如「走 `codex-sol`：需写入工作区外 `scratch/`，不进 Cospan 看板」）。
 - **持久会话回收**：cospan 的 Codex `send` 会产生 `codex_exec` / `exec` 会话，定期用 `codex-gc` 先预览、再按授权回收超过保留期的已识别 CLI 会话；它保护 Codex Desktop，`~/.cospan/trajectories/` 由 cospan 另行管理，`codex-gc` 不删除该目录。
 
 ### 关键机制与约束
+- **模型与目录**：`codex-sol` 支持完整模型名及 `sol` / `terra` / `luna` 别名；目标为非 Git 目录（如 `scratch/` 或未初始化目录）时传 `-SkipGitCheck` / `--skip-git-check`。
 - **默认即焚 `--ephemeral`**：不写 `~/.codex/sessions` 几十 MB 垃圾日志；仅预计需 1–2 轮同会话返工时才显式传 **`-Persist` / `--persist`**；
 - **包装器参数约束**：`codex-sol` 的 `--worktree` 自动持久化，包装器拒绝它与 `--session-id` 或 `--ephemeral` 同用；包装器也拒绝 `--persist` 与 `--ephemeral` 同用。这些限制属于包装器，不能推断为原生 CLI 的限制；
 - **`-SessionId` / `--session-id`（`resume`）**：不可覆盖 `-Sandbox` 或 `-AddDir`（需要改沙箱请起新会话，`codex-sol` 会直接拦截报错）；
@@ -117,6 +118,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 ```powershell
 # ===== Windows (PowerShell) =====
+# -Model 支持 sol / terra / luna；非 Git 目录加 -SkipGitCheck
 # 烈阳剑尊·中境（主力开发 / 重构，默认即焚 + 30m/10m 双层超时）
 codex-sol -PromptFile "<artifact_dir>\scratch\sol-tasks\feat.prompt.md" -WorkDir "<repo>" -OutputFile "<artifact_dir>\scratch\sol-tasks\feat.handoff.md" -Effort medium
 
@@ -139,6 +141,7 @@ codex-gc -Apply -ImageDays 7 -SessionDays 7
 
 ```bash
 # ===== macOS / Linux (安装 install-mac.sh 后，或用 python3 <skill_dir>/scripts/codex-sol.py) =====
+# --model 支持 sol / terra / luna；非 Git 目录加 --skip-git-check
 codex-sol --prompt-file "<artifact_dir>/scratch/sol-tasks/feat.prompt.md" --work-dir "<repo>" --output-file "<artifact_dir>/scratch/sol-tasks/feat.handoff.md" --effort medium
 codex-sol --prompt-file "<artifact_dir>/scratch/sol-tasks/pr-review.prompt.md" --work-dir "<repo>" --output-file "<artifact_dir>/scratch/sol-tasks/pr-review.handoff.md" --model gpt-6.1-terra --effort xhigh --sandbox read-only
 codex-sol --prompt-file "<artifact_dir>/scratch/sol-tasks/redteam.prompt.md" --work-dir "<repo>" --output-file "<artifact_dir>/scratch/sol-tasks/redteam.handoff.md" --effort high --sandbox read-only

@@ -54,6 +54,19 @@ function Fail-Fast([string]$Message, [int]$Code = 1) {
     exit $Code
 }
 
+$ModelAliases = @{
+    "sol"   = "gpt-6.2-sol"
+    "terra" = "gpt-6.1-terra"
+    "luna"  = "gpt-6-luna"
+}
+function Resolve-ModelName([string]$RawModel) {
+    $cleaned = if ($null -eq $RawModel) { "" } else { $RawModel.Trim() }
+    if (-not $cleaned) { Fail-Fast "Model name must not be empty." }
+    $key = $cleaned.ToLowerInvariant()
+    if ($ModelAliases.ContainsKey($key)) { return $ModelAliases[$key] }
+    return $cleaned
+}
+
 function Resolve-PSPath([string]$RawPath) {
     return $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($RawPath)
 }
@@ -90,6 +103,8 @@ if ($SessionId) {
         Fail-Fast "-AddDir cannot be passed on -SessionId resume (codex exec resume does not accept --add-dir; start a fresh session instead)."
     }
 }
+
+$Model = Resolve-ModelName $Model
 
 # Normalize all paths against PowerShell's current location (avoids .NET CurrentDirectory drift)
 $PromptFile = Resolve-PSPath $PromptFile

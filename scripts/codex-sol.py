@@ -29,6 +29,12 @@ try:
 except ImportError:
     fcntl = None
 
+MODEL_ALIASES = {
+    "sol": "gpt-6.2-sol",
+    "terra": "gpt-6.1-terra",
+    "luna": "gpt-6-luna",
+}
+
 SESSION_ID_RE = re.compile(
     r"^\s*session id:\s*([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})\s*$"
 )
@@ -38,6 +44,13 @@ def fail_fast(msg: str, code: int = 1) -> None:
     sys.stderr.write(f"[codex-sol] ERROR: {msg}\n")
     sys.stderr.flush()
     sys.exit(code)
+
+
+def resolve_model_name(raw: str) -> str:
+    cleaned = raw.strip()
+    if not cleaned:
+        fail_fast("Model name must not be empty.")
+    return MODEL_ALIASES.get(cleaned.lower(), cleaned)
 
 
 def expand_paths(items: list[str] | None) -> list[str]:
@@ -184,7 +197,7 @@ def main() -> int:
         choices=["workspace-write", "read-only", "danger-full-access"],
         help="Sandbox policy (default: workspace-write; forbidden on --session-id resume)",
     )
-    parser.add_argument("--model", "-Model", default="gpt-6.2-sol", help="Codex model slug (default: gpt-6.2-sol)")
+    parser.add_argument("--model", "-Model", default="gpt-6.2-sol", help="Codex model slug or alias sol|terra|luna (default: gpt-6.2-sol)")
     parser.add_argument("--session-id", "-SessionId", default="", help="Existing persisted session UUID to resume")
     parser.add_argument("--add-dir", "-AddDir", action="append", default=[], help="Extra writable dir (repeatable or ';'-joined)")
     parser.add_argument("--image", "-Image", action="append", default=[], help="Reference image path (repeatable or ';'-joined)")
@@ -211,6 +224,7 @@ def main() -> int:
         if args.add_dir:
             fail_fast("--add-dir cannot be passed on --session-id resume (start a fresh session instead).")
 
+    args.model = resolve_model_name(args.model)
     sandbox = args.sandbox or "workspace-write"
     prompt_path = Path(args.prompt_file).expanduser().resolve()
     work_dir = Path(args.work_dir).expanduser().resolve()
