@@ -119,6 +119,7 @@ python3 scripts/codex-gc.py --help
 |---|---|
 | 常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` | 已安装时默认优先从当前工作区目录运行 `cospan` CLI，让 AGY `Cospan` 侧栏实时显示；未安装时回退到零依赖 `codex-sol`。每次显式传 `--restricted`，只读任务另加 `--readonly` |
 | `Terra max`、`--worktree`、`--image`（包括多参考图） | 留给 `codex-sol`（Cospan 会将 `max` 降为 `xhigh`，且不传递上述 worktree / image 参数） |
+| 需要写入当前工作区外目录（如 `--add-dir` / 向 `scratch/` 落盘） | 留给 `codex-sol`（`cospan --restricted` 的 Codex 沙箱固定为 `workspace-write` 且无 `--add-dir` / `--work-dir`；只读引用 `scratch/` 仍可走 `cospan --readonly --restricted`，已装 Cospan 却回退时汇报注明原因） |
 | 严格防套娃、墙钟 + 静默双超时 | 留给 `codex-sol`（高风险、长任务或全局开启 Codex multi-agent 时必选） |
 | 无 Node.js ≥ 20 的默认环境 | 直接用 `codex-sol` + `codex-gc`，无需安装 Cospan |
 | 清理过期 Codex CLI 会话 | 用 `codex-gc` 先预览、授权后回收；Cospan 的 `~/.cospan/trajectories/` 另行管理 |

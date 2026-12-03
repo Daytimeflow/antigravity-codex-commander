@@ -119,6 +119,7 @@ Build a feature with an API, admin pages and tests, then check screenshots and r
 |---|---|
 | Routine `Terra xhigh`, `Sol medium/high`, `Luna xhigh` | When installed, default to `cospan` CLI first from the active workspace directory for live AGY `Cospan` sidebar progress; otherwise fall back to zero-dependency `codex-sol`. Always pass `--restricted`, plus `--readonly` for reviews/recon |
 | `Terra max`, `--worktree`, `--image` (including multi-reference) | Stay on `codex-sol` (Cospan maps `max` to `xhigh` and does not forward those worktree / image flags) |
+| Writing outside the active workspace (`--add-dir` or writing outputs to `scratch/`) | Stay on `codex-sol` (`cospan --restricted` locks Codex to `workspace-write` with no `--add-dir` / `--work-dir`; read-only references to `scratch/` still work via `cospan --readonly --restricted`, and dispatches should state the fallback reason when Cospan is installed) |
 | Strict anti-nesting or wall + idle timeouts | Stay on `codex-sol` (also use for high-risk/long runs or globally enabled Codex multi-agent) |
 | Default setup without Node.js ≥ 20 | Use `codex-sol` + `codex-gc` — Cospan is completely optional |
 | Cleaning expired Codex CLI sessions | Preview with `codex-gc`, then apply with authorization; Cospan manages `~/.cospan/trajectories/` separately |
