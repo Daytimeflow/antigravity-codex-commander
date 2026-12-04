@@ -47,8 +47,9 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
    - 实测证明短超时会拦腰斩断正在认真干活的 Sol 白烧额度。需要双层超时的任务使用 `codex-sol`，除秒级探测外，**采用其默认双层超时（`1800s` 总墙钟 + `600s` 静默挂死检测）**；超大重构可传 `-TimeoutSec 0`（仅留静默挂死保护）。
 6. **高主观 / 不可逆动作「5 行预对齐」**：
    - 凡涉及**强主观偏好或高成本不可逆决策**（UI 视觉定调、数据库 Schema 变更、公共 API 破坏性改动、付费外部 API 批量调用、音频/配乐定调），动工前掌教先用 **≤5 行大白话** 向用户对齐关键假设，花 10 秒确认省掉后面 3 轮大返工。
-7. **主控“阶段换场”触发器**：
-   - 当主会话上下文达到 **~150K–200K（或 ~200–300 步 / 转录 >600 KB）**，或跨越大开发阶段（如 `架构设计 → 模块实现 → 集成联调 → 发布准备`）时，掌教主动输出一份 ≤30 行的《阶段交接单》，提醒用户运行 `/compact` 或开新会话轻装进入下一阶段，避免带着 300K+ 上下文等后台任务回调触发全量 Cache 失效重算。
+7. **主控“阶段换场”与缓存保护**：
+   - 当主会话**完成一个独立阶段**（如 `架构设计 → 模块实现 → 集成联调 → 发布准备`）、**累计派发并回收 ≥4–5 轮外包/子代理任务**，或上下文接近 **~150K–200K（~200–300 步 / 转录 >600 KB）**时，掌教在汇报末尾主动附 1 句提醒用户运行 `/compact` 或开新会话（必要时附 ≤30 行《阶段交接单》），避免带着 300K+ 上下文等回调或在长时间空闲后冷唤醒触发全量重算；
+   - **避免热改全局配置炸前缀**：开发插件或修改 `~/.gemini/config/` 下的 Plugin / Skill / Rule 时，尽量先在项目内测通再一次性安装同步，避免在同时开着多个高上下文业务会话期间反复注册/修改全局配置导致全会话 Prompt Cache 雪崩。
 
 ---
 
@@ -78,7 +79,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 | 角色 | 推荐复用边界 | 强制抛弃红线 |
 |---|---|---|
-| **太微掌教**（本尊） | 阶段内持续（零媒体入栈） | ~150K–200K 上下文 / ~200–300 步 / 跨大阶段 → 交接开新会话或 `/compact` |
+| **太微掌教**（本尊） | 阶段内持续（零媒体入栈） | 完成独立阶段 / 累计回收 ≥4–5 轮外包或子代理 / ~150K–200K → 提醒 `/compact` 或新开会话 |
 | **太微化身**（`neon-executor`） | 前端同模块精修/返工或同专题追问 1–2 轮 | 换页面/换专题/换新媒体 **必抛** |
 | **烈阳剑尊**（`Sol` 代码） | 同子任务定向返工 1–2 轮（`codex-sol` 需首轮带 `-Persist`） | 连卡 2 轮 / 换子任务 / 日志过脏 **必抛** |
 | **烈阳剑尊**（`Sol` 生图） | 同 1 张图微调最多 2–3 轮（`codex-sol` 带 `-Persist`） | 满 3 轮或画新图 **必抛**（需精修则带最佳图 `-Image` 开新会话） |
@@ -101,7 +102,7 @@ Capability profiles are grounded in `modeldial.com` Coding Leaderboard v2 (2026-
 
 ### 可选高速通道：cospan 双通道协作
 
-安装 [cospan](https://github.com/keli-wen/cospan)（Node.js ≥ 20）后，常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` 默认优先走 AGY **CLI**，必须从当前 Antigravity 工作区目录运行，不要 `cd` 到 `/tmp` 或 `scratch/`，才能让任务实时显示在 `Cospan` 侧栏（`cospan_board`）；直接将目标仓库作为 AGY 项目打开可最大化侧栏覆盖。每次 `send` / `continue` 必须显式传 `--restricted`；`~/.cospan/config.json` 的 `{"permissions": "restricted"}` 仅作纵深防护，不能替代命令参数，因为工作区或目标配置可能覆盖全局值。命令：`cospan send --to codex --model <terra|sol|luna> --effort <medium|high|xhigh> --restricted [--readonly] --prompt-file <task.prompt.md>`。未建命令链接时用 `node ~/.cospan/repo/bin/cospan.mjs` 代替 `cospan`。`wait <id1> <id2>` 可批量 WaitAll；也可用 `--wait`、`observe`、`continue`。
+安装 [cospan](https://github.com/keli-wen/cospan)（Node.js ≥ 20）后，常规 `Terra xhigh`、`Sol medium/high`、`Luna xhigh` 默认优先走 AGY **CLI**，必须从当前 Antigravity 工作区目录运行，不要 `cd` 到 `/tmp` 或 `scratch/`，才能让任务实时显示在 `Cospan` 侧栏（`cospan_board`）；直接将目标仓库作为 AGY 项目打开可最大化侧栏覆盖。每次 `send` / `continue` 必须显式传 `--restricted`；`~/.cospan/config.json` 的 `{"permissions": "restricted"}` 仅作纵深防护，不能替代命令参数，因为工作区或目标配置可能覆盖全局值。标准命令：新派 `cospan send --to codex --model <terra|sol|luna> --effort <medium|high|xhigh> --restricted [--readonly] [--wait] --prompt-file <task.prompt.md>`；续办 `cospan continue <id> --restricted [--wait] --prompt-file <task.prompt.md>`。未建命令链接时用 `node ~/.cospan/repo/bin/cospan.mjs` 代替 `cospan`。可并行任务优先同轮异步 `send`（不加 `--wait`）后用 `cospan wait <id1> <id2> --timeout 10m` 合并回收（默认超时 100s，超时返回退出码 2 时继续 `wait` 至落定），减少主会话空等回调与缓存失效；也可按需用 `observe`。
 
 - **必须走 `codex-sol`**：`Terra max`（cospan 将 `max` 降为 `xhigh`）、`--worktree`、`--image`（包括多参考图生成）、**写入当前工作区之外目录**（如 `--add-dir` 或直接向 `<Artifact Directory Path>/scratch/` 落盘产物；`cospan --restricted` 的 Codex 沙箱固定为 `workspace-write` 且无 `--add-dir` / `--work-dir`；跨目录只读侦察和审查在可读时仍优先走 `cospan --readonly --restricted`）、需要严格三重防套娃锁或墙钟 + 静默双超时，以及不安装 Node.js ≥ 20 的零额外依赖环境。高风险或长任务、全局启用 Codex multi-agent 的环境也用 `codex-sol`；cospan 不注入上述锁或双超时。
 - **派发和续办约束**：每份 cospan 提示词都写 `Do not spawn subagents.`；每次 `send` 和 `continue` 都显式传 `--restricted`。所有只读侦察、审计和审查的 `send` 必须同时传 `--readonly --restricted`；仅 `--restricted` 是 workspace-write。`continue` 继承原任务的只读或可写模式：只读任务仅续办只读追问，修复须新建可写的 `--restricted` 任务；可写任务可续办返工。验收须同时检查 `wait` / `--wait` 的退出码和结构化 `STATUS` / `VERDICT`，退出 0 且 `BLOCKED` 仍不算完成。本机已装 `cospan` 但因上述边界改走 `codex-sol` 时，派发汇报须顺带注明原因（例如「走 `codex-sol`：需写入工作区外 `scratch/`，不进 Cospan 看板」）。
