@@ -1,55 +1,37 @@
 <div align="center">
 
-[简体中文](README.md) | **English**
+[简体中文](README.md) · **English**
 
 # ⚔️ Antigravity Codex Commander
 
-**Turn your Google Antigravity and ChatGPT subscriptions into one coordinated AI engineering team — zero API bills.**
+**Turn your existing Antigravity and ChatGPT subscriptions into an AI development team with clear roles, without buying extra API keys.**
 
-Prompt Antigravity once: Gemini owns architecture and visual taste,<br>while Codex absorbs heavy repo reading, backend builds, tests, docs, and cross-model code review.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-111?style=flat-square)
+![Subscription](https://img.shields.io/badge/Codex-ChatGPT%20subscription-111?style=flat-square)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-3-minute-quickstart)
-[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#-3-minute-quickstart)
-[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#-optional-upgrade-cospan-live-sidebar)
-[![中文文档](https://img.shields.io/badge/Docs-中文-informational.svg)](README.md)
+[The problem](#what-problem-does-it-solve) · [Install](#how-do-i-install-it) · [Roles](#how-are-roles-divided) · [Who it fits](#who-is-it-for--not-for) · [FAQ](#faq) · [About](#-about)
 
-[Why It Clicks](#-why-it-clicks) · [3-Minute Quickstart](#-3-minute-quickstart) · [Cospan Live Sidebar](#-optional-upgrade-cospan-live-sidebar) · [Architecture & Guardrails](#-under-the-hood-architecture-routing-and-guardrails)
-
-<br>
-
-<img alt="Antigravity Codex Commander — Two Subscriptions, One AI Dev Team" src="assets/hero-promo.png" width="100%">
+<img src="assets/hero-promo.png" alt="Antigravity Codex Commander: two subscriptions, one AI development team" width="100%">
 
 </div>
 
-## ✨ Why It Clicks
+## What problem does it solve?
 
-If you already pay for **Google Antigravity** and **ChatGPT / Codex**, the most wasteful setup is forcing a single flagship session to do everything—burning half its context reading 50 files, grinding through boilerplate CRUD and unit tests, and then grading its own homework.
+On a large project, asking one model to do everything can get expensive and expose its weak spots. Some models are better at visual design and architecture; others are steadier at backend work, tests and code review. Instead of buying more API keys, bring your existing Antigravity and ChatGPT subscriptions together and let each do what it does best.
 
-**Antigravity Codex Commander does one thing well: it keeps every model in its highest-win-rate lane.**
+- **One place to ask**: Give Antigravity the task; the main session breaks it down, coordinates and reviews the result.
+- **Split visual and code work**: Gemini handles the visual foundation and architecture; the Codex subscription pool takes backend, non-visual logic, tests and docs.
+- **Get another model to review**: Checks and reviews follow the risk of the change; substantial code changes and code releases get a read-only red-team review after required tests pass.
+- **Keep boundaries in the tools**: `codex-sol` supplies anti-nesting, timeouts and atomic handoffs; `codex-gc` previews cleanup and protects Desktop sessions.
 
-### Remember it in 3 lines
+<!-- Add real published article or video links here -->
 
-1. **One front door**: Talk to Antigravity as usual. Your main session handles architecture, shared contracts, and `git diff` sign-off—never choking its own context window.
-2. **Gemini for taste, Codex for heavy lifting — zero API cost**: Gemini locks the design system, flagship screens, and screenshot QA. Heavy reading, backend code, routine CRUD pages, tests, and docs flow straight into your ChatGPT / Codex subscription in parallel.
-3. **Cross-model friction + battle-tested guardrails**: GPT red-teams for concurrency and security bugs in read-only mode while Gemini protects maintainability—backed by anti-nesting locks, hang timeouts, atomic handoffs, and Desktop-safe cache cleanup.
+## How do I install it?
 
-### Before vs. After at a Glance
+**Before you start**: Install and sign in to Google Antigravity (Gemini 4 Neon High is recommended for the main session). Install OpenAI Codex CLI (`npm i -g @openai/codex` or Codex Desktop) and use `codex login` to sign in to an account with a ChatGPT subscription. This workflow uses your existing subscriptions and needs no extra API key. Python 3 is required by the macOS / Linux installer.
 
-| Real-World Scenario | Before (Solo Flagship / Raw CLI) | After (Antigravity Codex Commander) |
-|---|---|---|
-| **Full-stack feature**<br>UI + API + tests | One model blows its context reading dozens of files—ending in sluggish backend code or generic AI-looking UI. | Gemini locks the design system and 1–2 flagship pages; Codex builds the backend, API, routine CRUD pages, and tests in parallel, closed out by a fast screenshot check. |
-| **Pre-release code review** | A model easily misses its own bugs, while asking a flagship model to audit every file burns through quota. | Deterministic checks first, then a fast `Terra xhigh` pass. For substantial code changes or code releases, `Sol high` runs a cross-model read-only red-team review after required tests pass. GPT hunts bugs; Gemini guards maintainability. |
-| **Custom scripts / Cospan + Codex CLI** | Recursive subagent loops, hung large prompts, Cospan's unrestricted default, and tens of GB of cache you're afraid to touch. | `codex-sol` enforces a triple anti-nesting lock and wall + idle timeouts; Cospan uses explicit `--restricted` guardrails; `codex-gc` previews cleanup first and protects Desktop 100%. |
-
----
-
-## 🚀 3-Minute Quickstart
-
-### Prerequisites
-
-- **Google Antigravity (AGY)** installed and signed in (**Gemini 4 Neon High** recommended for the main session).
-- **OpenAI Codex CLI** installed (`npm i -g @openai/codex` or **Codex Desktop**) and authenticated via `codex login` (uses your ChatGPT subscription—no API key needed).
+Copy the steps for your platform. Optional step 3 installs companion roles and the global dispatch rule.
 
 ### Option A: macOS / Linux (Recommended)
 
@@ -96,22 +78,25 @@ python3 scripts/codex-sol.py --help
 python3 scripts/codex-gc.py --help
 ```
 
-### How to Use It
+### First use: trigger it and check the result
 
-Prompt Antigravity normally, or invoke `/antigravity-codex-commander` and describe what you want built:
+In Antigravity, enter `/antigravity-codex-commander`, then describe a task, for example:
 
 ```text
 Build a feature with an API, admin pages and tests, then check screenshots and review the code.
 ```
 
-> [!TIP]
-> **Fewer approval prompts & seamless upgrades**
-> - Under AGY **Settings → General → Global Permissions → Allow**, add the commands `codex-sol`, `codex-gc`, and `cospan` as needed (enter the command names directly — the UI saves them as `command(...)` rules automatically).
-> - **Upgrading from `codex-sol-commander`:** CLI binaries remain `codex-sol` and `codex-gc` with identical flags, so existing allowlists and scripts keep working untouched.
+Look for the main session to recognize, break down and dispatch the task; actual calls and output depend on the task and local configuration. Running `codex-gc` in a terminal should show `DRY_RUN` and the effective `Codex Home`: this is a preview and does not delete anything. If the command is missing, check installation and PATH. This preview does not prove a model task completed.
 
----
+<details>
+<summary><strong>Permissions and upgrades from the old name</strong></summary>
 
-## 🔌 Optional Upgrade: Cospan Live Sidebar
+In AGY **Settings → General → Global Permissions → Allow**, add `codex-sol`, `codex-gc` and `cospan` as needed. Enter command names directly; the UI saves `command(...)` rules. This repository was renamed from `codex-sol-commander`; the `codex-sol` / `codex-gc` names and flags remain unchanged, so existing allowlists and scripts need no changes.
+
+</details>
+
+<details>
+<summary><strong>Optional: Cospan live sidebar and pairing rules</strong></summary>
 
 **Policy Brain (this skill) + Transport Bus (Cospan):** zero-dependency `codex-sol` + `codex-gc` work out of the box. When [Cospan](https://github.com/keli-wen/cospan) is installed, routine tasks default to `cospan` first from the active AGY workspace directory so the sidebar (`cospan_board`) shows live progress; otherwise, fall back to `codex-sol`. Cospan also supports batch `send` / `wait`, interactive `observe` / `continue`, and multi-harness routing (`dsh` / `claude` / `grok`).
 
@@ -158,9 +143,39 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 - **`continue` inherits readonly/writable mode:** Continue a writable job for writable rework, or a readonly review for read-only follow-up. To fix findings from a readonly review, dispatch a **fresh writable `--restricted` job** (as in the last line above).
 - **Check both exit status and handoff fields:** Always verify both the `wait` / `--wait` exit code and structured `STATUS` / `VERDICT` before accepting work (exit `0` alone is not enough). Cospan persists Codex `send` sessions as `codex_exec`; `codex-gc` recognizes eligible expired CLI sessions and protects Desktop. Note that Cospan does not provide `codex-sol`'s hard anti-nesting lock or dual timeouts.
 
----
+</details>
 
-## 🏗️ Under the Hood: Architecture, Routing, and Guardrails
+<details>
+<summary><strong>Standalone CLI, flags and cache cleanup</strong></summary>
+
+Even without Antigravity, `codex-sol` and `codex-gc` work standalone from any terminal, CI pipeline, or other coding agent as a hardened cross-platform wrapper around `codex exec`:
+
+`codex-sol` accepts canonical model names or `sol` / `terra` / `luna` aliases; pass `--skip-git-check` / `-SkipGitCheck` for non-Git directories such as `scratch/`.
+
+```bash
+# macOS / Linux
+codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file task.handoff.md --effort medium
+codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
+codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
+
+# Preview Desktop-safe cache cleanup (verify reported Codex Home first)
+codex-gc --image-days 7 --session-days 7 --include-scratch   # Safe dry-run preview
+codex-gc --apply --image-days 7 --session-days 7             # Apply cleanup
+```
+
+```powershell
+# Windows (PowerShell 7)
+codex-sol -PromptFile task.prompt.md -WorkDir C:\path\to\repo -OutputFile task.handoff.md -Effort medium
+codex-sol -PromptFile modA.prompt.md -WorkDir C:\path\to\repo -OutputFile modA.handoff.md -Effort medium -Worktree
+codex-sol -PromptFile review.prompt.md -WorkDir C:\path\to\repo -OutputFile review.handoff.md -Model gpt-6.1-terra -Effort xhigh -Sandbox read-only
+codex-gc -ImageDays 7 -SessionDays 7 -IncludeScratch
+codex-gc -Apply -ImageDays 7 -SessionDays 7
+```
+
+</details>
+
+<details>
+<summary><strong>Architecture, model routing and six safeguards</strong></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
@@ -170,8 +185,7 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 
 <p align="center"><sub>Vector diagram sources: <a href="assets/architecture-banner.svg">Dark SVG</a> · <a href="assets/architecture-banner.light.svg">Light SVG</a></sub></p>
 
-<details>
-<summary>Expand the full Mermaid orchestration flowchart</summary>
+### Full Mermaid orchestration flowchart
 
 ```mermaid
 flowchart TD
@@ -191,7 +205,6 @@ flowchart TD
     H & N -->|"Concise plain-text handoff"| C
 ```
 
-</details>
 
 ### 📊 Model Tiering & Data-Driven Routing
 
@@ -233,35 +246,14 @@ Default routing is grounded in public multi-dimensional coding benchmarks ([mode
 6. **Lean Core + On-Demand Domain Plug-ins**
    - Core [SKILL.md](SKILL.md) stays 100% general software engineering; vertical addenda (e.g., video production, quant research, scraping) plug in on demand via `references/domain-*.md`.
 
-### 🛠️ Standalone CLI Usage (Without Antigravity)
+</details>
 
-Even without Antigravity, `codex-sol` and `codex-gc` work standalone from any terminal, CI pipeline, or other coding agent as a hardened cross-platform wrapper around `codex exec`:
+<details>
+<summary><strong>Repository structure, scope and contributions</strong></summary>
 
-`codex-sol` accepts canonical model names or `sol` / `terra` / `luna` aliases; pass `--skip-git-check` / `-SkipGitCheck` for non-Git directories such as `scratch/`.
+Start here: [SKILL.md](SKILL.md) · [Prompt templates](references/prompt-templates.md) · [Installer](scripts/install-mac.sh) · [Windows scripts](scripts/win/) · [Dispatch rule](rules/antigravity-subagent-dispatch.md) · [MIT License](LICENSE).
 
-```bash
-# macOS / Linux
-codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file task.handoff.md --effort medium
-codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
-codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
-
-# Preview Desktop-safe cache cleanup (verify reported Codex Home first)
-codex-gc --image-days 7 --session-days 7 --include-scratch   # Safe dry-run preview
-codex-gc --apply --image-days 7 --session-days 7             # Apply cleanup
-```
-
-```powershell
-# Windows (PowerShell 7)
-codex-sol -PromptFile task.prompt.md -WorkDir C:\path\to\repo -OutputFile task.handoff.md -Effort medium
-codex-sol -PromptFile modA.prompt.md -WorkDir C:\path\to\repo -OutputFile modA.handoff.md -Effort medium -Worktree
-codex-sol -PromptFile review.prompt.md -WorkDir C:\path\to\repo -OutputFile review.handoff.md -Model gpt-6.1-terra -Effort xhigh -Sandbox read-only
-codex-gc -ImageDays 7 -SessionDays 7 -IncludeScratch
-codex-gc -Apply -ImageDays 7 -SessionDays 7
-```
-
----
-
-### 📁 Repository Structure
+### Repository Structure
 
 ```text
 antigravity-codex-commander/
@@ -301,6 +293,39 @@ antigravity-codex-commander/
 - Execution boundaries remain strictly enforced by Codex CLI sandboxes (`workspace-write` / `read-only`) and explicit file-ownership contracts.
 - PRs and Issues are welcome for new vertical domain addenda (`references/domain-*.md`), model routing updates, or cross-CLI adapters.
 
-### 📄 License
+</details>
 
-Released under the [MIT License](LICENSE).
+## How are roles divided?
+
+| Role / optional nickname | Model or executor | What it does |
+| --- | --- | --- |
+| L0 Chief architect · Taiwei Master | Gemini 4 Neon High | Architecture, coordination, diff review and sign-off |
+| L1 Visual lead / final reviewer · Taiwei Avatar | `neon-executor` | Design system, frontend visuals and high-risk final review |
+| L2 Backend / red team · Lieyang Swordmaster | GPT-6.2 Sol `medium` / `high` | Backend and non-visual logic; hard debugging and read-only red team |
+| L3 Visual triage · Qingfeng Envoy | `hydrogen-executor` | Screenshot triage, quick recon and small styling tweaks |
+| L4 Review / tests · Houtu Architect | GPT-6.1 Terra `xhigh` / `max` | Routine reviews, docs and targeted fixes; complex backend and missing tests |
+| Optional mechanical batch · Weiyue Assistant | GPT-6 Luna `xhigh` | Mechanical tasks without logic, such as bulk renames |
+
+See the architecture section above for limits, the default benchmark baseline and dispatch rules. Available models and effort levels depend on your Codex CLI installation.
+
+## Who is it for / not for?
+
+**A good fit**: Developers with Antigravity and ChatGPT subscriptions who want to split visual frontend, backend, testing, review and quota usage.
+
+**Not a good fit**: People without a usable Codex CLI or ChatGPT subscription who do not intend to set them up, or anyone who only wants to ask a couple of questions in a single chat. `codex-sol` / `codex-gc` can also run without Antigravity; see the standalone toolbox above.
+
+## FAQ
+
+- **Will workers recursively spawn workers?** `codex-sol` injects multi-agent disabling flags and depth limits. Cospan lacks the same hard lock, so explicitly prohibit subagents in the prompt.
+- **What if a task hangs?** `codex-sol` defaults to a 1,800-second wall timeout and a 600-second idle timeout; idle timeout returns `exit 124`. Adjust them for the task. Cospan does not provide these dual timeouts.
+- **Is Cospan required?** No. It offers a live sidebar; use `codex-sol` for `Terra max`, worktrees, images, writes outside the workspace, or hard anti-nesting and dual timeouts. Pass `--restricted` on every Cospan dispatch and `--readonly` for read-only work.
+- **Will cleanup delete Desktop sessions?** Session and image cleanup targets only expired items proven to belong to CLI. It defaults to `DRY_RUN`; check `Codex Home` before authorizing deletion. Optional scratch cleanup uses path, extension and age instead.
+- **Where can I report a problem?** Open an [Issue](https://github.com/Daytimeflow/antigravity-codex-commander/issues) with your environment, command and error.
+
+## 🌟 About
+
+I'm Daytimeflow. I share the tools I put together while working with AI development. If this one helps you get more out of the subscriptions you already have, a ⭐ is always welcome.
+
+[More open-source tools → Daytimeflow](https://github.com/Daytimeflow)
+
+<!-- Add real published social or article links here -->

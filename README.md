@@ -1,55 +1,37 @@
 <div align="center">
 
-**简体中文** | [English](README.en.md)
+**简体中文** · [English](README.en.md)
 
 # ⚔️ Antigravity Codex Commander
 
-**把 Google Antigravity 和 ChatGPT 订阅合编成一支分工明确的 AI 工程团队 — 零 API 账单。**
+**用已有的 Antigravity 和 ChatGPT 订阅，拼出一支分工明确的 AI 开发小队，不再额外花钱买 API Key。**
 
-你只管在 Antigravity 里提需求，它自动让 Gemini 管架构与审美，<br>把啃代码、写后端、补测试、写文档和跨模型挑刺全塞进 Codex 订阅池。
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue?style=flat-square)](LICENSE)
+![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-111?style=flat-square)
+![Subscription](https://img.shields.io/badge/Codex-ChatGPT%20subscription-111?style=flat-square)
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-brightgreen.svg)](#-3-分钟上手)
-[![No API Key](https://img.shields.io/badge/No-API%20Key-blue.svg)](#-3-分钟上手)
-[![Cospan Ready](https://img.shields.io/badge/Cospan-Ready-2563eb.svg)](#-可选升级配对-cospan-实时侧栏)
-[![English Docs](https://img.shields.io/badge/Docs-English-informational.svg)](README.en.md)
+[解决什么问题](#它解决什么问题) · [怎么装](#怎么装最省事的办法) · [分工一览](#角色怎么分工) · [适合/不适合](#适合谁--不适合谁) · [常见问题](#常见问题) · [关于](#-关于)
 
-[为什么这么好用](#-为什么这么好用) · [3 分钟上手](#-3-分钟上手) · [Cospan 实时侧栏](#-可选升级配对-cospan-实时侧栏) · [架构与六大护栏](#-深入底层架构路由与六大护栏)
-
-<br>
-
-<img alt="Antigravity Codex Commander — 两份订阅，组成一支 AI 工程军团" src="assets/hero-promo-zh.png" width="100%">
+<img src="assets/hero-promo-zh.png" alt="Antigravity Codex Commander 两份订阅组成 AI 开发团队" width="100%">
 
 </div>
 
-## ✨ 为什么这么好用
+## 它解决什么问题？
 
-如果你同时手握 **Google Antigravity** 和 **ChatGPT / Codex 订阅**，最可惜的用法就是让一个旗舰会话单打独斗——啃完几十个文件上下文就快满，写一堆 CRUD 和单测消耗主额度，最后还得自己审自己写的代码。
+写大项目时，单靠一个模型干所有活，既容易贵，也容易偏科：有的擅长审美和架构，有的啃后端、写测试、挑代码里的问题更稳。与其再买一堆 API Key，不如把手头已有的 Antigravity 和 ChatGPT 订阅合编起来，让它们各干擅长的事。
 
-**Antigravity Codex Commander 只做一件事：把每个模型按在胜率最高的位置上。**
+- **一个入口说需求**：在 Antigravity 提任务，主会话负责拆解、协调和审阅结果。
+- **视觉和代码分工**：Gemini 负责视觉基础与架构，Codex 订阅池处理后端、非视觉逻辑、测试和文档。
+- **换个模型挑刺**：按改动风险安排检查与审查；重大代码改动或发版在必要测试通过后进行只读红队审查。
+- **工具把边界守住**：`codex-sol` 提供防套娃、超时和原子交工；`codex-gc` 先预览清理，保护 Desktop 会话。
 
-### 三句话记住它的妙处
+<!-- 发布小红书/公众号或视频讲解后在此补充真实链接 -->
 
-1. **只跟一个入口说话**：你在 Antigravity 里正常提需求，主控负责拆架构、定契约、审 `git diff`，从不把主上下文塞爆。
-2. **审美归 Gemini，重活全进 Codex 订阅池**：Gemini 稳住设计系统、标杆页面与截图验收；大量阅读、后端、常规 CRUD 页面、测试与文档并行交给你的 ChatGPT / Codex 订阅——**零额外 API 费用**。
-3. **跨模型互挑硬伤，自带生产护栏**：GPT 拿只读红队专抓并发与安全隐患，Gemini 守住可维护性；底层包好了三重防套娃、防挂死超时、原子交工与 Desktop 免疫缓存清理。
+## 怎么装？（最省事的办法）
 
-### 一眼看懂 Before vs After
+**准备好**：已安装并登录 Google Antigravity（主会话推荐 Gemini 4 Neon High）；已安装 OpenAI Codex CLI（`npm i -g @openai/codex` 或 Codex Desktop）并通过 `codex login` 登录有 ChatGPT 订阅的账号。此工作流使用已有订阅，不需要另买 API Key；Python 3 是 macOS / Linux 安装脚本的前提。
 
-| 真实场景 | 过去（单打独斗 / 裸跑 CLI） | 现在（Antigravity Codex Commander） |
-|---|---|---|
-| **做一个全栈功能**<br>界面 + API + 测试 | 单个模型翻几十个文件就挤爆上下文；要么前端一股 AI 模板味，要么后端磨洋工。 | Gemini 先定设计系统与 1–2 个标杆页；Codex 并行啃完后端、API、常规 CRUD 页和单测，最后快速看截图闭环。 |
-| **发版前的代码审查** | 同一个模型总容易放过自己埋的坑；让旗舰模型逐文件细审，额度又烧得肉疼。 | 先跑确定性检查，再用 `Terra xhigh` 高速初筛；重大代码改动或代码发版通过所需测试后，切 `Sol high` 跨模型只读红队查并发与安全。GPT 挑刺，Gemini 守可维护性。 |
-| **自写脚本 / Cospan + Codex CLI** | 子代理递归套娃、大 Prompt 卡死、Cospan 默认无限制；缓存膨胀到几十 GB 却不敢删。 | `codex-sol` 硬上三重防套娃与墙钟+静默双超时；Cospan 每次显式加 `--restricted`；`codex-gc` 默认预览且 100% 保护 Desktop。 |
-
----
-
-## 🚀 3 分钟上手
-
-### 准备工作
-
-- 已安装并登录 **Google Antigravity (AGY)**（推荐主会话选用 **Gemini 4 Neon High**）；
-- 已安装 **OpenAI Codex CLI**（`npm i -g @openai/codex` 或 **Codex Desktop**）并完成 `codex login` 登录 ChatGPT 账号。
+按系统复制下面的步骤；可选的第 3 步会同步配套角色和全局派发规则。
 
 ### 方式 A：macOS / Linux（推荐）
 
@@ -96,22 +78,25 @@ python3 scripts/codex-sol.py --help
 python3 scripts/codex-gc.py --help
 ```
 
-### 开始使用
+### 首次使用：怎么触发，怎么看是否跑通？
 
-像平时一样在 Antigravity 中描述需求，或先输入 `/antigravity-codex-commander` 再提任务：
+在 Antigravity 中输入 `/antigravity-codex-commander`，再描述任务，例如：
 
 ```text
 实现一个带 API、管理页面和测试的功能，完成后检查截图并审查代码。
 ```
 
-> [!TIP]
-> **减少授权弹窗 & 老用户无缝升级**
-> - 在 AGY **Settings → General → Global Permissions → Allow** 中可按需添加命令 `codex-sol`、`codex-gc`、`cospan`（直接填命令名即可，UI 会自动保存为 `command(...)` 规则）。
-> - 本仓库由 `codex-sol-commander` 更名而来，CLI 命令 `codex-sol` / `codex-gc` 名称与参数完全不变，已有 Allowlist 和脚本无需任何改动。
+观察主会话是否识别并按任务拆解、派发；具体调用与输出取决于任务和本地配置。终端运行 `codex-gc` 应显示 `DRY_RUN` 和实际 `Codex Home`，这是清理预览，不会执行删除。若命令找不到，检查安装及 PATH；这不是模型任务已完成的证明。
 
----
+<details>
+<summary><strong>权限设置与旧版升级</strong></summary>
 
-## 🔌 可选升级：配对 Cospan 实时侧栏
+在 AGY **Settings → General → Global Permissions → Allow** 中可按需添加 `codex-sol`、`codex-gc`、`cospan`，直接填命令名，UI 会保存为 `command(...)` 规则。本仓库由 `codex-sol-commander` 更名而来，`codex-sol` / `codex-gc` 名称与参数不变，已有 Allowlist 和脚本无需改动。
+
+</details>
+
+<details>
+<summary><strong>可选：Cospan 实时侧栏与配对规则</strong></summary>
 
 **策略大脑（本 Skill） + 传输总线（Cospan）**：零依赖的 `codex-sol` + `codex-gc` 开箱即用；安装 [Cospan](https://github.com/keli-wen/cospan) 后，常规任务默认优先从当前 AGY 工作区目录运行 `cospan`，让实时任务显示在侧栏（`cospan_board`）；未安装时回退到 `codex-sol`。Cospan 还支持批量 `send` / `wait`、按任务 `observe` / `continue`，以及更多 CLI（`dsh` / `claude` / `grok`）。
 
@@ -158,9 +143,45 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 - **`continue` 继承原任务的只读/可写模式**：可写任务可续办可写返工，只读审查只能续办只读追问；要把只读审查发现的问题改掉，必须新建一条可写的 `--restricted` 任务（如上例最后一行）。
 - **验收与生命周期边界**：验收必须同时核对 `wait` / `--wait` 退出码与结构化 `STATUS` / `VERDICT`（仅退出 `0` 不代表成功）。Cospan 的 Codex `send` 会持久化 `codex_exec` 会话，`codex-gc` 可识别符合保留条件的 CLI 会话并保护 Desktop；注意 Cospan 不具备 `codex-sol` 的硬防套娃与双层超时。
 
----
+</details>
 
-## 🏗️ 深入底层：架构、路由与六大护栏
+<details>
+<summary><strong>独立 CLI、参数与缓存回收</strong></summary>
+
+就算不用 Antigravity，也可以把本仓库的 **`codex-sol`** 和 **`codex-gc`** 当作独立的跨平台 Codex CLI 生产封装来用——自带防套娃、防大 Prompt 卡死、并发 worktree 与安全清理缓存：
+
+`codex-sol` 支持完整模型名及 `sol` / `terra` / `luna` 别名；目标是非 Git 目录（如 `scratch/`）时传 `--skip-git-check` / `-SkipGitCheck`。
+
+```bash
+# macOS / Linux（运行 scripts/install-mac.sh 后，或直接 python3 scripts/codex-sol.py）
+
+# 1. 派发后端开发任务（默认 --ephemeral 即焚 + 三重防套娃 + 30m/10m 双层超时）
+codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file task.handoff.md --effort medium
+
+# 2. 启用独立 Git Worktree 并发施工（互不污染工作区）
+codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
+
+# 3. 快速只读 PR / git diff 审查（Terra xhigh：106 tok/s，可维护性评分最高）
+codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
+
+# 4. 预览 CLI 会话与生图缓存清理（先核对报告中的实际根目录）
+codex-gc --image-days 7 --session-days 7 --include-scratch   # 默认安全预览（不删任何文件）
+codex-gc --apply --image-days 7 --session-days 7             # 确认后执行回收
+```
+
+```powershell
+# Windows (PowerShell 7)
+codex-sol -PromptFile task.prompt.md -WorkDir C:\path\to\repo -OutputFile task.handoff.md -Effort medium
+codex-sol -PromptFile modA.prompt.md -WorkDir C:\path\to\repo -OutputFile modA.handoff.md -Effort medium -Worktree
+codex-sol -PromptFile review.prompt.md -WorkDir C:\path\to\repo -OutputFile review.handoff.md -Model gpt-6.1-terra -Effort xhigh -Sandbox read-only
+codex-gc -ImageDays 7 -SessionDays 7 -IncludeScratch         # 安全预览
+codex-gc -Apply -ImageDays 7 -SessionDays 7                  # 确认回收
+```
+
+</details>
+
+<details>
+<summary><strong>深入架构、模型路由与六大护栏</strong></summary>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/social-preview.png">
@@ -170,8 +191,7 @@ cospan send --to codex --model terra --effort xhigh --restricted --prompt-file r
 
 <p align="center"><sub>矢量架构图源文件：<a href="assets/architecture-banner.svg">深色 SVG</a> · <a href="assets/architecture-banner.light.svg">浅色 SVG</a></sub></p>
 
-<details>
-<summary>展开完整 Mermaid 调度流程图</summary>
+### 完整 Mermaid 调度流程图
 
 ```mermaid
 flowchart TD
@@ -191,7 +211,6 @@ flowchart TD
     H & N -->|"仅回传简洁纯文本交工单"| C
 ```
 
-</details>
 
 ### 📊 五核心 + 一备用：数据驱动路由
 
@@ -233,41 +252,14 @@ flowchart TD
 6. **精简核心 + 垂直领域插件即插即用**
    - 核心 [SKILL.md](SKILL.md) 保持 100% 通用软件工程视角；特定垂类规范（如视频制作、量化、爬虫）按需放到 `references/domain-*.md` 挂载，互不污染日常开发上下文。
 
-### 🛠️ 脱离 AGY 独立使用（Standalone Codex CLI 工具箱）
+</details>
 
-就算不用 Antigravity，也可以把本仓库的 **`codex-sol`** 和 **`codex-gc`** 当作独立的跨平台 Codex CLI 生产封装来用——自带防套娃、防大 Prompt 卡死、并发 worktree 与安全清理缓存：
+<details>
+<summary><strong>仓库结构、适用边界与贡献</strong></summary>
 
-`codex-sol` 支持完整模型名及 `sol` / `terra` / `luna` 别名；目标是非 Git 目录（如 `scratch/`）时传 `--skip-git-check` / `-SkipGitCheck`。
+入口：[SKILL.md](SKILL.md) · [工单模板](references/prompt-templates.md) · [安装脚本](scripts/install-mac.sh) · [Windows 脚本](scripts/win/) · [派发规则](rules/antigravity-subagent-dispatch.md) · [MIT License](LICENSE)。
 
-```bash
-# macOS / Linux（运行 scripts/install-mac.sh 后，或直接 python3 scripts/codex-sol.py）
-
-# 1. 派发后端开发任务（默认 --ephemeral 即焚 + 三重防套娃 + 30m/10m 双层超时）
-codex-sol --prompt-file task.prompt.md --work-dir /path/to/repo --output-file task.handoff.md --effort medium
-
-# 2. 启用独立 Git Worktree 并发施工（互不污染工作区）
-codex-sol --prompt-file modA.prompt.md --work-dir /path/to/repo --output-file modA.handoff.md --effort medium --worktree
-
-# 3. 快速只读 PR / git diff 审查（Terra xhigh：106 tok/s，可维护性评分最高）
-codex-sol --prompt-file review.prompt.md --work-dir /path/to/repo --output-file review.handoff.md --model gpt-6.1-terra --effort xhigh --sandbox read-only
-
-# 4. 预览 CLI 会话与生图缓存清理（先核对报告中的实际根目录）
-codex-gc --image-days 7 --session-days 7 --include-scratch   # 默认安全预览（不删任何文件）
-codex-gc --apply --image-days 7 --session-days 7             # 确认后执行回收
-```
-
-```powershell
-# Windows (PowerShell 7)
-codex-sol -PromptFile task.prompt.md -WorkDir C:\path\to\repo -OutputFile task.handoff.md -Effort medium
-codex-sol -PromptFile modA.prompt.md -WorkDir C:\path\to\repo -OutputFile modA.handoff.md -Effort medium -Worktree
-codex-sol -PromptFile review.prompt.md -WorkDir C:\path\to\repo -OutputFile review.handoff.md -Model gpt-6.1-terra -Effort xhigh -Sandbox read-only
-codex-gc -ImageDays 7 -SessionDays 7 -IncludeScratch         # 安全预览
-codex-gc -Apply -ImageDays 7 -SessionDays 7                  # 确认回收
-```
-
----
-
-### 📁 仓库结构
+### 仓库结构
 
 ```text
 antigravity-codex-commander/
@@ -307,6 +299,39 @@ antigravity-codex-commander/
 - 所有代码执行权限仍严格受 Codex CLI 自身沙箱（`workspace-write` / `read-only`）与工单边界约束；
 - 欢迎提 Issue / PR 分享垂直领域插件模板（`references/domain-*.md`）、其他 CLI 适配或新模型实测路由调优。
 
-### 📄 License
+</details>
 
-Released under the [MIT License](LICENSE).
+## 角色怎么分工？
+
+| 角色 / 可选仙号 | 模型或执行器 | 做什么 |
+| --- | --- | --- |
+| L0 主控架构师 · 太微掌教 | Gemini 4 Neon High | 拆架构、协调任务、审 diff 与验收 |
+| L1 视觉主力 / 终审 · 太微化身 | `neon-executor` | 设计系统、前端视觉及高风险终审 |
+| L2 后端 / 红队 · 烈阳剑尊 | GPT-6.2 Sol `medium` / `high` | 后端与非视觉逻辑；疑难排查和只读红队 |
+| L3 视觉初检 · 清风灵使 | `hydrogen-executor` | 截图初检、快速探路和少量样式微调 |
+| L4 审查 / 单测 · 厚土阵师 | GPT-6.1 Terra `xhigh` / `max` | 常规审查、文档与单点修复；复杂后端和补测试 |
+| 备用机械批处理 · 微月杂役 | GPT-6 Luna `xhigh` | 批量重命名等无逻辑机械任务 |
+
+具体限制、默认评测基准和派发规则见上方架构折叠块；模型和档位以本机 Codex CLI 支持为准。
+
+## 适合谁 / 不适合谁
+
+**适合**：已有 Antigravity 和 ChatGPT 订阅，希望把前端视觉、后端、测试、审查和额度分工的开发者。
+
+**不适合**：没有可用 Codex CLI 或 ChatGPT 订阅、也不打算配置它们的人；只想在单个对话里随手问两句的人。单独使用 `codex-sol` / `codex-gc` 可以不装 Antigravity，见上方工具箱。
+
+## 常见问题
+
+- **会不会递归套娃？** `codex-sol` 注入禁用多代理和深度限制；Cospan 不提供同样的硬锁，需在提示词中明确禁止子代理。
+- **任务卡住怎么办？** `codex-sol` 默认墙钟 1800 秒、静默 600 秒；静默超时返回 `exit 124`，可按任务调整。Cospan 不具备这套双超时。
+- **Cospan 必须装吗？** 不必。它可提供实时侧栏；`Terra max`、worktree、图片、跨工作区写入或需要硬锁及双超时时使用 `codex-sol`。每次 Cospan 派发显式加 `--restricted`，只读任务加 `--readonly`。
+- **清理会删 Desktop 会话吗？** 会话和图片清理只针对已证明 CLI 归属且过期的目标；默认 `DRY_RUN`，核对 `Codex Home` 后才可授权执行。可选 scratch 清理按路径、扩展名和年龄判断，边界不同。
+- **有问题怎么反馈？** 欢迎到 [Issues](https://github.com/Daytimeflow/antigravity-codex-commander/issues) 描述环境、命令和报错。
+
+## 🌟 关于
+
+我是 Daytimeflow，把自己折腾 AI 开发时用到的工具整理出来分享。如果它也帮你把手头的订阅用得更顺手，欢迎点个 ⭐。
+
+[更多我的开源工具 → Daytimeflow](https://github.com/Daytimeflow)
+
+<!-- 发布小红书/公众号讲解后在此补充真实社媒链接 -->
